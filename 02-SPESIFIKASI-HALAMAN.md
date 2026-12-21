@@ -20,6 +20,8 @@ Executor: `infrabot`. Copy di bawah sudah disetujui dari sisi marketing — **pa
 - Gambar: WebP/AVIF, `width`/`height` eksplisit, `loading="lazy"` kecuali gambar hero, `alt` deskriptif berisi jenis layar + lokasi.
 - **Jangan pernah membuat halaman `/sewa-videotron`, `/rental-videotron`, atau variasi "sewa/rental"** — layanan itu tidak ada (`00` §2). Kata "sewa/rental" juga negatif untuk intent iklan.
 - Klaim berlabel `<!-- CONFIRM(...) -->` hanya boleh tayang setelah pemilik memberi konfirmasi tertulis. Tanpa konfirmasi → hapus klaim, jangan dilunakkan sendiri.
+- **Tidak boleh ada placeholder yang terlihat pembaca** di halaman berstatus `index`: teks "menyusul", "coming soon", "akan diisi", "TBD", atau tabel dengan sel kosong. Pilih salah satu: sembunyikan blok sampai isinya siap, **atau** `noindex` halamannya. Komentar `<!-- TODO(IN-x) -->` di HTML tidak terlihat dan boleh tetap ada.
+- **Footer wajib identik di semua template.** Pakai satu komponen footer; link yang muncul di `/` harus muncul juga di semua halaman anak. Footer yang berbeda-beda membuat distribusi link internal tidak bisa diprediksi.
 
 ---
 
@@ -41,8 +43,9 @@ Satu keyword utama = satu halaman. Kalau dua halaman menargetkan keyword yang sa
 | `/area-layanan` | area layanan videotron bandung | lokal | nama kota sebagai keyword utama |
 | `/blog/*` | pertanyaan informasional (lihat B11) | TOFU | keyword uang di title |
 
-**Konsekuensi untuk homepage (koreksi head):** title homepage saat ini `Videotron Bandung - Teman Kita | Instalasi & Maintenance` menargetkan "instalasi" dan "maintenance" yang juga jadi target B4 dan B5 → kanibalisasi. Ganti jadi fokus brand + kota, contoh:
-`Videotron Bandung - Teman Kita | LED, Instalasi, Service` (56 char) atau `Videotron Bandung | Instalasi, Service & Sparepart LED` (58 char). H1 tetap `Videotron Bandung — Teman Kita`. "Instalasi"/"maintenance" di homepage cukup sebagai H2 + link ke B4/B5, bukan di title.
+**Konsekuensi untuk homepage (koreksi head):** title homepage saat ini `Videotron Bandung - Teman Kita | LED, Instalasi, Service` (sudah diperbaiki dari versi lama yang menargetkan "instalasi & maintenance" → kanibalisasi dengan B4/B5). Pertahankan pola ini: "Instalasi"/"maintenance" di homepage cukup sebagai H2 + link ke B4/B5, bukan di title.
+
+**Klaim gratis di homepage:** "Konsultasi Gratis", "survei lokasi gratis", dan "diagnosa awal tanpa biaya" sudah tayang dan termasuk klaim biaya (`00` §6.2). Wajib dikonfirmasi pemilik. Jika tidak bisa dijamin, ganti jadi "Konsultasi via WhatsApp" / "diagnosa awal sebelum penawaran" — versi ini tetap kuat tanpa risiko klaim.
 
 **Keyword tanpa pemilik halaman (belum dibuat, jangan dipaksakan):** `running text bandung`, `wall display bandung`, `jual videotron bandung`. Untuk sekarang: jadikan H2 + paragraf di `/pengadaan-videotron` (running text, wall display) dan di `/harga-videotron-bandung` (jual unit). Buat halaman sendiri hanya jika sudah ada ≥1 proyek nyata sebagai bukti.
 
@@ -61,6 +64,7 @@ Satu keyword utama = satu halaman. Kalau dua halaman menargetkan keyword yang sa
 | `/harga-videotron-bandung` | `/`, `/layanan/instalasi-videotron`, `/pengadaan-videotron` |
 | `/proyek` | `/`, `/pengadaan-videotron`, `/layanan/instalasi-videotron` |
 | `/area-layanan` | `/`, `/kontak`, `/service-videotron-bandung` |
+| `/tentang` | footer semua halaman + `/kontak` |
 | `/blog/*` | `/` (blok artikel terbaru), `/blog` hub |
 
 Aturan anchor: teks anchor deskriptif (`service videotron Bandung`), bukan "klik di sini". Maksimal 1 link kontekstual per paragraf.
@@ -134,6 +138,7 @@ Sampai `/harga-videotron-bandung` indexable, footer hanya memuat: `Service` · `
 - **Struktur:** hero → apa yang dicek (panel, PSU, kabel, kipas, controller) → paket (Basic/Reguler/Priority dengan isi `<!-- TODO(IN-6) -->`) → SLA (waktu respons, frekuensi kunjungan, ketersediaan suku cadang) → laporan bulanan (contoh format) → untuk siapa (mall, hotel, kampus, RS, masjid, instansi) → FAQ → CTA `Minta Proposal Maintenance`.
 - **Schema:** `Service` + `OfferCatalog` (3 paket) + `FAQPage` + `BreadcrumbList`.
 - **Acceptance:** tabel paket mudah dibandingkan di mobile (bukan tabel lebar).
+- **Acceptance konten:** tiap paket wajib memuat isi nyata (frekuensi kunjungan, cakupan komponen, waktu respons). Selama IN-6 kosong, **sembunyikan tabel paket** dan tampilkan 3 kartu manfaat tanpa janji angka — jangan tayangkan "rincian menyusul" di halaman `index`.
 - **Catatan klaim:** "respons cepat" di meta harus diterjemahkan ke angka SLA begitu IN-6 tersedia (mis. "respons ≤4 jam kerja"). Jangan tayangkan angka SLA sebelum disetujui pemilik.
 
 ## B5 — `/layanan/instalasi-videotron`
@@ -194,6 +199,17 @@ Sampai `/harga-videotron-bandung` indexable, footer hanya memuat: `Service` · `
 **Schema:** `LocalBusiness` lengkap (`streetAddress`, `postalCode`, `openingHoursSpecification`, `sameAs` GBP) dengan **`@id` yang sama** seperti `LocalBusiness` di homepage (mis. `https://videotronbandung.com/#localbusiness`) — jangan buat entitas duplikat. NAP wajib identik karakter-per-karakter dengan GBP dan footer.
 **Acceptance:** form mengirim `form_submit` dengan `form_name="kontak-penawaran"`; tidak ada field yang meminta data sensitif (NIK, nomor kartu, password). Nomor WA utama tampil sebagai teks, bukan hanya tombol.
 
+## B10b — `/tentang` (bagian dari B10)
+**Intent:** brand/kepercayaan (E-E-A-T). **Keyword:** tentang videotron bandung, teman kita videotron.
+- **Title:** `Tentang Videotron Bandung — Teman Kita` <!-- 39 char -->
+- **H1:** `Tentang Videotron Bandung — Teman Kita`
+- **Meta:** `Kenali Videotron Bandung (Temankita): pengalaman instalasi, maintenance, dan pengadaan LED videotron untuk instansi di Bandung & Jawa Barat.`
+- **Struktur:** hero → siapa kami (entitas legal + hubungan dengan `temankita.id`) → pengalaman (jenis proyek & sektor, **tanpa jumlah proyek karangan**) → standar kerja (survei, penawaran tertulis, serah terima) → keahlian teknis (instalasi, kontroler, maintenance) → NAP + jam operasional (`<!-- TODO(IN-3) -->`) → link `/kontak` + `/area-layanan` → CTA.
+- **Schema:** `AboutPage` + `Organization` (`@id` sama dengan homepage) + `BreadcrumbList`.
+- **Larangan klaim:** tanpa "sertifikasi", "authorized dealer", "distributor resmi", atau angka proyek/tahun pengalaman tanpa bukti tertulis (`00` §6.1). Nama & foto tim hanya tayang dengan izin tertulis; jika belum ada, tulis peran tanpa nama ("teknisi instalasi", "tim kontroler").
+- **Link masuk:** footer semua halaman + `/kontak`.
+- **Catatan:** halaman ini **bukan** tempat menaruh kata kunci layanan. Fokusnya kredibilitas; jangan duplikasi isi B5/B4.
+
 ## B11 — `/blog` (2 artikel/bulan)
 **Hub blog** (wajib ada sebelum artikel pertama tayang):
 - **Title:** `Blog Videotron: Panduan LED, Pitch & Perawatan` <!-- 47 char -->
@@ -239,14 +255,41 @@ Setiap halaman selesai = update `status.md` + screenshot mobile 360px & desktop 
 
 ## Catatan konsistensi untuk `01-WORKORDER-TEKNIS.md` (bukan bagian spesifikasi copy)
 
-Ditemukan saat review ini; **perlu diperbaiki di `01` oleh `infrabot`** karena akan mematahkan pengukuran:
+**Status per crawl 2026-12-21 11:25 UTC** (4 URL live: `/`, `/service-videotron-bandung`, `/layanan/instalasi-videotron`, `/layanan/maintenance-videotron`):
 
-1. **Event `wa_sparepart` tidak akan pernah terkirim.** `assets/tracking.js` di `01` A4 hanya memetakan `data-cta="wa"` → `wa_click`, `"call"` → `call_click`, sisanya → `cta_click`. Tidak ada cabang untuk `wa_sparepart`, padahal A4 mewajibkannya dengan parameter `sku`. Perbaikan: tambahkan cabang eksplisit `type === 'wa_sparepart' → 'wa_sparepart'` dan sertakan `sku: el.getAttribute('data-sku')`.
-2. **`/path/` → 404, bukan 301.** Hasil uji live: `https://videotronbandung.com/kontak/` merespons **404**. `01` A6 meminta `/path/` → 301 ke `/path`. Ini harus benar-benar diimplementasikan (Cloudflare Redirect Rule atau halaman duplikat), karena banyak tautan eksternal (WA, iklan, GBP, profil direktori) menambahkan slash.
-3. **`https://www.` merespons 200, bukan 301.** DNS `www` sudah resolve (kemajuan dari status NXDOMAIN), tetapi belum ada Redirect Rule. Canonical di `www` memang menunjuk ke apex, jadi risiko duplikasi tertahan — tapi `01` A2 menuntut 301 satu hop. Belum terpenuhi.
-4. **HSTS belum ada.** `Strict-Transport-Security` absen di respons apex, padahal `01` A5 mewajibkannya. Header lain (`x-content-type-options`, `referrer-policy`, `x-frame-options`) sudah terpasang; kompresi Brotli aktif.
-5. **`meta keywords` masih ada dan `og:image` masih logo 810×202** → `01` A7 belum dijalankan.
-6. **GA4/GTM belum ada sama sekali** (0 kemunculan `googletagmanager`/`gtag`/`dataLayer` di HTML) → `01` A4 belum dijalankan, sehingga seluruh task D tidak bisa dimulai.
+| # | Item | Status | Bukti |
+|---|---|---|---|
+| 1 | `wa_sparepart` + param `sku` di `tracking.js` | ✅ **Selesai** | `assets/tracking.js` memuat cabang `wa_sparepart` dan `payload.sku` |
+| 2 | `/path/` → 301 ke `/path` | ✅ **Selesai** | `curl -I /kontak/` → `301 Location: /kontak` |
+| 3 | `www` → apex 301 satu hop | ✅ **Selesai** | `curl -I https://www.…/` → `301` |
+| 4 | `http` → `https` 301 | ✅ **Selesai** | `curl -I http://…/` → `301` |
+| 5 | HSTS | ⚠️ **Sebagian** | `max-age=31536000; includeSubDomains` ada; atribut `preload` **belum** |
+| 6 | `meta keywords` dihapus | ✅ **Selesai** | tidak ditemukan di 4 halaman |
+| 7 | GA4/GTM | ❌ **Belum** | 0 `googletagmanager`/`gtag`/`dataLayer`; `tracking.js` ada tapi **tidak ditautkan** (keputusan benar: push tanpa GTM tidak mengirim apa pun) |
+| 8 | `og:image` foto 1200×630 | ❌ **Belum** | masih `logo.png` 810×202 + TODO(IN-4) |
+| 9 | Sitemap memuat semua halaman indexable | ✅ | 4 `<loc>`, semuanya 200 |
+| 10 | 404 untuk URL tak ada | ✅ | `/sparepart`, `/proyek`, `/blog` → 404 |
+
+**Defect baru yang ditemukan di produksi (bukan copy, tapi merusak konversi/SEO):**
+
+1. **`/kontak/` → 301 → `/kontak` → 404.** Redirect-nya benar secara teknis, tapi tujuannya belum ada. Setiap tautan eksternal/iklan/GBP ke `/kontak` akan mendarat di 404. Naikkan B10 ke depan sebelum iklan jalan.
+2. **Footer tidak konsisten antar template.** Halaman `/layanan/instalasi-videotron` **tidak** memuat link ke `/layanan/maintenance-videotron`, sedangkan 3 halaman lain memuatnya. Pakai satu komponen footer yang sama di semua template.
+3. **Placeholder terlihat di halaman indexable.** Paket maintenance menampilkan "Rincian kunjungan dan cakupan menyusul." tiga kali pada halaman berstatus `index,follow`. Ini kesan "belum jadi" bagi pembeli.
+4. **`tracking.js` tidak ditautkan** — begitu GTM ID tersedia (IN-5), ini pekerjaan 1 baris per template. Tanpa itu semua atribut `data-cta` tidak menghasilkan data.
+5. **Meta description homepage tepat 155 char** (batas atas). Potong ~10 char agar tidak terpotong di SERP.
+6. **Navbar homepage masih anchor** (`#layanan`, `#area`, `#faq`, `#kontak`), bukan link ke halaman baru. Link antar-halaman hanya ada di footer + 2 sibling, jadi distribusi kredibilitas ke `/service-videotron-bandung` masih tipis.
+
+**Klaim yang butuh konfirmasi pemilik (sudah tayang, bukan usulan):** "Konsultasi Gratis" (hero homepage), "survei lokasi gratis" (FAQ homepage), "diagnosa awal tanpa biaya" (blok WA homepage), masing-masing juga dipakai di B1. Ini klaim biaya — `00` §6.2 mewajibkan konfirmasi tertulis. Kalau pemilik tidak bisa menjaminnya, ganti jadi "diagnosa awal sebelum penawaran".
+
+**Catatan positif:** tidak ada harga karangan (0 kemunculan `Rp <angka>`), tidak ada "termurah"/"terbaik", dan "bergaransi" hanya muncul di jawaban FAQ yang menyebut "mengikuti penawaran tertulis" — aman.
+
+**Checklist sebelum deploy berikutnya** (`site/` → produksi):
+1. Deploy `/kontak` **dan** `/area-layanan` bersamaan, lalu **perbarui sitemap** (lokal 6 URL, live masih 4) — jangan unggah sitemap yang memuat URL belum ada.
+2. Setelah dua halaman itu live, **samakan footer di keenam halaman**. Footer di `site/area-layanan.html` dan `site/kontak.html` sudah memuat `/kontak` + `/area-layanan`, sedangkan 4 halaman yang sudah live belum.
+3. Perbaiki footer `/layanan/instalasi-videotron` yang kehilangan link `/layanan/maintenance-videotron`.
+4. Ganti teks "Rincian kunjungan dan cakupan menyusul." di halaman maintenance, atau turunkan ke `noindex`.
+5. Potong meta description homepage ~10 char (sekarang tepat 155).
+6. Tambahkan `/kontak` + `/area-layanan` ke navbar setelah live (navbar homepage masih anchor murni).
 
 ---
 
@@ -254,7 +297,8 @@ Ditemukan saat review ini; **perlu diperbaiki di `01` oleh `infrabot`** karena a
 
 | Tanggal | Oleh | Perubahan |
 |---|---|---|
-| 2026-12-21 | `affiliate-marketing` | Review SEO/marketing v1.0 → v1.1 (lihat ringkasan di bawah) |
+| 2026-12-21 (pagi) | `affiliate-marketing` | Review SEO/marketing v1.0 → v1.1 (koreksi 1–12) |
+| 2026-12-21 (siang) | `affiliate-marketing` | Verifikasi ulang pasca-deploy: 4 URL live; tabel status A diperbarui; tambah aturan "tanpa placeholder terlihat" + konsistensi footer; tambah spec **B10b `/tentang`** (sebelumnya tidak ada di `02` padahal `status.md` memintanya) |
 
 **Ringkasan koreksi v1.1:**
 

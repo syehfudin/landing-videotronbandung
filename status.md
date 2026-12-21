@@ -13,7 +13,7 @@ Diperbarui oleh `infrabot` setiap task selesai. Jangan hapus baris; ubah status 
 | A7 Head hygiene + OG image | WIP | `site/index.html` (diff 13 baris) | `meta keywords` dihapus, `twitter:image` ditambah, title homepage dide-kannibalisasi jadi `Videotron Bandung - Teman Kita | LED, Instalasi, Service` (56 char) per review affiliate; foto 1200x630 masih IN-4; butuh ACC-2 |
 | A8 Search Console + Bing | BLOCKED | `evidence/A1-dns.txt` | TXT/MX kosong, 0 meta verifikasi; butuh ACC-1 (TXT) atau ACC-2 (file) + ACC-3 |
 | A9 Baseline GSC/PSI/crawl | BLOCKED | `evidence/A1-assets.txt` | Snapshot crawl/bobot sudah ada; ekspor GSC butuh ACC-3. PSI bisa jalan tanpa akses bila diminta |
-| B1 `/service-videotron-bandung` | TODO | — | prioritas 1 |
+| B1 `/service-videotron-bandung` | WIP | `site/service-videotron-bandung.html`; `site/sitemap.xml` | Halaman dibuat (1 H1, 3 JSON-LD valid: Service+FAQPage+Breadcrumb, CTA hero `wa`+`call`, 5 FAQ). Belum deploy (ACC-2); biaya menunggu IN-1; link masuk baru 2 (card + footer homepage), menunggu B7/B9/blog |
 | B2 `/sparepart/` + SKU | BLOCKED | — | menunggu IN-1, IN-2 |
 | B3 `/pengadaan-videotron` | TODO | — | butuh IN-4 untuk dokumen |
 | B4 `/layanan/maintenance-videotron` | TODO | — | butuh IN-6 |
@@ -54,4 +54,5 @@ Diperbarui oleh `infrabot` setiap task selesai. Jangan hapus baris; ubah status 
 |---|---|---|
 | 2026-12-21 | — | Paket handoff dibuat (dokumen 00–02) |
 | 2026-12-21 | A1 | Discovery selesai: stack statis + LiteSpeed/fresh.co.id + Cloudflare, tanpa build step, tanpa version control. Koreksi audit: `www` resolve 200 (bukan NXDOMAIN), kompresi br/gzip sudah aktif. Sumber ditarik ke `site/` (index, assets, 404, robots, sitemap); draft A6/A7 + `.htaccess.proposed` siap, belum di-deploy |
-| 2026-12-21 | A4/A6/A7 | Tindak lanjut review affiliate v1.1: `01` A4 diperbaiki (cabang `wa_sparepart` + `sku`, listener `form_submit`/`form_name`), `site/assets/tracking.js` dibuat (belum ditautkan), title homepage diganti (de-kanibalisasi, 56 char) + og:title, atribut `data-cta/service/location` dipasang, aturan `/path/`→301 dan `/index.html`→`/` ditambahkan ke `.htaccess.proposed` |
+| 2026-12-21 | A4/A6/A7 | Tindak lanjut review affiliate v1.1: `01` A4 diperbaiki (cabang `wa_sparepart` + `sku`, listener `form_submit`/`form_name`), `site/assets/tracking.js` dibuat (belum ditautkan), title homepage diganti (de-kanibalisasi, 56 char) + og:title, atribut `data-cta/service/location` dipasang, aturan `/path/`→301 dan `/index.html`→`/` ditambahkan ke `nginx/default.conf` |
+| 2026-12-21 | B1 | Halaman `/service-videotron-bandung` dibangun: hero 2 CTA, 6 gejala, 3 langkah, 5 komponen, troubleshooting 4 kasus, biaya `TODO(IN-1)` tanpa klaim gratis, 5 FAQ; schema Service+FAQPage+BreadcrumbList; nginx `try_files $uri $uri.html` + sembunyikan `.html`; homepage menaut + `@id` LocalBusiness; sitemap 2 URL |

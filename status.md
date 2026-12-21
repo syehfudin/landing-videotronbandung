@@ -21,8 +21,8 @@ Diperbarui oleh `infrabot` setiap task selesai. Jangan hapus baris; ubah status 
 | B6 `/layanan/konsultasi-videotron` | TODO | — | — |
 | B7 `/harga-videotron-bandung` | BLOCKED | — | menunggu IN-1 |
 | B8 `/proyek/` + 3 studi kasus | BLOCKED | — | menunggu foto + izin klien |
-| B9 `/area-layanan` | TODO | — | — |
-| B10 `/kontak` + `/tentang` | TODO | — | butuh IN-3 |
+| B9 `/area-layanan` | WIP | `site/area-layanan.html` | 9 kota/kabupaten sebagai H3 + catatan geografis (tanpa estimasi waktu respons — `CONFIRM`), layanan terkait, schema LocalBusiness `@id` + `areaServed` 9 area + Breadcrumb. Bukti proyek per kota menunggu IN-7. Belum deploy (ACC-2) |
+| B10 `/kontak` + `/tentang` | WIP | `site/kontak.html`; `site/assets/contact-form.js` | `/kontak` dibuat: WA utama+kedua, telepon, email, form (nama/WA/kebutuhan/pesan) yang menyusun pesan WA tanpa backend, `form_submit` tanpa PII. Alamat & jam `TODO(IN-3)` (schema belum `streetAddress`/`openingHours`). `/tentang` belum ada spesifikasi di `02` v1.1 |
 | B11 Blog 2 artikel | TODO | — | — |
 | C1 Product schema + Merchant Center | BLOCKED | — | menunggu IN-1, IN-2 |
 | C2 Template SKU | BLOCKED | — | menunggu IN-1 |
@@ -57,3 +57,4 @@ Diperbarui oleh `infrabot` setiap task selesai. Jangan hapus baris; ubah status 
 | 2026-12-21 | A4/A6/A7 | Tindak lanjut review affiliate v1.1: `01` A4 diperbaiki (cabang `wa_sparepart` + `sku`, listener `form_submit`/`form_name`), `site/assets/tracking.js` dibuat (belum ditautkan), title homepage diganti (de-kanibalisasi, 56 char) + og:title, atribut `data-cta/service/location` dipasang, aturan `/path/`→301 dan `/index.html`→`/` ditambahkan ke `nginx/default.conf` |
 | 2026-12-21 | B1 | Halaman `/service-videotron-bandung` dibangun: hero 2 CTA, 6 gejala, 3 langkah, 5 komponen, troubleshooting 4 kasus, biaya `TODO(IN-1)` tanpa klaim gratis, 5 FAQ; schema Service+FAQPage+BreadcrumbList; nginx `try_files $uri $uri.html` + sembunyikan `.html`; homepage menaut + `@id` LocalBusiness; sitemap 2 URL |
 | 2026-12-21 | B4/B5 | Halaman `/layanan/instalasi-videotron` dan `/layanan/maintenance-videotron` dibangun (masing-masing 4 FAQ, schema Service+FAQPage+Breadcrumb; maintenance + OfferCatalog 3 paket). Link masuk 3–4 halaman lain, sitemap 4 URL, footer lintas-halaman diperbarui. Paket/SLA menunggu IN-6, galeri menunggu IN-4 |
+| 2026-12-21 | B9/B10 | Halaman `/area-layanan` (9 H3 kota, schema LocalBusiness `@id`+areaServed) dan `/kontak` (4 kanal kontak, form penyusun pesan WA via `contact-form.js`, schema LocalBusiness tanpa field IN-3) dibangun. Footer lintas-halaman distandardisasi, sitemap 6 URL, 0 link mati |

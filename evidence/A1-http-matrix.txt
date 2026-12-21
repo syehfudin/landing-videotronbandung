@@ -1,0 +1,13 @@
+﻿=== status / redirect matrix (AllowAutoRedirect=false) ===
+http://videotronbandung.com/                               -> 301  Location=https://videotronbandung.com/
+http://www.videotronbandung.com/                           -> 301  Location=https://www.videotronbandung.com/
+https://www.videotronbandung.com/                          -> 200  Location=
+https://videotronbandung.com/                              -> 200  Location=
+https://videotronbandung.com/index.html                    -> 200  Location=
+https://videotronbandung.com/robots.txt                    -> 200  Location=
+https://videotronbandung.com/sitemap.xml                   -> 200  Location=
+https://videotronbandung.com/halaman-tidak-ada-xyz         -> 404  Location=
+https://videotronbandung.com/?utm_source=probe             -> 200  Location=
+https://videotronbandung.com/.git/config                   -> 403  Location=
+https://videotronbandung.com/.env                          -> 403  Location=
+https://videotronbandung.com/assets/                       -> 403  Location=

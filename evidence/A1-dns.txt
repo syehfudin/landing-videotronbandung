@@ -1,0 +1,132 @@
+﻿=== videotronbandung.com A ===
+
+Name                  Type IPAddress      
+----                  ---- ---------      
+videotronbandung.com     A 172.67.139.232 
+videotronbandung.com     A 104.21.62.227  
+videotronbandung.com    NS                
+videotronbandung.com    NS                
+ken.ns.cloudflare.com    A 108.162.193.127
+ken.ns.cloudflare.com    A 172.64.33.127  
+ken.ns.cloudflare.com    A 173.245.59.127 
+
+
+
+=== NS ===
+Select-Object : Property "NameHost" cannot be found.
+At line:8 char:52
++ ... bandung.com -Type NS | Select-Object -ExpandProperty NameHost) -join  ...
++                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (Microsoft.DnsClient.Commands.DnsRecord_A:PSObject) [Select-Object], PS 
+   ArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Commands.SelectObjectCommand
+ 
+Select-Object : Property "NameHost" cannot be found.
+At line:8 char:52
++ ... bandung.com -Type NS | Select-Object -ExpandProperty NameHost) -join  ...
++                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (Microsoft.DnsClient.Commands.DnsRecord_A:PSObject) [Select-Object], PS 
+   ArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Commands.SelectObjectCommand
+ 
+Select-Object : Property "NameHost" cannot be found.
+At line:8 char:52
++ ... bandung.com -Type NS | Select-Object -ExpandProperty NameHost) -join  ...
++                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (Microsoft.DnsClient.Commands.DnsRecord_A:PSObject) [Select-Object], PS 
+   ArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Commands.SelectObjectCommand
+ 
+Select-Object : Property "NameHost" cannot be found.
+At line:8 char:52
++ ... bandung.com -Type NS | Select-Object -ExpandProperty NameHost) -join  ...
++                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (Microsoft.DnsClient.Commands.DnsRecord_A:PSObject) [Select-Object], PS 
+   ArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Commands.SelectObjectCommand
+ 
+Select-Object : Property "NameHost" cannot be found.
+At line:8 char:52
++ ... bandung.com -Type NS | Select-Object -ExpandProperty NameHost) -join  ...
++                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (Microsoft.DnsClient.Commands.DnsRecord_A:PSObject) [Select-Object], PS 
+   ArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Commands.SelectObjectCommand
+ 
+Select-Object : Property "NameHost" cannot be found.
+At line:8 char:52
++ ... bandung.com -Type NS | Select-Object -ExpandProperty NameHost) -join  ...
++                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (Microsoft.DnsClient.Commands.DnsRecord_A:PSObject) [Select-Object], PS 
+   ArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Commands.SelectObjectCommand
+ 
+kimora.ns.cloudflare.com; ken.ns.cloudflare.com; ken.ns.cloudflare.com; kimora.ns.cloudflare.com
+=== SOA ===
+ken.ns.cloudflare.com
+=== www A/AAAA ===
+
+Name                     Type IPAddress                
+----                     ---- ---------                
+www.videotronbandung.com AAAA 2606:4700:3030::ac43:8be8
+www.videotronbandung.com AAAA 2606:4700:3031::6815:3ee3
+www.videotronbandung.com    A 104.21.62.227            
+www.videotronbandung.com    A 172.67.139.232           
+videotronbandung.com       NS                          
+videotronbandung.com       NS                          
+ken.ns.cloudflare.com       A 173.245.59.127           
+ken.ns.cloudflare.com       A 108.162.193.127          
+ken.ns.cloudflare.com       A 172.64.33.127            
+
+
+
+=== MX ===
+
+Name                           Type   TTL   Section    NameHost                                                        
+----                           ----   ---   -------    --------                                                        
+videotronbandung.com           NS     62460 Authority  ken.ns.cloudflare.com                                           
+videotronbandung.com           NS     62460 Authority  kimora.ns.cloudflare.com                                        
+
+Name       : ken.ns.cloudflare.com
+QueryType  : A
+TTL        : 73889
+Section    : Additional
+IP4Address : 108.162.193.127
+
+
+Name       : ken.ns.cloudflare.com
+QueryType  : A
+TTL        : 73889
+Section    : Additional
+IP4Address : 172.64.33.127
+
+
+Name       : ken.ns.cloudflare.com
+QueryType  : A
+TTL        : 73889
+Section    : Additional
+IP4Address : 173.245.59.127
+
+
+
+
+=== TXT ===
+
+Name                  Strings
+----                  -------
+videotronbandung.com         
+videotronbandung.com         
+ken.ns.cloudflare.com        
+ken.ns.cloudflare.com        
+ken.ns.cloudflare.com        
+
+
+
+=== _dmarc TXT ===
+
+=== hosting temp hostname ===
+videotronbandung.com.fresh.co.id -> 194.163.42.64
+fresh.co.id -> 194.163.42.64
+=== temankita.id A / NS ===
+104.21.22.205, 172.67.206.236
+kara.ns.cloudflare.com; earl.ns.cloudflare.com; earl.ns.cloudflare.com; kara.ns.cloudflare.com

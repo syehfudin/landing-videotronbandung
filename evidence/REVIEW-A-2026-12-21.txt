@@ -1,0 +1,130 @@
+﻿# REVIEW TASK A - 2026-12-21 (affiliate-marketing) - read-only crawl
+
+## 1) Redirect chain https://www.videotronbandung.com/
+--- curl -I https://www.videotronbandung.com/
+HTTP/1.1 200 OK
+Date: Mon, 21 Dec 2026 11:06:41 GMT
+Content-Type: text/html; charset=utf-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://b.nel.cloudflare.com/report?s=v2%3A1FqfWZOSvVxktg1gbx9tQZlDU8mJVXuvyFZXK1UwIOjC7o8Krauk3aJA1LVm36VWAsV609gR3Wh%2Fre7CKescGfS9DVEPH%2FQVWcby%2FRO7jvRueZ9CiPQnGTJu1y0MMgY0KszLc%2BGFPxXkI7Y%3D"}]}
+last-modified: Mon, 21 Dec 2026 07:25:51 GMT
+referrer-policy: strict-origin-when-cross-origin
+Server: cloudflare
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+x-xss-protection: 1; mode=block
+cf-cache-status: DYNAMIC
+vary: accept-encoding
+CF-RAY: a6d66b3b8bb39aad-SIN
+alt-svc: h3=":443"; ma=86400
+
+
+## 2) Redirect http -> https
+HTTP/1.1 301 Moved Permanently
+Date: Mon, 21 Dec 2026 11:06:42 GMT
+Content-Type: text/html
+Transfer-Encoding: chunked
+Connection: keep-alive
+location: https://videotronbandung.com/
+referrer-policy: strict-origin-when-cross-origin
+Server: cloudflare
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+x-xss-protection: 1; mode=block
+cf-cache-status: DYNAMIC
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://b.nel.cloudflare.com/report?s=v2%3AtoHbjqyJYzznF7MRpKnyc%2FKwTfyWL32eoe7AvE5O4yNKcO8d59sHZ6%2FaDaPPUtS5O14FzWAtiiq5M5A0J4NewTkXG8wpA110VY4%2BhkGPTolhOFic843%2FuO1aSEVa5enzf9D5%2FtMwsw%3D%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+CF-RAY: a6d66b3d4cb715fe-SIN
+alt-svc: h3=":443"; ma=86400
+
+
+## 3) Trailing slash /kontak/
+HTTP/1.1 404 Not Found
+Date: Mon, 21 Dec 2026 11:06:42 GMT
+Content-Type: text/html; charset=utf-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://b.nel.cloudflare.com/report?s=v2%3ATKtiPRBA3yEELFRmYIjIKLKdqCy2KVHTJTIL8Z8FsW4F5RrkGv0I46jFZUIrY5aQ%2B6%2FsVD%2FKXhTehxYIJMqOmCHzzvKUGu%2FdL7Gp5iZdmFQa3k2wOWaTdNN0cyiAHaMd6dgCiRqBAA%3D%3D"}]}
+referrer-policy: strict-origin-when-cross-origin
+Server: cloudflare
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+x-xss-protection: 1; mode=block
+cf-cache-status: DYNAMIC
+vary: accept-encoding
+CF-RAY: a6d66b3ea860fd32-SIN
+alt-svc: h3=":443"; ma=86400
+
+
+## 4) Headers apex + compression request
+HTTP/1.1 200 OK
+Date: Mon, 21 Dec 2026 11:06:42 GMT
+Content-Type: text/html; charset=utf-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://b.nel.cloudflare.com/report?s=v2%3AoL5Tunc%2FcHOXuz93TG5nx0aggaRagyG1dNcUaJICwyLo9cu%2BQ%2FUZ2%2F8ycLegZNBm%2FFPuUaKz30jZZ7YxKI2cBsmYpsAfTv66zJqBIlYWBBVHxsMwE1WnhZvTC0i7RCzAvz4CzBGAFA%3D%3D"}]}
+last-modified: Mon, 21 Dec 2026 07:25:51 GMT
+referrer-policy: strict-origin-when-cross-origin
+Server: cloudflare
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+x-xss-protection: 1; mode=block
+cf-cache-status: DYNAMIC
+vary: accept-encoding
+Content-Encoding: br
+CF-RAY: a6d66b404a90fd0e-SIN
+alt-svc: h3=":443"; ma=86400
+
+
+## 5) 404 status
+HTTP/1.1 404 Not Found
+Date: Mon, 21 Dec 2026 11:06:42 GMT
+Content-Type: text/html; charset=utf-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://b.nel.cloudflare.com/report?s=v2%3Aa8vK5AaEeky1rbj8a2wluOUxv2Mae%2Fxb1Elxmc1RMox0Zt3cPaA%2B42K8k9cSMQ20I1ZfPBHDOwLDmqkCXzadrviZyil1oLgCs67SKKgmvsMo%2Fq4huQrRZ3QmMkiSfK1AJNKlKO9A3w%3D%3D"}]}
+referrer-policy: strict-origin-when-cross-origin
+Server: cloudflare
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+x-xss-protection: 1; mode=block
+cf-cache-status: DYNAMIC
+vary: accept-encoding
+CF-RAY: a6d66b41998a9c15-SIN
+alt-svc: h3=":443"; ma=86400
+
+
+## 6) robots.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://videotronbandung.com/sitemap.xml
+
+## 7) sitemap.xml loc count
+loc count = 1
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://videotronbandung.com/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>
+
+## 8) Tracking presence on homepage HTML
+googletagmanager = 0
+gtag = 0
+dataLayer = 0
+facebook.net = 0
+cloudflareinsights = 1
+tracking.js = 0
+## 9) meta keywords / og:image
+<meta name="keywords" content="videotron bandung, LED videotron bandung, jasa videotron bandung, service videotron bandung, instalasi videotron bandung, maintenance videotron, troubleshooting videotron, wall display bandung, running text bandung, teman kita" />
+<meta property="og:image" content="https://videotronbandung.com/assets/logo.png" />
+## 10) H1 count = 1

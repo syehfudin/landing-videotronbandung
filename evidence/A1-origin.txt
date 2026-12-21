@@ -1,0 +1,6 @@
+﻿=== subdomain A-record scan ===
+=== crt.sh certificate transparency (public) ===
+crt.sh ERR: The remote server returned an error: (502) Bad Gateway.
+=== direct origin via hosting temp hostname (no Cloudflare) ===
+https://videotronbandung.com.fresh.co.id/ -> 500  Server=LiteSpeed
+http://videotronbandung.com.fresh.co.id/ -> 500  Server=LiteSpeed

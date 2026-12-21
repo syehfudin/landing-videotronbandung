@@ -1,0 +1,11 @@
+﻿=== asset weights (decompressed) ===
+/                                                                17431 B  cf=DYNAMIC
+/index.html                                                      17431 B  cf=DYNAMIC
+/assets/style.css                                                 8097 B  cf=HIT
+/assets/extra.css                                                 1539 B  cf=HIT
+/assets/fonts.css                                                 9212 B  cf=HIT
+/assets/main.js                                                   1389 B  cf=HIT
+/assets/logo.png                                                 15799 B  cf=HIT
+/assets/fonts/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2         48368 B  cf=HIT
+/robots.txt                                                         74 B  cf=HIT
+/sitemap.xml                                                       272 B  cf=DYNAMIC

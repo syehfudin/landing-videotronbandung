@@ -1,4 +1,29 @@
+# .env (lihat .env.example)
 .env
+.env.*
+!.env.example
+
+# backup lokal
 *.bak-*
 *.bak-*.yml
+
+# OS / editor
 .DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/settings.json
+
+# secrets
+*.pem
+*.key
+
+# build & cache
+node_modules/
+dist/
+.cache/
+*.log
+
+# artefak berat baseline SEO (simpan di luar git)
+seo/baseline/*.json
+seo/baseline/**/Screenshot*.png

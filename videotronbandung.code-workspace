@@ -1,0 +1,18 @@
+{
+  "folders": [
+    {
+      "name": "videotronbandung",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "files.encoding": "utf8",
+    "files.eol": "\n",
+    "editor.tabSize": 2,
+    "files.trimTrailingWhitespace": true,
+    "search.exclude": {
+      "**/evidence/**": true,
+      "**/seo/baseline/**": true
+    }
+  }
+}

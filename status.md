@@ -1,0 +1,57 @@
+# Status kerja
+
+Diperbarui oleh `infrabot` setiap task selesai. Jangan hapus baris; ubah status + tambah bukti.
+
+| Task | Status | Bukti | Catatan |
+|---|---|---|---|
+| A1 Discovery & peta repo | DONE | `discovery.md`; `evidence/A1-*` | Situs statis di shared hosting fresh.co.id (LiteSpeed) + Cloudflare; tanpa build step; sumber ditarik ke `site/` |
+| A2 `www` 301 + HSTS | BLOCKED | `evidence/A1-http-matrix.txt` | `www` sudah resolve & jawab 200 (bukan NXDOMAIN); butuh ACC-1 (Redirect Rule) + ACC-2 (HSTS) |
+| A3 robots + sitemap multi-URL | BLOCKED | `evidence/A1-robots.txt`, `A1-sitemap.xml` | robots/sitemap sudah ada (1 URL); update menunggu URL B1+ dan ACC-2 (upload) + ACC-3 (submit) |
+| A4 GA4 + GTM + 4 event | BLOCKED | `evidence/A1-tags.txt`; `site/assets/tracking.js` | Tidak ada tag sama sekali; butuh IN-5/ACC-4. `tracking.js` sudah disiapkan (mapping `wa/call/wa_sparepart/form` + `sku`, `form_submit`+`form_name`) dan belum ditautkan sampai GTM ada. Wajib Consent Mode v2 default denied (tidak ada CMP) |
+| A5 Header keamanan + kompresi | BLOCKED | `evidence/A1-headers.txt`; `site/.htaccess.proposed` | Kompresi br/gzip sudah aktif; HSTS absen. Draft `.htaccess.proposed` siap (HSTS tanpa `preload`), butuh ACC-2 + merge dengan `.htaccess` origin |
+| A6 404 + normalisasi URL | BLOCKED | `evidence/A1-404.html`; `site/404.html`; `site/.htaccess.proposed` | 404 custom status benar tapi tanpa 3 link/WA; draft v2 siap. `/kontak/` → 404 (konfirmasi review affiliate); aturan `/path/`→301 dan `/index.html`→`/` sudah ditulis di `.htaccess.proposed`. Butuh ACC-2 |
+| A7 Head hygiene + OG image | WIP | `site/index.html` (diff 13 baris) | `meta keywords` dihapus, `twitter:image` ditambah, title homepage dide-kannibalisasi jadi `Videotron Bandung - Teman Kita | LED, Instalasi, Service` (56 char) per review affiliate; foto 1200x630 masih IN-4; butuh ACC-2 |
+| A8 Search Console + Bing | BLOCKED | `evidence/A1-dns.txt` | TXT/MX kosong, 0 meta verifikasi; butuh ACC-1 (TXT) atau ACC-2 (file) + ACC-3 |
+| A9 Baseline GSC/PSI/crawl | BLOCKED | `evidence/A1-assets.txt` | Snapshot crawl/bobot sudah ada; ekspor GSC butuh ACC-3. PSI bisa jalan tanpa akses bila diminta |
+| B1 `/service-videotron-bandung` | TODO | — | prioritas 1 |
+| B2 `/sparepart/` + SKU | BLOCKED | — | menunggu IN-1, IN-2 |
+| B3 `/pengadaan-videotron` | TODO | — | butuh IN-4 untuk dokumen |
+| B4 `/layanan/maintenance-videotron` | TODO | — | butuh IN-6 |
+| B5 `/layanan/instalasi-videotron` | TODO | — | — |
+| B6 `/layanan/konsultasi-videotron` | TODO | — | — |
+| B7 `/harga-videotron-bandung` | BLOCKED | — | menunggu IN-1 |
+| B8 `/proyek/` + 3 studi kasus | BLOCKED | — | menunggu foto + izin klien |
+| B9 `/area-layanan` | TODO | — | — |
+| B10 `/kontak` + `/tentang` | TODO | — | butuh IN-3 |
+| B11 Blog 2 artikel | TODO | — | — |
+| C1 Product schema + Merchant Center | BLOCKED | — | menunggu IN-1, IN-2 |
+| C2 Template SKU | BLOCKED | — | menunggu IN-1 |
+| C3 Alur order WA + form | TODO | — | — |
+| D1 Konversi iklan | TODO | — | setelah A4 |
+| D2 QA gate | TODO | — | — |
+| D3 Laporan bulanan | TODO | — | opsional |
+
+## Blocker aktif
+
+**Akses (blocking seluruh Grup A, dari `discovery.md` §5)**
+- ACC-1 akses Cloudflare zone `videotronbandung.com` (DNS, Redirect Rules, SSL/TLS, purge cache) → A2, A3, A5, A8
+- ACC-2 akses host deploy stack Docker/nginx (atau keputusan tetap memakai shared hosting fresh.co.id) → A3, A4, A5, A6, A7, deploy B
+- ACC-3 akses Google Search Console + Bing Webmaster → A3 submit, A8, A9
+- ACC-4 akses GA4 + GTM (= IN-5) → A4, D1
+- ACC-5 ✅ remote repo terpasang: `github.com/syehfudin/landing-videotronbandung` (branch `main`); deploy = stack Docker + nginx di repo, bukan cPanel
+
+**Input pemilik**
+- IN-1 daftar SKU + harga + stok
+- IN-2 ongkir + ekspedisi
+- IN-3 alamat/entitas legal + jam operasional
+- IN-4 dokumen legal + foto proyek (termasuk foto OG 1200x630) + izin logo klien
+- IN-5 akses GA4/GTM
+- IN-6 isi SLA maintenance
+- IN-7 bukti proyek per kota
+
+## Log perubahan
+| Tanggal | Task | Ringkasan |
+|---|---|---|
+| 2026-12-21 | — | Paket handoff dibuat (dokumen 00–02) |
+| 2026-12-21 | A1 | Discovery selesai: stack statis + LiteSpeed/fresh.co.id + Cloudflare, tanpa build step, tanpa version control. Koreksi audit: `www` resolve 200 (bukan NXDOMAIN), kompresi br/gzip sudah aktif. Sumber ditarik ke `site/` (index, assets, 404, robots, sitemap); draft A6/A7 + `.htaccess.proposed` siap, belum di-deploy |
+| 2026-12-21 | A4/A6/A7 | Tindak lanjut review affiliate v1.1: `01` A4 diperbaiki (cabang `wa_sparepart` + `sku`, listener `form_submit`/`form_name`), `site/assets/tracking.js` dibuat (belum ditautkan), title homepage diganti (de-kanibalisasi, 56 char) + og:title, atribut `data-cta/service/location` dipasang, aturan `/path/`→301 dan `/index.html`→`/` ditambahkan ke `.htaccess.proposed` |

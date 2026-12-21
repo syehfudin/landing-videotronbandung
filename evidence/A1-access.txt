@@ -1,0 +1,44 @@
+﻿=== local CLI ===
+wrangler     not found
+cloudflared  not found
+gh           not found
+git          C:\Program Files\Git\cmd\git.exe
+node         C:\Users\cafs-dev-02\AppData\Local\nodejs\node.exe
+npx          C:\Users\cafs-dev-02\AppData\Local\nodejs\npx.ps1
+gcloud       not found
+aws          not found
+=== credential stores (presence only) ===
+C:\Users\cafs-dev-02\.wrangler                       False
+C:\Users\cafs-dev-02\.cloudflared                    False
+C:\Users\cafs-dev-02\AppData\Roaming\xdg.config\.wrangler False
+C:\Users\cafs-dev-02\.config\gcloud                  False
+C:\Users\cafs-dev-02\.config\gsc                     False
+=== env tokens (presence only) ===
+CLOUDFLARE_API_TOKEN     False
+CLOUDFLARE_ACCOUNT_ID    False
+CF_API_TOKEN             False
+GA4_PROPERTY_ID          False
+GTM_ID                   False
+=== local git repo ===
+HEAD
+git : fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+At line:15 char:3
++   git -C . rev-parse --abbrev-ref HEAD
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (fatal: ambiguou...e working tree.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+git : fatal: your current branch 'master' does not have any commits yet
+At line:16 char:3
++   git -C . log --oneline -5 2>&1
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (fatal: your cur...any commits yet:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+remotes: 
+=== site source present locally? ===
+.\index.html             False
+.\site\index.html        False
+.\assets\style.css       False

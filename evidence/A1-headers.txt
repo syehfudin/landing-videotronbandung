@@ -1,0 +1,76 @@
+﻿=== headers, Accept-Encoding: br, gzip, deflate ===
+--- GET /  status=200  Content-Length=-1
+    Transfer-Encoding: chunked
+    Connection: keep-alive
+    Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+    Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://b.nel.cloudflare.com/report?s=v2%3ArvO2Qr02UDbMnn5t%2B%2BrLIbHqpRXnVERUz1XOqn9%2FPqob9gRsE%2FVxC9A8%2BhvcgRtU1ipQo9Y4ohIXnnjognMGzENdt0tLwdyKr%2FzPMehATcUrqB130wJH3WyafV4V667eQXw%2FZXiU6g%3D%3D"}]}
+    referrer-policy: strict-origin-when-cross-origin
+    x-content-type-options: nosniff
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 1; mode=block
+    cf-cache-status: DYNAMIC
+    vary: accept-encoding
+    Server-Timing: cfCacheStatus;desc="DYNAMIC",cfEdge;dur=28,cfOrigin;dur=27
+    Content-Encoding: br
+    CF-RAY: a6d662082eaa9438-SIN
+    alt-svc: h3=":443"; ma=86400
+    Content-Type: text/html; charset=utf-8
+    Date: Mon, 21 Dec 2026 11:00:25 GMT
+    Last-Modified: Mon, 21 Dec 2026 07:25:51 GMT
+    Server: cloudflare
+--- GET /assets/style.css  status=200  Content-Length=-1
+    Transfer-Encoding: chunked
+    Connection: keep-alive
+    Content-Encoding: gzip
+    Age: 18703
+    cf-cache-status: HIT
+    vary: accept-encoding
+    Server-Timing: cfCacheStatus;desc="HIT",cfEdge;dur=23,cfOrigin;dur=0
+    Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://b.nel.cloudflare.com/report?s=v2%3AWZVND8KPFyhIUAawpbGeJc6MH7kdJT8xctNXgOXSuupdnEScJs5plYr%2B6LKJhIy6FywSm9LIk7jHCikHDG52vaBFATQNTPBF%2F5CkGd0VaF%2FdjFPtzMMUpWXXIZBh9%2BX%2Bus7IFK0dhQ%3D%3D"}]}
+    Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+    CF-RAY: a6d66208c8489438-SIN
+    alt-svc: h3=":443"; ma=86400
+    Cache-Control: public, max-age=604800, immutable
+    Content-Type: text/css
+    Date: Mon, 21 Dec 2026 11:00:25 GMT
+    Expires: Mon, 28 Dec 2026 05:48:41 GMT
+    ETag: W/"6b28a794-1fa1"
+    Last-Modified: Mon, 21 Dec 2026 04:14:12 GMT
+    Server: cloudflare
+--- GET /assets/main.js  status=200  Content-Length=-1
+    Transfer-Encoding: chunked
+    Connection: keep-alive
+    Content-Encoding: gzip
+    Age: 18703
+    cf-cache-status: HIT
+    vary: accept-encoding
+    Server-Timing: cfCacheStatus;desc="HIT",cfEdge;dur=9,cfOrigin;dur=0
+    Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://b.nel.cloudflare.com/report?s=v2%3A24ekoLYymR799Pyeh2Wxb385i3aYoC1zb4Y24ZnmAUoTNo5kR27CmnW9z9CTG1wRahEY%2BJB4kIZf9yOGfDY4l9XWILPdMRidkUGJKFt1hjWqNx6fFFCWdF7J29ydDgfKSZKsM7WNGg%3D%3D"}]}
+    Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+    CF-RAY: a6d6620909489438-SIN
+    alt-svc: h3=":443"; ma=86400
+    Cache-Control: public, max-age=604800, immutable
+    Content-Type: application/javascript; charset=utf-8
+    Date: Mon, 21 Dec 2026 11:00:25 GMT
+    Expires: Mon, 28 Dec 2026 05:48:41 GMT
+    ETag: W/"6b28a794-56d"
+    Last-Modified: Mon, 21 Dec 2026 04:14:12 GMT
+    Server: cloudflare
+--- GET /assets/logo.png  status=200  Content-Length=15799
+    Connection: keep-alive
+    Age: 18703
+    cf-cache-status: HIT
+    Server-Timing: cfCacheStatus;desc="HIT",cfEdge;dur=7,cfOrigin;dur=0
+    Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://b.nel.cloudflare.com/report?s=v2%3AvV%2FG1aLiRqhGijGz5vUzaOZjiyLenaG5zUOeM89LNulbOXYNHly4NrCQeIfGTH0z6pLNxToizPMRoMZh9Z3AaKQeNSSC9zXtbLvovIu06VmcnzfdAJAJgrUs81RA%2ByDEsPU8UIWkag%3D%3D"}]}
+    Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+    CF-RAY: a6d6620949e39438-SIN
+    alt-svc: h3=":443"; ma=86400
+    Accept-Ranges: bytes
+    Content-Length: 15799
+    Cache-Control: public, max-age=604800, immutable
+    Content-Type: image/png
+    Date: Mon, 21 Dec 2026 11:00:25 GMT
+    Expires: Mon, 28 Dec 2026 05:48:41 GMT
+    ETag: "6b28a794-3db7"
+    Last-Modified: Mon, 21 Dec 2026 04:14:12 GMT
+    Server: cloudflare

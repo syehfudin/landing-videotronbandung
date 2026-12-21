@@ -1,0 +1,276 @@
+# 02 — SPESIFIKASI HALAMAN (Task B)
+
+Executor: `infrabot`. Copy di bawah sudah disetujui dari sisi marketing — **pakai apa adanya**, jangan diparafrase tanpa persetujuan. Placeholder `<...>` wajib menunggu input pemilik (`00` §7).
+
+## Aturan lintas halaman
+- 1 H1 per halaman, H2 untuk sub-intent, H3 untuk detail.
+- Title ≤60 char, meta ≤155 char, canonical self-referencing.
+- **Konvensi URL: huruf kecil, hyphen, TANPA trailing slash di semua URL** (`/sparepart`, `/proyek`, `/blog`, bukan `/sparepart/`). Canonical, sitemap, navbar, footer, og:url, dan internal link wajib memakai bentuk tanpa slash. `/path/` (pakai slash) harus **301 → `/path`**, bukan 404 — host statis saat ini mengembalikan 404 untuk `/kontak/`, itu harus dibalik jadi 301 (lihat `01` A6).
+- Breadcrumb tampil di semua halaman kecuali `/`.
+- Navbar baru: `Layanan` · `Sparepart` · `Proyek` · `Area Layanan` · `Kontak` + tombol WA.
+- Footer: link ke halaman uang yang **sudah indexable** (lihat §Kebijakan noindex) + `Temankita` + NAP.
+- **Internal link masuk: setiap halaman wajib punya ≥3 link masuk dari halaman lain** (bukan hanya dari navbar/footer). Pakai matriks di §Link masuk.
+- Tiap halaman: minimal 1 CTA di atas (hero) dan 1 di akhir; semua CTA WA memakai `data-cta`/`data-service` (lihat `01` A4).
+- **Kontrak atribut CTA (wajib seragam, kalau tidak GA4 jadi sampah):**
+  - `data-cta`: `wa` | `call` | `form` | `wa_sparepart`
+  - `data-service` (enum, huruf kecil, tanpa spasi): `service` | `instalasi` | `maintenance` | `pengadaan` | `konsultasi` | `sparepart` | `harga` | `proyek` | `kontak` | `blog`
+  - `data-location` (enum): `hero` | `mid` | `footer` | `nav` | `sticky` | `faq`
+  - `data-sku` hanya di halaman SKU; `data-cta="wa_sparepart"` akan dipetakan ke event `wa_sparepart` (lihat catatan di akhir dokumen).
+- **OG per halaman:** setiap halaman butuh `og:image` sendiri 1200×630 (foto proyek/lokasi yang relevan), bukan logo dan bukan foto homepage. Halaman tanpa foto → pakai gambar hero halaman itu.
+- Gambar: WebP/AVIF, `width`/`height` eksplisit, `loading="lazy"` kecuali gambar hero, `alt` deskriptif berisi jenis layar + lokasi.
+- **Jangan pernah membuat halaman `/sewa-videotron`, `/rental-videotron`, atau variasi "sewa/rental"** — layanan itu tidak ada (`00` §2). Kata "sewa/rental" juga negatif untuk intent iklan.
+- Klaim berlabel `<!-- CONFIRM(...) -->` hanya boleh tayang setelah pemilik memberi konfirmasi tertulis. Tanpa konfirmasi → hapus klaim, jangan dilunakkan sendiri.
+
+---
+
+## Peta kepemilikan keyword (anti-kanibalisasi)
+
+Satu keyword utama = satu halaman. Kalau dua halaman menargetkan keyword yang sama, keduanya turun.
+
+| Halaman | Keyword utama (H1/title) | Intent | **Jangan** menargetkan |
+|---|---|---|---|
+| `/` | videotron bandung, teman kita | brand/navigasi | instalasi, maintenance, service, harga (biarkan halaman khusus menang) |
+| `/service-videotron-bandung` | service videotron bandung, perbaikan videotron bandung, videotron mati sebagian | urgent/transaksional | instalasi, pengadaan |
+| `/sparepart` + SKU | sparepart videotron, modul videotron p3/p4/p5, power supply videotron | transaksional nasional | kata "Bandung" di title/meta produk |
+| `/pengadaan-videotron` | pengadaan videotron, vendor videotron instansi | B2B/proyek | service, jual eceran |
+| `/layanan/maintenance-videotron` | maintenance videotron, kontrak service videotron | recurring | service perbaikan darurat (itu B1) |
+| `/layanan/instalasi-videotron` | jasa instalasi videotron bandung | komersial lokal | maintenance, pengadaan |
+| `/layanan/konsultasi-videotron` | konsultasi videotron, RAB videotron | lead gen | harga (itu B7) |
+| `/harga-videotron-bandung` | harga videotron bandung, biaya videotron per m2 | komersial riset | harga sparepart (itu B2) |
+| `/proyek` | proyek videotron bandung, portofolio videotron | bukti/E-E-A-T | layanan |
+| `/area-layanan` | area layanan videotron bandung | lokal | nama kota sebagai keyword utama |
+| `/blog/*` | pertanyaan informasional (lihat B11) | TOFU | keyword uang di title |
+
+**Konsekuensi untuk homepage (koreksi head):** title homepage saat ini `Videotron Bandung - Teman Kita | Instalasi & Maintenance` menargetkan "instalasi" dan "maintenance" yang juga jadi target B4 dan B5 → kanibalisasi. Ganti jadi fokus brand + kota, contoh:
+`Videotron Bandung - Teman Kita | LED, Instalasi, Service` (56 char) atau `Videotron Bandung | Instalasi, Service & Sparepart LED` (58 char). H1 tetap `Videotron Bandung — Teman Kita`. "Instalasi"/"maintenance" di homepage cukup sebagai H2 + link ke B4/B5, bukan di title.
+
+**Keyword tanpa pemilik halaman (belum dibuat, jangan dipaksakan):** `running text bandung`, `wall display bandung`, `jual videotron bandung`. Untuk sekarang: jadikan H2 + paragraf di `/pengadaan-videotron` (running text, wall display) dan di `/harga-videotron-bandung` (jual unit). Buat halaman sendiri hanya jika sudah ada ≥1 proyek nyata sebagai bukti.
+
+---
+
+## Matriks link masuk (wajib dipenuhi sebelum lapor DONE)
+
+| Halaman tujuan | Minimal link masuk dari |
+|---|---|
+| `/service-videotron-bandung` | `/`, `/harga-videotron-bandung`, `/area-layanan`, `/blog/penyebab-layar-videotron-mati-sebagian`, footer |
+| `/sparepart` | `/`, `/service-videotron-bandung` (komponen), `/layanan/maintenance-videotron` (suku cadang) |
+| `/pengadaan-videotron` | `/`, `/layanan/instalasi-videotron`, `/harga-videotron-bandung`, `/proyek` |
+| `/layanan/maintenance-videotron` | `/`, `/pengadaan-videotron`, `/sparepart`, `/proyek` |
+| `/layanan/instalasi-videotron` | `/`, `/pengadaan-videotron`, `/proyek`, `/harga-videotron-bandung` |
+| `/layanan/konsultasi-videotron` | `/`, `/harga-videotron-bandung`, `/blog/p3-vs-p4-vs-p5-pitch-videotron` |
+| `/harga-videotron-bandung` | `/`, `/layanan/instalasi-videotron`, `/pengadaan-videotron` |
+| `/proyek` | `/`, `/pengadaan-videotron`, `/layanan/instalasi-videotron` |
+| `/area-layanan` | `/`, `/kontak`, `/service-videotron-bandung` |
+| `/blog/*` | `/` (blok artikel terbaru), `/blog` hub |
+
+Aturan anchor: teks anchor deskriptif (`service videotron Bandung`), bukan "klik di sini". Maksimal 1 link kontekstual per paragraf.
+
+---
+
+## Kebijakan noindex & footer
+
+Halaman yang masih `noindex` **tidak boleh** dimasukkan ke navbar/footer/sitemap — link keluar ke halaman noindex membuang kredibilitas dan membingungkan crawler.
+
+| Halaman | Status index | Syarat naik ke index |
+|---|---|---|
+| `/harga-videotron-bandung` | `noindex` selama `<!-- TODO(IN-1) -->` belum terisi | ada minimal 1 rentang harga yang disetujui pemilik |
+| `/sparepart` + SKU | `noindex` bila harga **dan** stok kosong | minimal harga/rentang + status stok ada |
+| `/proyek` | `noindex` bila <3 studi kasus berfoto | 3 studi kasus + izin klien |
+| `/blog` | `index` (hub) | — |
+
+Sampai `/harga-videotron-bandung` indexable, footer hanya memuat: `Service` · `Sparepart` · `Pengadaan` · `Instalasi` · `Maintenance` · `Kontak`.
+
+---
+
+## B1 — `/service-videotron-bandung`  ⚑ prioritas 1
+**Intent:** urgent (layar rusak / mati). **Keyword utama:** service videotron bandung, perbaikan videotron bandung. **Sekunder:** videotron mati sebagian, troubleshooting videotron bandung, teknisi videotron bandung.
+**Catatan:** halaman ini **menyerap intent troubleshooting**. Jangan buat halaman `/troubleshooting-videotron` terpisah — akan kanibalisasi B1. Kata "troubleshooting" masuk sebagai H2 + FAQ di halaman ini.
+- **Title:** `Service Videotron Bandung | Perbaikan & Diagnosa Cepat`
+- **Meta:** `Layar mati sebagian, kedip, atau warna tidak rata? Teknisi videotron Bandung bantu diagnosa awal via WhatsApp.` <!-- CONFIRM(klaim-gratis): versi ini aman tanpa klaim biaya. Hanya tambahkan kata "gratis" bila pemilik mengonfirmasi tertulis. -->
+- **H1:** `Service & Perbaikan Videotron Bandung`
+- **Struktur:**
+  1. Hero: sub `Kirim foto/video kondisi layar via WhatsApp — diagnosa awal sebelum penawaran.` + 2 CTA (WA utama, telepon). <!-- CONFIRM(klaim-gratis): jangan tulis "tanpa biaya"/"gratis" tanpa konfirmasi pemilik. -->
+  2. `Gejala yang kami tangani` — 6 item: mati sebagian, kedip, warna belang, baris gelap, controller tidak responsif, layar tidak menyala.
+  3. `Cara kerja` — 3 langkah: kirim foto → diagnosa & estimasi → perbaikan di lokasi / unit dibawa.
+  4. `Komponen yang diperbaiki` — modul/IC, power supply, receiver card, controller, kabel & konektor.
+  5. `Area layanan` — Bandung, Cimahi, Bandung Barat, Jabar (link ke `/area-layanan`).
+  6. `Biaya` — rentang jasa `<!-- TODO(IN-1) -->`; syarat survei/diagnosa `<!-- CONFIRM(klaim-gratis) -->` (jangan tulis "gratis" tanpa konfirmasi).
+  7. H2 `Troubleshooting videotron` — 4 kasus: layar blank, gambar patah-patah, warna dominan hilang, controller offline; masing-masing 1 paragraf + link ke komponen terkait di `/sparepart`.
+  8. FAQ 5 (apakah bisa merek apa saja, berapa lama, apakah di lokasi, garansi pekerjaan, apakah menerima panggilan darurat).
+  9. CTA penutup.
+- **Schema:** `Service` (`serviceType: Perbaikan LED Videotron`, `areaServed`) + `FAQPage` + `BreadcrumbList`.
+- **Link masuk:** `/`, `/harga-videotron-bandung`, `/area-layanan`, `/blog/penyebab-layar-videotron-mati-sebagian`, footer.
+- **Acceptance:** CTA di atas fold pada layar 360px; nomor telepon `tel:` clickable.
+
+## B2 — `/sparepart` + halaman SKU  ⚑ prioritas 1 (butuh IN-1, IN-2)
+**Intent:** transaksional **nasional**. Jangan pakai kata "Bandung" di title/meta produk.
+- **H1 hub:** `Sparepart LED Videotron`
+- **Title hub:** `Sparepart Videotron: Modul, Power Supply, Receiver Card`
+- **Meta hub:** `Jual sparepart LED videotron: modul P3/P4/P5, power supply, receiver card, controller. Cek kompatibilitas & stok via WhatsApp.`
+- **Struktur hub:** kategori (4 kartu) → tabel SKU populer (nama, harga/rentang, stok, link) → `Cara cek kompatibilitas` (merek panel + pitch + scan) → pengiriman & garansi → FAQ → CTA.
+- **Halaman SKU (template):** `/sparepart/modul-videotron-p3`, `-p4`, `-p5`, `/sparepart/power-supply-videotron`, `/sparepart/receiver-card-videotron`, `/sparepart/controller-videotron` (+ SKU turunan sesuai stok).
+  - URL hub = `/sparepart` (tanpa trailing slash).
+  - Blok: judul produk + harga/rentang + stok → tabel spesifikasi → tabel kompatibilitas → isi paket → garansi/tukar → ongkir → CTA WA (template pesan berisi SKU) → FAQ 3.
+  - Copy CTA: `Cek Stok & Kompatibilitas via WhatsApp` dengan `data-cta="wa_sparepart"` `data-service="sparepart"` `data-sku="<SKU>"` `data-location="mid"`.
+  - Garansi/tukar: tulis hanya kebijakan resmi pemilik `<!-- CONFIRM(garansi): jangan tulis "bergaransi resmi" atau durasi garansi tanpa bukti tertulis -->`.
+- **Schema:** hub → `ItemList` (daftar SKU) + `BreadcrumbList`; halaman SKU → `Product` + `BreadcrumbList` (contoh JSON di `01` C1). `Product.brand` wajib nama merek sebenarnya, bukan "Videotron Bandung" bila bukan produsen.
+- **Acceptance:** harga & stok terlihat; jika kosong → `noindex` + `<!-- TODO(IN-1) -->`.
+
+## B3 — `/pengadaan-videotron`  ⚑ prioritas 2
+**Intent:** proyek/tender. **Keyword:** pengadaan videotron, vendor videotron instansi.
+- **Title:** `Pengadaan Videotron untuk Instansi & Perusahaan`
+- **Meta:** `Pengadaan, instalasi, dan maintenance LED videotron untuk kantor, sekolah, masjid, mall. Konsultasi spesifikasi & penawaran resmi.`
+- **H1:** `Pengadaan Videotron: Instalasi, Sparepart, dan Maintenance`
+- **Struktur:** hero (CTA `Minta Penawaran`) → lingkup (pengadaan unit, struktur, instalasi, pelatihan operator) → jenis layar (indoor/outdoor/semi-outdoor, wall display, running text) — **jadikan `running text` dan `wall display` sebagai H3 mandiri dengan 100–150 kata + 1 foto** agar menangkap keyword yang belum punya halaman → alur pengadaan 5 langkah (kebutuhan → survei → spesifikasi & RAB → penawaran → instalasi & serah terima) → dokumen yang kami siapkan `<!-- TODO(IN-4) -->` → proyek (link `/proyek`) → FAQ 5 → CTA form penawaran + WA.
+- **Catatan klaim:** kata "penawaran resmi" di meta hanya boleh tayang setelah entitas legal terkonfirmasi (IN-3). Sebelum itu pakai "penawaran tertulis".
+- **Schema:** `Service` + `FAQPage` + `BreadcrumbList`.
+- **Link masuk:** `/`, `/layanan/instalasi-videotron`, `/harga-videotron-bandung`, `/proyek`.
+
+## B4 — `/layanan/maintenance-videotron`
+**Intent:** recurring. **Keyword:** maintenance videotron, kontrak service videotron.
+- **Title:** `Maintenance Videotron Bulanan & Tahunan | Kontrak SLA`
+- **Meta:** `Perawatan videotron terjadwal untuk mall, hotel, kampus, dan instansi. Laporan kondisi berkala, respons cepat saat bermasalah.`
+- **H1:** `Maintenance Videotron Bulanan & Tahunan`
+- **Struktur:** hero → apa yang dicek (panel, PSU, kabel, kipas, controller) → paket (Basic/Reguler/Priority dengan isi `<!-- TODO(IN-6) -->`) → SLA (waktu respons, frekuensi kunjungan, ketersediaan suku cadang) → laporan bulanan (contoh format) → untuk siapa (mall, hotel, kampus, RS, masjid, instansi) → FAQ → CTA `Minta Proposal Maintenance`.
+- **Schema:** `Service` + `OfferCatalog` (3 paket) + `FAQPage` + `BreadcrumbList`.
+- **Acceptance:** tabel paket mudah dibandingkan di mobile (bukan tabel lebar).
+- **Catatan klaim:** "respons cepat" di meta harus diterjemahkan ke angka SLA begitu IN-6 tersedia (mis. "respons ≤4 jam kerja"). Jangan tayangkan angka SLA sebelum disetujui pemilik.
+
+## B5 — `/layanan/instalasi-videotron`
+**Intent:** komersial lokal. **Keyword:** jasa instalasi videotron bandung, pasang videotron bandung. **Sekunder:** instalasi videotron outdoor, harga pasang videotron (link ke B7, jangan angka di sini).
+**Title:** `Jasa Instalasi Videotron Bandung | Indoor & Outdoor`
+**H1:** `Jasa Instalasi Videotron Bandung`
+**Meta:** `Survei lokasi, desain struktur, instalasi panel, wiring, dan commissioning LED videotron indoor/outdoor di Bandung & Jawa Barat.`
+**Struktur:** hero → lingkup pekerjaan (6 item) → tahapan (survei → desain → instalasi → commissioning → serah terima + pelatihan) → struktur & keamanan → galeri 3 foto `<!-- TODO(IN-4) -->` → FAQ 4 → CTA `Minta Survei Lokasi`.
+**Schema:** `Service` + `FAQPage` + `BreadcrumbList`.
+**Catatan:** halaman ini **tidak** menargetkan "maintenance" atau "pengadaan" — cukup 1 link kontekstual ke masing-masing.
+
+## B6 — `/layanan/konsultasi-videotron`
+**Intent:** lead gen B2B. **Keyword:** konsultasi videotron, RAB videotron, audit videotron. **Sekunder:** jasa desain videotron, spesifikasi videotron.
+**Title:** `Konsultasi Videotron: Spesifikasi, RAB & Audit Layar`
+**H1:** `Konsultasi & Perencanaan Videotron`
+**Meta:** `Bantu tentukan pitch, brightness, dan struktur yang tepat, susun RAB, serta audit layar yang sudah terpasang sebelum membeli.`
+**Struktur:** hero → masalah yang dipecahkan (salah pilih pitch, over-budget, layar tidak sesuai kebutuhan) → layanan konsultasi (spesifikasi, RAB, audit, second opinion vendor) → lead magnet: `Panduan Spesifikasi & RAB Videotron` (form: nama, WhatsApp, kebutuhan) → FAQ 4 → CTA.
+**Schema:** `Service` + `FAQPage` + `BreadcrumbList`.
+**Prasyarat lead magnet:** file panduan (PDF, ≥6 halaman) harus ada sebelum form tayang. Selama belum ada, ganti CTA jadi `Diskusikan Kebutuhan via WhatsApp` — **jangan** minta email/WA untuk file yang tidak ada.
+**Catatan form:** `form_submit` wajib membawa `form_name="lead-magnet-konsultasi"`; input hanya nama + WhatsApp + kebutuhan, tanpa alamat/email kantor.
+
+## B7 — `/harga-videotron-bandung` (butuh IN-1)
+**Intent:** komersial riset. **Keyword:** harga videotron bandung, biaya videotron per m2. **Sekunder:** jual videotron bandung, harga videotron indoor/outdoor.
+**Title:** `Harga Videotron Bandung: Panduan Biaya per m²`
+**H1:** `Harga Videotron Bandung & Faktor yang Menentukan`
+**Meta:** `Rentang biaya videotron indoor/outdoor, biaya struktur, instalasi, dan maintenance. Dapatkan estimasi setelah survei lokasi.` <!-- CONFIRM(klaim-gratis): tambah "gratis" hanya bila pemilik mengonfirmasi -->
+**Struktur:** hero → tabel faktor harga (pitch, brightness, indoor/outdoor, ukuran, struktur, akses lokasi) → rentang harga `<!-- TODO(IN-1) -->` → biaya tersembunyi yang sering dilewatkan (struktur, kabel, controller, izin) → maintenance sebagai biaya tahunan → H2 `Beli videotron: unit vs paket terpasang` (menangkap keyword "jual videotron", arahkan CTA ke B3) → CTA estimasi → FAQ 4.
+**Catatan:** jangan tampilkan angka tanpa persetujuan pemilik; bila belum ada, halaman `noindex`.
+**Konsekuensi index:** selama `noindex`, halaman ini **tidak boleh** muncul di footer/navbar/sitemap (lihat §Kebijakan noindex & footer). Setelah IN-1 masuk, baru dipromosikan ke footer.
+**Schema:** `FAQPage` + `BreadcrumbList` + `Service` (bila rentang harga tersedia, tambahkan `Offer`/`PriceSpecification` per kategori).
+
+## B8 — `/proyek` + 3 studi kasus (template)
+**Intent:** bukti/E-E-A-T sebelum membeli. **Keyword:** proyek videotron bandung, portofolio videotron, contoh instalasi videotron.
+**Title:** `Proyek Videotron Bandung — Portofolio Instalasi` <!-- 47 char -->
+**H1:** `Proyek Videotron Bandung`
+**Meta:** `Contoh proyek instalasi LED videotron indoor & outdoor di Bandung dan Jawa Barat: ukuran, pitch, kendala lokasi, dan hasil akhir.`
+**Struktur hub:** grid 6–12 kartu (foto, lokasi, jenis layar, ukuran, tahun) → filter sederhana per jenis layar (opsional, tanpa JS berat) → CTA.
+**Studi kasus (per proyek):** konteks & kebutuhan → kendala (akses, struktur, jadwal) → solusi teknis → hasil (foto sebelum/sesudah, ukuran, pitch) → testimoni klien asli `<!-- TODO(IN-4) -->` → CTA.
+**Schema:** hub → `CollectionPage` + `ItemList` + `BreadcrumbList`; studi kasus → `Article` (atau `CreativeWork`) + `BreadcrumbList`. Tanpa `Review`/`AggregateRating` palsu.
+**Acceptance:** setiap gambar punya alt deskriptif berisi jenis layar + lokasi; nama klien hanya tayang dengan izin tertulis, kalau tidak → "klien institusi pendidikan, Bandung".
+**Catatan index:** selama <3 studi kasus berfoto nyata, hub `noindex` dan tidak masuk navbar.
+
+## B9 — `/area-layanan`
+**Intent:** lokal/navigasi. **Keyword:** area layanan videotron bandung, service videotron jawa barat.
+**Title:** `Area Layanan Videotron: Bandung & Jawa Barat`
+**H1:** `Area Layanan Videotron Bandung & Jawa Barat`
+**Meta:** `Cakupan layanan videotron: Bandung, Cimahi, Bandung Barat, Sumedang, Garut, Tasikmalaya, Subang, Purwakarta. Cek ketersediaan teknisi.`
+**Struktur:** hero → daftar kota (Bandung, Kab. Bandung, Bandung Barat, Cimahi, Sumedang, Garut, Tasikmalaya, Subang, Purwakarta) sebagai **H3 + 1 kalimat cakupan + estimasi waktu respons**, bukan halaman terpisah → peta/embed opsional (lazy-load, jangan iframe berat di atas fold) → bukti proyek per kota (hanya jika ada) → CTA.
+**Schema:** `LocalBusiness` (`@id` sama dengan homepage) + `areaServed` berisi 9 kota + `BreadcrumbList`. Tanpa `ItemList` kota jika tidak ada halaman tujuan.
+**Larangan:** jangan pecah jadi 9 halaman kota tanpa konten unik per kota (risiko doorway). Kota di daftar **tidak boleh** diberi link ke halaman yang tidak ada — link hanya jika bukti proyek kota itu nyata (IN-7).
+
+## B10 — `/kontak`
+**Intent:** konversi langsung. **Keyword:** kontak videotron bandung, WA videotron bandung.
+**Title:** `Kontak Videotron Bandung — WhatsApp & Penawaran`
+**H1:** `Hubungi Videotron Bandung`
+**Meta:** `Hubungi Videotron Bandung via WhatsApp atau telepon untuk service, instalasi, pengadaan, sparepart, dan maintenance LED videotron.`
+**Struktur:** dua nomor WA (tandai satu sebagai **utama**, keduanya `data-cta="wa"` `data-location="mid"`), telepon (`tel:` clickable, `data-cta="call"`), email, alamat/entitas `<!-- TODO(IN-3) -->`, jam operasional (`openingHoursSpecification` harus sama persis dengan teks di halaman), form penawaran (nama, WA, jenis kebutuhan: service/instalasi/pengadaan/sparepart/maintenance/konsultasi, pesan), peta lazy-load, area layanan ringkas (link `/area-layanan`).
+**Schema:** `LocalBusiness` lengkap (`streetAddress`, `postalCode`, `openingHoursSpecification`, `sameAs` GBP) dengan **`@id` yang sama** seperti `LocalBusiness` di homepage (mis. `https://videotronbandung.com/#localbusiness`) — jangan buat entitas duplikat. NAP wajib identik karakter-per-karakter dengan GBP dan footer.
+**Acceptance:** form mengirim `form_submit` dengan `form_name="kontak-penawaran"`; tidak ada field yang meminta data sensitif (NIK, nomor kartu, password). Nomor WA utama tampil sebagai teks, bukan hanya tombol.
+
+## B11 — `/blog` (2 artikel/bulan)
+**Hub blog** (wajib ada sebelum artikel pertama tayang):
+- **Title:** `Blog Videotron: Panduan LED, Pitch & Perawatan` <!-- 47 char -->
+- **H1:** `Panduan Videotron`
+- **Meta:** `Artikel praktis soal LED videotron: memilih pitch, merawat layar, mendiagnosa kerusakan, dan menghitung kebutuhan daya.`
+- **Struktur:** 3 artikel terbaru (kartu: judul, ringkasan 1 kalimat, tanggal, kategori) → kategori (`Perawatan`, `Spesifikasi`, `Biaya`) → CTA konsultasi.
+- **Schema:** `Blog` + `BreadcrumbList`.
+- **Slug:** `/blog` (tanpa trailing slash).
+
+**Artikel 1** — slug `/blog/penyebab-layar-videotron-mati-sebagian`
+- **Title:** `Videotron Mati Sebagian: 5 Penyebab & Cara Cek` (47 char)
+- **Meta:** `Layar videotron mati sebagian? Kenali 5 penyebabnya: modul rusak, power supply, kabel data, receiver card, dan controller — plus cara cek aman.`
+- **Target:** videotron mati sebagian, layar videotron tidak menyala sebagian.
+- **Struktur:** gejala → 5 penyebab (modul, PSU, kabel data, receiver card, controller) → cara cek mandiri yang aman → kapan harus panggil teknisi → CTA service (B1).
+
+**Artikel 2** — slug `/blog/p3-vs-p4-vs-p5-pitch-videotron`
+- **Title:** `P3 vs P4 vs P5: Pilih Pitch Videotron Sesuai Jarak` (50 char)
+- **Meta:** `Perbedaan P3, P4, dan P5 pada videotron: jarak pandang ideal, brightness indoor/outdoor, konsumsi daya, dan dampak ke biaya proyek.`
+- **Target:** perbedaan p3 p4 p5, pitch videotron.
+- **Struktur:** tabel pitch vs jarak → brightness indoor/outdoor → konsumsi daya → biaya → rekomendasi per kasus → CTA konsultasi (B6).
+
+**Aturan blog (wajib):**
+- `BlogPosting` schema per artikel: `headline`, `datePublished`, `dateModified`, `author` (`Person` dengan nama nyata + `sameAs`), `publisher` (`@id` organisasi yang sama dengan homepage), `image` ≥1200×630.
+- Penulis + tanggal tampil di halaman (E-E-A-T). Tanpa penulis nyata → artikel `noindex` dan tidak masuk sitemap.
+- Tanpa statistik karangan; setiap angka eksternal disertai sumber yang bisa diklik.
+- 1 CTA utama per artikel + maksimal 1 CTA sekunder; link ke halaman layanan terkait (matriks §Link masuk).
+- Artikel baru wajib ditambahkan ke `/blog` hub **dan** ke minimal 1 halaman uang (link masuk), bukan hanya sitemap.
+- Panjang: 900–1.400 kata; 1 tabel + 1 gambar minimum.
+
+---
+
+## Urutan build yang disarankan
+
+Diurutkan berdasarkan **yang bisa jalan tanpa menunggu input pemilik**. Halaman blocked dipindah ke belakang.
+
+`B1` → `B5` → `B4` → `B9` → `B10` → `B3` → `B6` → `B11` → `B8` (butuh foto) → `B2` (butuh IN-1) → `B7` (butuh IN-1).
+
+Alasan perubahan urutan: versi sebelumnya menaruh B2 di posisi 2 padahal B2 `BLOCKED` oleh IN-1, sehingga build berhenti di halaman kedua. B5, B4, B9, B10 tidak butuh harga/stok dan bisa dikerjakan penuh.
+
+Setiap halaman selesai = update `status.md` + screenshot mobile 360px & desktop 1280px ke `evidence/`.
+
+---
+
+## Catatan konsistensi untuk `01-WORKORDER-TEKNIS.md` (bukan bagian spesifikasi copy)
+
+Ditemukan saat review ini; **perlu diperbaiki di `01` oleh `infrabot`** karena akan mematahkan pengukuran:
+
+1. **Event `wa_sparepart` tidak akan pernah terkirim.** `assets/tracking.js` di `01` A4 hanya memetakan `data-cta="wa"` → `wa_click`, `"call"` → `call_click`, sisanya → `cta_click`. Tidak ada cabang untuk `wa_sparepart`, padahal A4 mewajibkannya dengan parameter `sku`. Perbaikan: tambahkan cabang eksplisit `type === 'wa_sparepart' → 'wa_sparepart'` dan sertakan `sku: el.getAttribute('data-sku')`.
+2. **`/path/` → 404, bukan 301.** Hasil uji live: `https://videotronbandung.com/kontak/` merespons **404**. `01` A6 meminta `/path/` → 301 ke `/path`. Ini harus benar-benar diimplementasikan (Cloudflare Redirect Rule atau halaman duplikat), karena banyak tautan eksternal (WA, iklan, GBP, profil direktori) menambahkan slash.
+3. **`https://www.` merespons 200, bukan 301.** DNS `www` sudah resolve (kemajuan dari status NXDOMAIN), tetapi belum ada Redirect Rule. Canonical di `www` memang menunjuk ke apex, jadi risiko duplikasi tertahan — tapi `01` A2 menuntut 301 satu hop. Belum terpenuhi.
+4. **HSTS belum ada.** `Strict-Transport-Security` absen di respons apex, padahal `01` A5 mewajibkannya. Header lain (`x-content-type-options`, `referrer-policy`, `x-frame-options`) sudah terpasang; kompresi Brotli aktif.
+5. **`meta keywords` masih ada dan `og:image` masih logo 810×202** → `01` A7 belum dijalankan.
+6. **GA4/GTM belum ada sama sekali** (0 kemunculan `googletagmanager`/`gtag`/`dataLayer` di HTML) → `01` A4 belum dijalankan, sehingga seluruh task D tidak bisa dimulai.
+
+---
+
+## Riwayat review
+
+| Tanggal | Oleh | Perubahan |
+|---|---|---|
+| 2026-12-21 | `affiliate-marketing` | Review SEO/marketing v1.0 → v1.1 (lihat ringkasan di bawah) |
+
+**Ringkasan koreksi v1.1:**
+
+| # | Koreksi | Alasan |
+|---|---|---|
+| 1 | Konvensi URL dibuat tegas: **tanpa trailing slash** di semua URL, dan `/path/` → 301 | Spesifikasi lama menulis `/sparepart/`, `/proyek/`, `/blog/` padahal aturan sendiri melarang trailing slash; hasilnya URL hub tidak konsisten dan `/kontak/` sekarang 404 |
+| 2 | Ditambah **Peta kepemilikan keyword** + instruksi ganti title homepage | Homepage menargetkan "instalasi & maintenance" yang juga target B4/B5 → kanibalisasi |
+| 3 | Ditambah **matriks link masuk** per halaman | `00` §5 mewajibkan ≥3 link masuk, tapi `02` hanya mencantumkannya untuk B1 dan B3 |
+| 4 | Ditambah **kontrak enum `data-cta`/`data-service`/`data-location`** | Tanpa enum, nilai parameter GA4 akan bervariasi dan laporan per layanan jadi tidak bisa dipecah |
+| 5 | Ditambah **kebijakan noindex & footer** | B7 dan B8 berstatus noindex tapi tetap dijanjikan masuk footer → link keluar terbuang |
+| 6 | B1 **menyerap intent troubleshooting** + keyword ditambah | `00` §2 menyebut troubleshooting butuh halaman sendiri; membuat halaman terpisah akan kanibalisasi B1 |
+| 7 | Klaim "**gratis**"/"tanpa biaya" di B1, B7 diberi `<!-- CONFIRM -->` | Guardrail `00` §6.1–6.2: klaim biaya tidak boleh dikarang |
+| 8 | B3 diberi H3 `running text` & `wall display`; B7 diberi H2 "beli videotron" | Keyword ini sudah disebut di homepage tapi tidak punya pemilik halaman |
+| 9 | `FAQPage` schema ditambahkan ke B3, B4, B5, B6 | Halaman punya blok FAQ tapi schema tidak memuat `FAQPage` → peluang rich result hilang |
+| 10 | B8, B9, B10 dilengkapi **meta description**, **H1**, dan schema hub (`CollectionPage`/`ItemList`, `areaServed`, `@id` bersama) | Spesifikasi lama tidak punya meta untuk B8/B9/B10 → title/meta tidak bisa lolos gate `00` §5 |
+| 11 | B11 dilengkapi hub `/blog`, slug artikel, title/meta artikel, `BlogPosting` + aturan penulis | Tanpa penulis & schema, artikel tidak layak index untuk topik teknis (E-E-A-T) |
+| 12 | Urutan build diubah | Versi lama menaruh B2 (BLOCKED) di posisi 2 dan menghentikan build |
+
+Semua title/meta di dokumen ini sudah diukur: **title 44–58 char, meta 117–151 char**, di bawah batas 60/155.

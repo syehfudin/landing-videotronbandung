@@ -1,0 +1,45 @@
+﻿=== <head> inventory ===
+bytes              : 17431
+title              : Videotron Bandung - Teman Kita | Instalasi &amp; Maintenance
+title length       : 60
+meta description   : Videotron Bandung - Teman Kita melayani instalasi, maintenance &amp; troubleshooting LED Videotron di Bandung &amp; Jawa Barat. Konsultasi gratis via WhatsApp.
+meta desc length   : 159
+canonical          : https://videotronbandung.com/
+robots meta        : index,follow,max-image-preview:large
+lang               : id
+meta keywords      : True
+og:image           : https://videotronbandung.com/assets/logo.png
+og:image:width     : 810
+twitter:card       : summary_large_image
+twitter:image      : False
+favicon link       : 1
+theme-color        : #ffffff
+h1 count           : 1
+h2 count           : 5
+gtm                : False
+ga4                : False
+meta pixel         : False
+cloudflare insights: True
+CMP                : False
+verification metas : 0
+ld+json blocks     : 2
+schema @type       : AdministrativeArea, Answer, City, FAQPage, GeoCoordinates, LocalBusiness, Offer, OfferCatalog, Organization, PostalAddress, Question, Service
+=== CTA targets ===
+https://wa.me/6281910216679 x1
+https://wa.me/6282115310403 x1
+=== internal links ===
+/assets/extra.css
+/assets/fonts.css
+/assets/fonts/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2
+/assets/style.css
+/cdn-cgi/l/email-protection
+/cdn-cgi/l/email-protection#d0a4b5bdb1bebbb9a4b1feb2b9a3beb9a390b7bdb1b9bcfeb3bfbd
+=== asset refs ===
+/assets/extra.css
+/assets/fonts.css
+/assets/fonts/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2
+/assets/logo.png
+/assets/main.js
+/assets/style.css
+/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js
+https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092

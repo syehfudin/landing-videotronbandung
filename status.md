@@ -15,15 +15,15 @@ Diperbarui oleh `infrabot` setiap task selesai. Jangan hapus baris; ubah status 
 | A9 Baseline GSC/PSI/crawl | BLOCKED | `evidence/A1-assets.txt` | Snapshot crawl/bobot sudah ada; ekspor GSC butuh ACC-3. PSI bisa jalan tanpa akses bila diminta |
 | B1 `/service-videotron-bandung` | DONE | live + `site/service-videotron-bandung.html` | Live 200, title 58/meta 110, 5 FAQ, schema Service+FAQPage+Breadcrumb valid, CTA hero `wa`+`call`. Section biaya menunggu IN-1 (tanpa klaim "gratis") |
 | B2 `/sparepart/` + SKU | BLOCKED | — | menunggu IN-1, IN-2 |
-| B3 `/pengadaan-videotron` | TODO | — | butuh IN-4 untuk dokumen |
+| B3 `/pengadaan-videotron` | WIP | `site/pengadaan-videotron.html` | Dibangun: 6 lingkup, 3 jenis layar + H3 `running text` & `wall display` (masing-masing 1 paragraf 100+ kata), alur 5 langkah, FAQ 5, schema Service+FAQPage+Breadcrumb. Dokumen legal (`TODO(IN-4)`) dan tautan `/proyek` sengaja tidak ditayangkan. Meta memakai "penawaran tertulis" sampai IN-3 |
 | B4 `/layanan/maintenance-videotron` | WIP | live + `site/layanan/maintenance-videotron.html` | Live 200. Perbaikan Review B: 3 placeholder "menyusul" dihapus (kartu paket kini tanpa janji angka), kalimat SLA dirapikan — **menunggu deploy**. Isi paket/SLA tetap menunggu IN-6 |
 | B5 `/layanan/instalasi-videotron` | DONE | live + `site/layanan/instalasi-videotron.html` | Live 200, 4 FAQ, schema Service+FAQPage+Breadcrumb valid, footer kini identik dengan halaman lain. Galeri sengaja ditahan sampai IN-4 |
-| B6 `/layanan/konsultasi-videotron` | TODO | — | — |
+| B6 `/layanan/konsultasi-videotron` | WIP | `site/layanan/konsultasi-videotron.html` | Dibangun: 3 masalah, 4 bentuk konsultasi, 3 informasi awal, FAQ 4, schema Service+FAQPage+Breadcrumb. Lead magnet PDF diganti CTA "Diskusikan Kebutuhan via WhatsApp" (jangan minta kontak untuk file yang belum ada) |
 | B7 `/harga-videotron-bandung` | BLOCKED | — | menunggu IN-1 |
 | B8 `/proyek/` + 3 studi kasus | BLOCKED | — | menunggu foto + izin klien |
 | B9 `/area-layanan` | WIP | `site/area-layanan.html` | Siap deploy: 9 H3 kota + catatan geografis (tanpa estimasi respons — `CONFIRM`), schema LocalBusiness `@id`+`areaServed`+Breadcrumb, footer identik. Live masih 404; bukti proyek per kota menunggu IN-7 |
 | B10 `/kontak` + B10b `/tentang` | WIP | `site/kontak.html`; `site/tentang.html`; `site/assets/contact-form.js` | Siap deploy: `/kontak` (WA utama+kedua, telepon, email, form penyusun pesan WA tanpa backend, tanpa placeholder terlihat) dan `/tentang` (AboutPage+Organization `@id`+Breadcrumb, tanpa klaim sertifikasi/angka proyek). Live masih 404; alamat/jam menunggu IN-3 |
-| B11 Blog 2 artikel | TODO | — | — |
+| B11 Blog hub + 2 artikel | WIP | `site/blog.html`; `site/blog/*.html` | Hub `/blog` indexable (schema Blog+Breadcrumb). Artikel 1 (937 kata) & 2 (925 kata) lengkap dengan tabel; keduanya **`noindex,follow`** dan **tidak masuk sitemap** karena belum ada penulis bernama (syarat E-E-A-T, 02 §B11). Tinggal: nama penulis + `author` Person → hapus noindex dan masukkan sitemap |
 | C1 Product schema + Merchant Center | BLOCKED | — | menunggu IN-1, IN-2 |
 | C2 Template SKU | BLOCKED | — | menunggu IN-1 |
 | C3 Alur order WA + form | TODO | — | — |
@@ -59,3 +59,4 @@ Diperbarui oleh `infrabot` setiap task selesai. Jangan hapus baris; ubah status 
 | 2026-12-21 | B4/B5 | Halaman `/layanan/instalasi-videotron` dan `/layanan/maintenance-videotron` dibangun (masing-masing 4 FAQ, schema Service+FAQPage+Breadcrumb; maintenance + OfferCatalog 3 paket). Link masuk 3–4 halaman lain, sitemap 4 URL, footer lintas-halaman diperbarui. Paket/SLA menunggu IN-6, galeri menunggu IN-4 |
 | 2026-12-21 | B9/B10 | Halaman `/area-layanan` (9 H3 kota, schema LocalBusiness `@id`+areaServed) dan `/kontak` (4 kanal kontak, form penyusun pesan WA via `contact-form.js`, schema LocalBusiness tanpa field IN-3) dibangun. Footer lintas-halaman distandardisasi, sitemap 6 URL, 0 link mati |
 | 2026-12-21 | Review B | Tindak lanjut `evidence/REVIEW-B-2026-12-21.txt` + `02` v1.2: halaman `/tentang` (B10b) dibuat; navbar & footer **identik di 8 template** (7 halaman + 404); placeholder "menyusul"/"belum ditampilkan" dihapus; klaim "Konsultasi Gratis"/"survei gratis"/"tanpa biaya" diganti (homepage meta 159→131 char); sitemap 7 URL; A2/A5/A6 diverifikasi live |
+| 2026-12-21 | B3/B6/B11 | Build lokal: `/pengadaan-videotron`, `/layanan/konsultasi-videotron`, hub `/blog` + 2 artikel (937 & 925 kata, `noindex` menunggu penulis). Footer 11 tautan identik di 13 template, sitemap 10 URL (artikel dikecualikan), 0 link mati, 0 placeholder/klaim biaya |

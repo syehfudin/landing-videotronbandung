@@ -1,0 +1,40 @@
+/* ===== Extra components for Temankita & Videotronbandung landings ===== */
+/* Compact checklist inside cards */
+.card .checks{margin:.9rem 0 0;gap:.45rem}
+.card .checks li{font-size:.9rem;padding-left:1.55rem}
+.card .checks li::before{width:1.15rem;height:1.15rem;font-size:.68rem;top:1px}
+.card h4{margin:1rem 0 .3rem;font-size:.95rem;font-weight:700;color:var(--text)}
+.card p + p{margin-top:.6rem}
+
+/* Inline text link */
+.link{color:var(--brand);font-weight:600;border-bottom:1px solid rgba(37,99,235,.25)}
+.link:hover{border-bottom-color:var(--brand)}
+
+/* Two column grid */
+.grid--2{grid-template-columns:repeat(2,1fr)}
+
+/* Small pill / tag */
+.tag{
+  display:inline-block;padding:.22rem .6rem;border-radius:999px;
+  background:var(--surface-2);border:1px solid var(--line);
+  color:var(--muted);font-size:.75rem;font-weight:600;margin:0 .25rem .4rem 0;
+}
+
+/* Note / info box */
+.note{
+  background:var(--surface-2);border:1px solid var(--line);border-left:3px solid var(--brand);
+  border-radius:var(--radius-sm);padding:.9rem 1.1rem;color:var(--muted);font-size:.92rem;
+}
+.note strong{color:var(--text)}
+
+/* Highlighted service card (unit bisnis) */
+.card--accent{border-color:rgba(37,99,235,.35);box-shadow:0 10px 30px rgba(37,99,235,.12)}
+.card--accent .card__icon{background:rgba(37,99,235,.12)}
+
+/* Breadcrumb-ish eyebrow in hero */
+.eyebrow{color:var(--muted);font-size:.85rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+
+/* Responsive */
+@media (max-width:900px){
+  .grid--2{grid-template-columns:1fr}
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://videotronbandung.com/sitemap.xml

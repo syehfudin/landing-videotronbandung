@@ -16,8 +16,8 @@ Diperbarui oleh `infrabot` setiap task selesai. Jangan hapus baris; ubah status 
 | B1 `/service-videotron-bandung` | WIP | `site/service-videotron-bandung.html`; `site/sitemap.xml` | Halaman dibuat (1 H1, 3 JSON-LD valid: Service+FAQPage+Breadcrumb, CTA hero `wa`+`call`, 5 FAQ). Belum deploy (ACC-2); biaya menunggu IN-1; link masuk baru 2 (card + footer homepage), menunggu B7/B9/blog |
 | B2 `/sparepart/` + SKU | BLOCKED | — | menunggu IN-1, IN-2 |
 | B3 `/pengadaan-videotron` | TODO | — | butuh IN-4 untuk dokumen |
-| B4 `/layanan/maintenance-videotron` | TODO | — | butuh IN-6 |
-| B5 `/layanan/instalasi-videotron` | TODO | — | — |
+| B4 `/layanan/maintenance-videotron` | WIP | `site/layanan/maintenance-videotron.html` | Halaman dibuat: 6 cakupan pemeriksaan, 3 paket (isi `TODO(IN-6)`), SLA tanpa angka, format laporan, 4 FAQ. Schema Service+OfferCatalog+FAQPage+Breadcrumb valid. Belum deploy (ACC-2); angka paket/SLA menunggu IN-6 |
+| B5 `/layanan/instalasi-videotron` | WIP | `site/layanan/instalasi-videotron.html` | Halaman dibuat: 6 lingkup, 5 tahap, struktur & keamanan, 4 FAQ. Galeri ditahan `TODO(IN-4)` (tanpa gambar placeholder). Schema Service+FAQPage+Breadcrumb valid. Belum deploy (ACC-2) |
 | B6 `/layanan/konsultasi-videotron` | TODO | — | — |
 | B7 `/harga-videotron-bandung` | BLOCKED | — | menunggu IN-1 |
 | B8 `/proyek/` + 3 studi kasus | BLOCKED | — | menunggu foto + izin klien |
@@ -56,3 +56,4 @@ Diperbarui oleh `infrabot` setiap task selesai. Jangan hapus baris; ubah status 
 | 2026-12-21 | A1 | Discovery selesai: stack statis + LiteSpeed/fresh.co.id + Cloudflare, tanpa build step, tanpa version control. Koreksi audit: `www` resolve 200 (bukan NXDOMAIN), kompresi br/gzip sudah aktif. Sumber ditarik ke `site/` (index, assets, 404, robots, sitemap); draft A6/A7 + `.htaccess.proposed` siap, belum di-deploy |
 | 2026-12-21 | A4/A6/A7 | Tindak lanjut review affiliate v1.1: `01` A4 diperbaiki (cabang `wa_sparepart` + `sku`, listener `form_submit`/`form_name`), `site/assets/tracking.js` dibuat (belum ditautkan), title homepage diganti (de-kanibalisasi, 56 char) + og:title, atribut `data-cta/service/location` dipasang, aturan `/path/`→301 dan `/index.html`→`/` ditambahkan ke `nginx/default.conf` |
 | 2026-12-21 | B1 | Halaman `/service-videotron-bandung` dibangun: hero 2 CTA, 6 gejala, 3 langkah, 5 komponen, troubleshooting 4 kasus, biaya `TODO(IN-1)` tanpa klaim gratis, 5 FAQ; schema Service+FAQPage+BreadcrumbList; nginx `try_files $uri $uri.html` + sembunyikan `.html`; homepage menaut + `@id` LocalBusiness; sitemap 2 URL |
+| 2026-12-21 | B4/B5 | Halaman `/layanan/instalasi-videotron` dan `/layanan/maintenance-videotron` dibangun (masing-masing 4 FAQ, schema Service+FAQPage+Breadcrumb; maintenance + OfferCatalog 3 paket). Link masuk 3–4 halaman lain, sitemap 4 URL, footer lintas-halaman diperbarui. Paket/SLA menunggu IN-6, galeri menunggu IN-4 |

@@ -1,0 +1,6 @@
+﻿=== W5 acceptance (live) ===
+img ditemukan = 1
+alt/width/height/lazy = True/True/True/True
+posisi setelah H3 Wall display = ya
+aset = 200 image/webp 34052 B
+image:image live = 41  (sebelumnya 40)

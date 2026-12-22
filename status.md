@@ -6,9 +6,9 @@ Diperbarui oleh `infrabot` setiap task selesai. Jangan hapus baris; ubah status 
 
 | Item | Nilai | Dicek |
 |---|---|---|
-| Commit ter-deploy (`vm-landing`) | `c9bb78d` | 2026-12-22 13:33 WIB |
+| Commit ter-deploy (`vm-landing`) | `dada696` | 2026-12-22 13:34 WIB |
 | URL 200 dari `urls.txt` | **21 / 21** | 2026-12-22 13:29 WIB |
-| Sitemap | **21 URL · 40 gambar** | 2026-12-22 13:29 WIB |
+| Sitemap | **21 URL · 41 gambar** | 2026-12-22 13:34 WIB |
 | Footer identik | 1 hash (24 template) | 2026-12-22 13:29 WIB |
 
 **Protokol wajib tiap task:** kerjakan → jalankan acceptance (lokal + live) → simpan `evidence/<ID>-verify.txt` → perbarui baris task **dan snapshot di atas** (commit + waktu cek) → commit/push → `git pull` di `vm-landing` → verifikasi live → catat di log. Status tidak boleh lebih baru dari verifikasi live, dan tidak boleh lebih lama dari pekerjaan.
@@ -114,6 +114,12 @@ Catatan tambahan: `video-wall-01-og.jpg` tetap tersimpan di `site/assets/proyek/
 
 Aturan yang dipatuhi: **tidak** membuat `/layanan/operasional-konten` (live = 404), **tidak** menulis "aman/cepat/teraman/tercepat/tanpa batas/cloud terbaik" di copy baru. Catatan: "jalur tercepat" pada `/kontak` adalah copy `02` B10 yang sudah ada sebelumnya, bukan bagian O1–O3.
 
+## Lanjutan visual & QA (W5–W8, D2)
+
+| Task | Status | Bukti | Catatan |
+|---|---|---|---|
+| W5 foto wall display di pengadaan | **DONE** | `evidence/W5-verify.txt` | `video-wall-02-1200` di bawah H3 Wall display; alt/width/height/lazy lengkap; image sitemap 40 → **41**. Commit `dada696` |
+
 ## Blocker aktif
 
 **Akses (blocking seluruh Grup A, dari `discovery.md` §5)**
@@ -151,3 +157,4 @@ Aturan yang dipatuhi: **tidak** membuat `/layanan/operasional-konten` (live = 40
 | 2026-12-22 | 07 O1-O3 | Kartu homepage jadi Operasional Konten & Playlist, H2 id=operasional-konten di maintenance, 1 baris lingkup di pengadaan. Tanpa halaman baru, tanpa klaim aman/cepat. Deploy 16bba60 |
 | 2026-12-22 | Status | Tambah blok *Ringkasan live* + protokol update (snapshot 21/21 URL, 21 URL/40 gambar, HEAD dd77843 @13:29 WIB). A3 dikoreksi jadi DONE (submit tetap ACC-3) |
 | 2026-12-22 | O4 | Paragraf pembeda hardware (controller/processor) vs layanan operasional cloud di /sparepart/control-system + link anchor. Deploy c9bb78d |
+| 2026-12-22 | W5 | Foto video wall (video-wall-02) di bawah H3 Wall display /pengadaan-videotron + entri image sitemap. Deploy dada696 |

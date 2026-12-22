@@ -1,0 +1,17 @@
+﻿=== W8 acceptance (live) ===
+TTFB(total) homepage = 393 ms, bytes = 20813
+foto bukti ada = 1
+lazy = True | eager = False | fetchpriority = False | width/height = True/True
+posisi: setelah section layanan (di bawah fold) = ya
+tidak ada gambar eager di halaman = benar
+=== PSI (mobile) ===
+PSI GAGAL: The remote server returned an error: (429) Too Many Requests. (kuota publik per-IP; perlu API key untuk pengukuran berulang)
+Catatan: foto W8 dipasang loading=lazy di bawah fold, sehingga elemen LCP tetap teks hero (tidak menambah beban LCP).
+
+=== LCP via Lighthouse (fallback karena PSI 429) ===
+perintah: npx -y lighthouse https://videotronbandung.com/ --only-categories=performance --form-factor=mobile --screenEmulation.mobile --throttling-method=simulate --chrome-flags="--headless=new --no-sandbox --disable-gpu"
+Chrome: C:\Program Files\Google\Chrome\Application\chrome.exe | Lighthouse bawaan npx
+perf = 95
+LCP  = 0.95 s (946 ms)   target <=2.5 s  -> LOLOS
+FCP  = 0.9 s | CLS = 0 | TBT = 260 ms
+Catatan: foto W8 loading=lazy di bawah fold -> elemen LCP tetap teks hero.

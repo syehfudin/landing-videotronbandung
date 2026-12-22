@@ -78,7 +78,7 @@ $h=(Invoke-WebRequest "https://videotronbandung.com/" -UseBasicParsing).Content
 
 **Langkah:**
 1. Buat 1 template 1200×630: latar brand, nama layanan besar, kota, dan 1 kalimat nilai. Aman dari crop: teks di area 1080×560 tengah.
-2. Ekspor 7 varian, WebP/JPEG ≤200 KB:
+2. Ekspor **satu kartu per halaman berindeks** (10 halaman + 2 artikel), WebP/JPEG ≤200 KB. <!-- update 2026-12-22: infrabot sudah membuat 12 kartu di site/assets/og/ -->
    - `og-home.webp` — "Videotron Bandung — Instalasi, Service, Maintenance"
    - `og-service.webp` — "Service & Perbaikan Videotron Bandung"
    - `og-instalasi.webp` — "Jasa Instalasi Videotron Bandung"
@@ -190,6 +190,7 @@ curl.exe -s -o NUL -D - "https://videotronbandung.com/index" | Select-String "^H
 ```
 
 **Acceptance:** validator schema.org 0 error; `@id` konsisten dengan homepage, `/area-layanan`, `/kontak`.
+**Status 2026-12-22:** `mainEntity` sudah ada sejak commit `1167dcd` — task ini **no-op verified**, bukan pekerjaan baru.
 
 ---
 

@@ -1,4 +1,4 @@
-# 04 — SKEMA DOKUMENTASI FOTO PROYEK (Marketing + SEO)
+﻿# 04 — SKEMA DOKUMENTASI FOTO PROYEK (Marketing + SEO)
 
 | Field | Isi |
 |---|---|
@@ -22,7 +22,11 @@ Tujuan: mengubah 27 foto mentah menjadi **(a) bukti E-E-A-T di `/proyek`**, **(b
 | Bandung — Jl. Sudirman | `Installasi_LED_Bandung_Sudirman` | 3 | 4208×3120 | Siap semua ukuran |
 | Jakarta | `Installasi_LED_Jakarta` | 6 | 4208×3120 / 5648×2976 | Siap; **di luar area layanan** |
 | Bandung Barat — Lembang Floating Market | `Installasi_LED_Lembang_FloatingMarket` | 4 | 4208×3120 | Siap semua ukuran |
-| Kolase (root) | `foto_project` | 1 | 2160×3240 | Sosial saja |
+| Service lapangan | `Service` | 2 | 1600×900 · 719×1600 | 1 layak (galeri/OG), 1 **tidak dipakai** |
+| Kolase auditorium | root | 1 | 2880×2880 | **Bagus** — sumber panel + sosial |
+| Kolase event | root | 1 | 2046×1034 | **Jangan untuk situs** |
+| Kolase instalasi (lama) | root | 1 | 2160×3240 | Sosial saja |
+| **Total** | | **31** | | |
 
 **5 proyek nyata** → syarat minimal B8 (≥3 studi kasus) **terpenuhi dari sisi jumlah**.
 
@@ -39,6 +43,44 @@ Tujuan: mengubah 27 foto mentah menjadi **(a) bukti E-E-A-T di `/proyek`**, **(b
 | 7 | Tidak ada foto **"sebelum"** | Jangan bikin klaim before/after. Pakai label "proses" & "hasil" |
 | 8 | Foto Jakarta di luar area layanan | Tampil sebagai bukti kapabilitas nasional, **bukan** halaman `/jakarta` |
 | 9 | Ada kemungkinan logo/nama klien & wajah/plat terlihat | Perlu izin tertulis + blur bila perlu |
+| 10 | `Service/...8cd240ae.jpg` menampilkan **nama, alamat, dan nomor telepon klien** (papan pylon) | **Jangan publikasi.** 719×1600 juga di bawah minimum 1200 px |
+| 11 | `Service/...9c2791ea.jpg` gelap, terhalang scaffolding, ada orang | Boleh: crop ke area layar saja. Jangan dipakai utuh |
+
+---
+
+## 1b. Kebijakan kolase (keputusan per file)
+
+Pemilik melampirkan kolase agar satu gambar mewakili beberapa layanan. Untuk **sosial/GBP/penawaran** itu efisien. Untuk **SEO** tidak: Google Images dan `ImageObject` butuh satu subjek, dan kolase tidak bisa diberi `alt` yang akurat untuk semua panelnya sekaligus.
+
+| File | Verdict | Boleh dipakai untuk | Alasan |
+|---|---|---|---|
+| `20231005_105146-COLLAGE.jpg` (2880×2880) | ✅ **Pakai** | Sosial, GBP, deck **+ sumber panel** | Kualitas baik, tanpa data klien (brand sendiri "Teman Kita"), menunjukkan proses + hasil. 2 kolom × 1440 px → panel layak diekstrak untuk galeri & OG `/tentang` |
+| `IMG_20221123_031823-COLLAGE.jpg` (2046×1034) | ⚠️ **Sosial saja, jangan di situs** | Instagram/GBP/Temankita | 3 kolom di 2046 px = ~682 px/panel (di bawah minimum). Isinya control room + kerumunan + booth event → berkesan **event/rental**, bertentangan dengan posisi non-rental. Kerumunan juga berisiko privasi |
+| `IMG_20230120_091551-COLLAGE.jpg` (2160×3240) | ⚠️ Arsip sosial | Sosial | Vertikal 1:2 — tidak bisa dipakai OG/hero |
+
+**Aturan kolase:**
+1. **Jangan** jadikan kolase sebagai `og:image` — rasio 1:1/portrait akan ter-crop jelek di kartu 1.91:1 dan teks di dalamnya jadi tidak terbaca.
+2. **Jangan** jadikan kolase sebagai `ImageObject` utama halaman studi kasus — caption jadi ambigu ("proyek mana?").
+3. **Boleh** diekstrak jadi panel **hanya jika** panel ≥1200 px lebar. Setelah diekstrak, perlakukan sebagai foto biasa (rename, alt, width/height).
+4. Untuk sosial, kolase justru **lebih baik** daripada 4 foto terpisah: 1 unggahan = 1 cerita proses→hasil.
+5. Jangan pakai kolase yang sama di dua halaman berbeda.
+
+---
+
+## 1c. Foto yang masih dibutuhkan (rekomendasi untuk pemilik)
+
+Kolase menutup kebutuhan **instalasi indoor** dan sebagian **/tentang**. Yang belum ada sama sekali:
+
+| # | Kebutuhan | Dipakai di | Spesifikasi minimal |
+|---|---|---|---|
+| 1 | Close-up **modul / power supply / receiver card** sedang dicek atau diganti (tangan teknisi terlihat) | OG + hero `/service-videotron-bandung` | landscape ≥1600×900, terang, tanpa wajah jelas |
+| 2 | Teknisi **membersihkan panel / kipas** atau memegang alat ukur | OG + hero `/layanan/maintenance-videotron` | landscape ≥1600×900 |
+| 3 | **Running text** terpasang (masjid, toko, kantor) menyala | OG `/pengadaan-videotron` + H3 running text | landscape ≥1600×900 |
+| 4 | **Video wall** di ruang rapat / lobby (bezel rapi) | OG `/layanan/instalasi-videotron` (varian wall display) | landscape ≥1600×900 |
+| 5 | **Tim/teknisi di lokasi kerja** (bukan pose, sedang bekerja) | OG `/tentang` + `/kontak` | landscape ≥1600×900, wajah boleh blur |
+| 6 | Foto **"sebelum"** untuk 1–2 proyek yang sudah ada | Klaim before/after di studi kasus | sama sudut dengan foto "sesudah" |
+
+Catatan: 5 dari 6 foto di atas **tidak butuh proyek baru** — cukup diambil saat kunjungan service/maintenance berikutnya. Itu jalur termurah untuk melengkapi OG per topik.
 
 ---
 
@@ -64,6 +106,7 @@ Aturan:
 - Simpan `width`/`height` di atribut `<img>` untuk mencegah CLS.
 - Hero: `loading="eager"` + `fetchpriority="high"`. Galeri: `loading="lazy"`.
 - Strip EXIF GPS (privasi lokasi klien). Simpan file asli di luar `site/`.
+- **Cache aset `immutable` 7 hari:** mengganti isi file di URL yang sama tidak akan terlihat sampai TTL habis. Karena itu, saat mengganti gambar, **pakai nama berversi** (`-v2`) lalu perbarui referensi. Jangan menimpa file lama.
 
 ---
 
@@ -124,7 +167,7 @@ Struktur wajib per halaman (`02` B8): konteks & kebutuhan → kendala (akses/str
 | `/service-videotron-bandung` | 1 (Kodiklat 01) | setelah "Komponen yang diperbaiki" |
 | `/layanan/maintenance-videotron` | 1 (Kodiklat 02) | setelah "Apa yang dicek" |
 
-Setiap galeri diberi 1 link ke `/proyek` ("lihat semua proyek").
+Link "lihat semua proyek" ke `/proyek` **ditahan** sampai F2 live (`<!-- TODO(F2) -->`) — jangan menaruh link yang 404.
 
 ### 4.4 OG image dari foto asli — F6
 
@@ -222,6 +265,9 @@ Aturan: **jangan pakai foto proyek klien A di penawaran klien B secara eksplisit
 | **F5** | Galeri di 3 halaman layanan (5 foto) + link ke `/proyek` | P2 | F1 |
 | **F6** | Ganti `og-home.jpg` & `og-instalasi.jpg` dengan crop foto asli | P1 | F1 |
 | **F7** | Paket GBP: 10 foto siap upload, nama file deskriptif, ukuran ≤1 MB | P2 | izin |
+| **F8** | Ekstrak panel dari `kolase-auditorium` (2880×2880) menjadi 3–4 foto mandiri ≥1200 px: (a) teknisi di tangga + rangka, (b) wiring/rangka belakang, (c) layar final menyala | P1 | — |
+
+**Urutan F2 vs F3 (menjawab pertanyaan infrabot §5.4):** kerjakan **satu rilis bersama** — 5 studi kasus (F3) + hub `/proyek` (F2). Kartu di hub wajib punya tujuan; hub yang live tanpa halaman studi kasus berarti kartu 404. Kalau harus bertahap: **F3 dulu, hub 1 commit setelahnya**, jangan sebaliknya.
 
 ### Acceptance F1
 
@@ -233,7 +279,7 @@ Get-ChildItem "site\assets\proyek" -Recurse -File | Group-Object Extension |
 
 # tidak ada nama file berspasi / huruf besar
 Get-ChildItem "site\assets\proyek" -Recurse -File |
-  Where-Object { $_.Name -match '[A-Z ]' } | Select-Object Name
+  Where-Object { $_.Name -cmatch '[A-Z ]' } | Select-Object Name
 # target: 0 hasil
 
 # ukuran

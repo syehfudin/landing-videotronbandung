@@ -1,0 +1,37 @@
+﻿=== Acceptance F1b/F8 (lokal) ===
+1) nama file berspasi/huruf besar (case-sensitive, target 0)
+  0 hasil
+2) file >250KB (target 0)
+  0 hasil
+3) file terlarang (8cd240ae / pylon) di site/assets (target 0)
+  0 hasil
+4) isi folder baru
+
+File                                           Length
+----                                           ------
+auditorium/auditorium-01-1200.webp              47682
+auditorium/auditorium-01-1600.webp              56878
+auditorium/auditorium-01-600.webp               18928
+auditorium/auditorium-02-1200.webp              61194
+auditorium/auditorium-02-1600.webp              73746
+auditorium/auditorium-02-600.webp               25008
+auditorium/auditorium-03-1200.webp              34400
+auditorium/auditorium-03-1600.webp              46684
+auditorium/auditorium-03-600.webp               12062
+service-lapangan/service-lapangan-01-1200.webp  39136
+service-lapangan/service-lapangan-01-1600.webp  59396
+service-lapangan/service-lapangan-01-600.webp   15310
+service-lapangan/service-lapangan-01-og.jpg     68980
+
+
+
+
+Name                           Length
+----                           ------
+kolase-auditorium-01-1200.webp  93676
+kolase-auditorium-01-1600.webp 148060
+kolase-event-01-1200.webp       92008
+kolase-event-01-1600.webp      146346
+
+
+

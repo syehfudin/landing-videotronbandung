@@ -1,0 +1,13 @@
+﻿=== F8: panel hasil ekstraksi kolase auditorium ===
+gutter terdeteksi: kolom [1426..1453]; baris per kolom: kiri [1255..1318], kanan [965..992], [1901..1928]
+  auditorium-01-1200.webp        47682 B
+  auditorium-01-1600.webp        56878 B
+  auditorium-01-600.webp         18928 B
+  auditorium-02-1200.webp        61194 B
+  auditorium-02-1600.webp        73746 B
+  auditorium-02-600.webp         25008 B
+  auditorium-03-1200.webp        34400 B
+  auditorium-03-1600.webp        46684 B
+  auditorium-03-600.webp         12062 B
+Catatan: lebar native panel 1369 px; tier -1600 memakai withoutEnlargement sehingga tetap 1369 (tanpa upscale).
+Panel: 01 = teknisi di tangga + rangka; 02 = wiring/rangka belakang; 03 = layar final menyala.

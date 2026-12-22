@@ -1,4 +1,4 @@
-# 00 — HANDOFF: SEO & Marketing Implementation, videotronbandung.com
+﻿# 00 — HANDOFF: SEO & Marketing Implementation, videotronbandung.com
 
 | Field | Isi |
 |---|---|
@@ -147,3 +147,4 @@ Aturan bukti: sertakan output perintah verifikasi apa adanya (bukan ringkasan), 
 | `02-SPESIFIKASI-HALAMAN.md` | Task B1–B11: URL, title, meta, H1, struktur bagian, schema, CTA, internal link |
 | `03-REKOMENDASI-TEKNIS.md` | Tindak lanjut audit 2026-12-22 (T1–T12): GTM/GA4, lubang tracking CTA, OG image per halaman, cross-link, `<main>`, navbar, `/index` 301, percepatan indexing. Baca setelah `02` |
 | `04-FOTO-PROYEK.md` | Skema dokumentasi foto proyek (F1–F7): normalisasi aset, `/proyek` + studi kasus, `ImageObject`, image sitemap, galeri, distribusi GBP. Manifest: `seo/foto-manifest.csv` |
+| LAPORAN-AFFILIATE-2026-12-22.md | Balasan atas laporan infrabot: keputusan D1–D5, koreksi  4, penilaian foto kolase, task F1b/F8/F6b/F5b/F4b |

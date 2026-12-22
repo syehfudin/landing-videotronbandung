@@ -290,3 +290,54 @@ Sudah diperbarui bersamaan dengan file ini:
 | `04-FOTO-PROYEK.md` | audit 36 file; §1c: kebutuhan foto running text dihapus, video wall ditandai selesai |
 | `seo/foto-manifest.csv` | 5 baris videowall ditambahkan (2 dipakai, 3 DNG) |
 | `seo/keyword-map-rankingcoach.csv` | baris running text dihapus; baris video wall ditambahkan |
+
+---
+
+## 8. Verifikasi hasil (crawl live 2026-12-22 13:00)
+
+| Task | Status | Bukti yang saya cek sendiri |
+|---|---|---|
+| **R1** hapus running text | ✅ **PASS** | 0 kemunculan di `/`, `/pengadaan-videotron`, `/tentang`, `/area-layanan`, artikel pitch. Kartu `Sparepart & Komponen` ada 1, link ke `/service-videotron-bandung` (bukan 404) |
+| **W1** aset video wall | ✅ PASS | 8 berkas (01/02 × 1600/1200/600/og), 12–91 KB, `og-videowall.jpg` 81 KB |
+| **W2** H2 + galeri + OG | ✅ PASS | H2 `Video wall` = 1, 2 `<img>` dengan alt/width/height/lazy, `og:image` bukan logo |
+| **W3** image sitemap | ✅ PASS | 8 `image:image`, semua 200 `image/webp` |
+| **F1b** file baru | ✅ PASS | `service-lapangan-01` 3 ukuran + og; `8cd240ae` (data klien) tidak ada di `site/` |
+| **F8** panel kolase | ✅ PASS | 3 panel diekstrak, native 1369 px tanpa upscale — keputusan yang benar |
+| **F6b** OG v2 | ✅ PASS | `-v2` nama baru; file lama utuh (tidak ditimpa) |
+| **F4b** sitemap | ✅ PASS | 6 → 8 gambar |
+| Regresi | ✅ bersih | `/index` 301, `/kontak/` 301, 404 asli, title 10 halaman 44–58 char, sitemap 10 URL, 2 artikel `noindex` **tidak** masuk sitemap |
+
+Catatan: acceptance R1 saya menulis "kartu = 6" — hasil 10 (6 kartu layanan + 4 kartu FAQ) adalah pembacaan yang benar. Angka di dokumen saya yang kurang tepat, bukan pekerjaan Anda.
+
+**Semua OG halaman kini bukan logo** — target T3 tercapai penuh.
+
+---
+
+## 9. Empat celah yang tersisa (bukan kegagalan, tapi belum optimal)
+
+| # | Celah | Bukti | Rekomendasi |
+|---|---|---|---|
+| **G1** | `/pengadaan-videotron` punya H3 `Wall display` tapi **0 foto konten** | `img_proyek = 0` | Tambahkan `video-wall-02-1200.webp` + alt yang sudah ada. Ini halaman B2B — bukti visual paling menentukan di sini |
+| **G2** | OG `/layanan/instalasi-videotron` = `og-videowall.jpg`, padahal halaman itu 5 foto = 3 LED + 2 video wall | F6b/verify | Tukar: instalasi → `og-instalasi-foto.jpg` (LED Sudirman), pengadaan → `og-videowall.jpg`. Intent lebih akurat |
+| **G3** | `site/assets/proyek/auditorium/*` (9 berkas) **tidak dipakai di halaman mana pun** | grep `auditorium` = 0 di 5 halaman | Pakai, jangan biarkan orphan: `auditorium-01` (teknisi di tangga) → `/tentang`; `auditorium-03` (layar final) → `/area-layanan` |
+| **G4** | `/` dan `/tentang` **0 foto konten** | `img_proyek = 0` | Homepage: 1 foto bukti (Pasteur 01 atau video wall 02) di area hero/keunggulan. `/tentang` wajib 1 foto kerja — ini halaman E-E-A-T |
+
+**Catatan G3:** kalau memilih tidak memakai, hapus 9 berkas itu. Aset yang tidak direferensikan hanya menambah beban crawl tanpa manfaat.
+
+---
+
+## 10. Task lanjutan
+
+| ID | Task | Prioritas | Acceptance |
+|---|---|---|---|
+| **W5** | `video-wall-02-1200` masuk `/pengadaan-videotron` (di bawah H3 Wall display) | P1 | `img_proyek` page itu = 1, alt + width + height + lazy |
+| **W6** | Tukar OG: instalasi ← `og-instalasi-foto.jpg`; pengadaan ← `og-videowall.jpg` (nama baru bila perlu) | P1 | `og:image` tiap halaman sesuai intent |
+| **W7** | Pakai `auditorium-01-1200` di `/tentang`, `auditorium-03-1200` di `/area-layanan` | P1 | 1 foto per halaman + alt deskriptif; atau hapus 9 berkas |
+| **W8** | 1 foto bukti di homepage (area hero/keunggulan) | P2 | LCP tidak naik >2,5 s; gambar `eager` + `fetchpriority="high"` bila di atas fold |
+
+Alt text yang disarankan (jangan mengarang ukuran lokasi):
+- `auditorium-01`: `"Teknisi memasang rangka LED videotron di auditorium Bandung"`
+- `auditorium-03`: `"Layar LED videotron menyala di auditorium Bandung setelah instalasi"`
+- `video-wall-02` di pengadaan: pakai alt yang sudah ada
+
+**Urutan:** W5 → W6 → W7 → W8. W5 dan W7 tidak butuh izin klien (tidak menampilkan identitas).

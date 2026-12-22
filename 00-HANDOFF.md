@@ -9,7 +9,7 @@
 | Status | READY — menunggu input pemilik (lihat §7) untuk task B2, B7, C1–C3 |
 | Versi | 1.0 |
 
-Baca file dalam urutan ini: **00 → 01 → 02 → 03 → 04 → 05**. Jangan mulai Task B sebelum Task A selesai (A adalah fondasi pengukuran; tanpa itu hasil kerja tidak bisa dinilai).
+Baca file dalam urutan ini: **00 → 01 → 02 → 03 → 04 → 05 → 06**. Jangan mulai Task B sebelum Task A selesai (A adalah fondasi pengukuran; tanpa itu hasil kerja tidak bisa dinilai).
 
 ---
 
@@ -115,10 +115,10 @@ Jangan menunda A karena menunggu foto/harga. A bisa jalan hari ini dengan data y
 
 | ID | Dibutuhkan untuk | Isi |
 |---|---|---|
-| IN-1 | B2, C1–C3, B7 | Daftar SKU + harga (atau rentang) + status stok + kebijakan garansi/tukar |
+| IN-1 | B2, C1–C3 | Daftar SKU + harga satuan + status stok + kebijakan garansi/tukar. **Status 2026-12-22:** merek tersedia (Colorlight, Lampro, Unilumin, Magnimage) ✅; **harga = kebijakan tanpa angka** (B7 unblocked) ✅; SKU + harga satuan per item ❌ |
 | IN-2 | B2, C3 | Cakupan kirim (dalam/luar kota), ekspedisi yang dipakai |
 | IN-3 | B10, A6(schema) | Alamat/entitas legal, jam operasional, nomor WA utama, email resmi |
-| IN-4 | B3, B8 | Dokumen legal (NIB/NPWP/akta), daftar proyek + foto, izin pakai logo klien |
+| IN-4 | B3, B8 | **✅ SELESAI 2026-12-22** — izin publikasi proyek diberikan; tidak ada nama instansi yang tercatat. Sisa: dokumen legal untuk B3 (opsional) |
 | IN-5 | A4 | Akses GA4 property + GTM container (atau izin membuat baru) |
 | IN-6 | B4 | Isi SLA: waktu respons, frekuensi kunjungan, cakupan suku cadang |
 | IN-7 | B9 | Bukti proyek per kota (jika ingin halaman area lebih dari satu) |

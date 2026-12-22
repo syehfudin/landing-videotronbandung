@@ -1,4 +1,4 @@
-# 10 — AUDIT NAVBAR & LAYOUT (21 halaman live)
+﻿# 10 — AUDIT NAVBAR & LAYOUT (21 halaman live)
 
 | Field | Isi |
 |---|---|
@@ -8,6 +8,7 @@
 | Metode | Crawl 21 URL live (`urls-live.txt`): ekstraksi DOM + baca `style.css` (8.097 B) & `extra.css` (1.539 B) |
 | Batasan | Berbasis **DOM & CSS**, bukan screenshot. Untuk sign-off visual tetap perlu screenshot 360px & 1280px per tipe halaman |
 | Kesimpulan singkat | Navbar **markup-nya identik** di 21 halaman, tetapi **informasi & state-nya tidak konsisten**. Layout layak, dengan 2 cacat visual yang mencolok |
+| Pembaruan 13:41 WIB | W5–W8, O4, D2 **selesai** oleh infrabot (commit 729c208, evidence W5/W6/W7/W8/O4/D2). Temuan foto (L6) sudah tertutup; temuan CSS & navbar **masih terbuka** — diverifikasi ulang 13:41 |
 
 ---
 
@@ -176,16 +177,16 @@ Ada `transition` pada card hover, nav slide, tombol. Pengguna yang mematikan ani
 
 **Perbaikan:** `@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}`.
 
-### L6 · Empat halaman uang tanpa foto · **P1** (sudah ada task W5/W7/W8)
+### L6 · Foto di halaman uang · ✅ **SELESAI 2026-12-22 13:37**
 
-| Halaman | `img_proyek` |
-|---|---|
-| `/` | 0 |
-| `/tentang` | 0 |
-| `/area-layanan` | 0 |
-| `/pengadaan-videotron` | 0 |
+| Halaman | Sebelum | Sekarang |
+|---|---|---|
+| `/` | 0 | 1 (`bandung-pasteur-01`, lazy) |
+| `/tentang` | 0 | 1 (`auditorium-01`, alt "teknisi memasang rangka LED di auditorium Bandung") |
+| `/area-layanan` | 0 | 1 (`auditorium-03`, alt "layar LED menyala setelah instalasi") |
+| `/pengadaan-videotron` | 0 | 1 (`video-wall-02` via W5) |
 
-Aset sudah tersedia (`auditorium-01/03`, `video-wall-02`). Ini cacat layout paling terasa: halaman jual tanpa bukti visual.
+Tidak ada lagi aset `auditorium/*` yang menganggur, dan OG sudah sesuai intent: instalasi → `og-instalasi-foto.jpg`, pengadaan → `og-videowall.jpg` (W6).
 
 ### L7 · Style form bersifat lokal di `/kontak` · **P3**
 
@@ -197,21 +198,21 @@ Bekerja baik, tetapi berada di `<style>` dalam halaman, bukan `extra.css`. Kalau
 
 | Halaman | CTA dekat H1 | Penilaian | Catatan |
 |---|---|---|---|
-| `/` | 1 | Baik | 5 CTA, tapi tanpa foto bukti (L6) |
+| `/` | 1 | Baik | 5 CTA + 1 foto bukti Pasteur (W8) |
 | `/service-videotron-bandung` | ✅ | Baik | 6 CTA, 2 foto, 5 FAQ |
 | `/layanan/instalasi-videotron` | ✅ | Baik | 5 foto, H2 video wall |
 | `/layanan/maintenance-videotron` | ✅ | Baik | H2 operasional konten, 1 foto |
-| `/pengadaan-videotron` | ✅ | **Kurang** | 14 kartu, **0 foto** |
+| `/pengadaan-videotron` | ✅ | **Baik** | 14 kartu + 1 foto video wall (W5) |
 | `/layanan/konsultasi-videotron` | ✅ | Cukup | 6 CTA, tanpa bukti |
 | `/harga-videotron-bandung` | 2 | Cukup | Tabel tanpa gaya (L1) |
 | `/sparepart` | 2 | **Kurang** | Hanya 3 H2 / 2 H3 — tipis |
 | `/sparepart/videotron` | ✅ | Baik | Tabel tanpa gaya (L1) |
-| `/sparepart/control-system` | ✅ | **Kurang** | Belum ada pembeda hardware vs layanan (O4) |
-| `/area-layanan` | 2 | Cukup | 9 kota, tanpa foto (L6) |
+| `/sparepart/control-system` | ✅ | **Baik** | Pembeda hardware vs layanan sudah ada (O4) |
+| `/area-layanan` | 2 | Baik | 9 kota + 1 foto layar (W7) |
 | `/kontak` | ✅ | Baik | Form bergaya, tanpa NAP (IN-3) |
-| `/tentang` | **0** | **Kurang** | Tanpa CTA hero, tanpa foto (L6) |
+| `/tentang` | **0** | **Cukup** | Foto sudah ada (W7); CTA hero masih kosong (M1) |
 | `/blog` | **0** | **Kurang** | Tanpa CTA hero |
-| `/proyek` | **0** | **Kurang** | Bukti terbaik tapi tanpa CTA di atas |
+| `/proyek` | **0** | **Kurang** | Bukti terbaik tapi tanpa CTA di atas (M1) |
 | `/proyek/*` (6) | 0 di hero | Cukup | CTA ada di bawah; wajar untuk studi kasus |
 
 ### M1 · CTA hero belum ada di 3 halaman · **P1**
@@ -238,7 +239,7 @@ Bekerja baik, tetapi berada di `<style>` dalam halaman, bukan `extra.css`. Kalau
 | 3 | **L1** | Gaya tabel + `class="table-wrap"` (3 halaman) | 3 halaman uang langsung rapi |
 | 4 | **N2 + N3** | Dropdown Layanan + masuknya Harga & Blog ke navbar | Halaman uang bisa dicapai dari mana saja |
 | 5 | **M1** | CTA hero di `/proyek`, `/tentang`, `/blog` | Konversi halaman bukti |
-| 6 | **L6** | W5/W7/W8 (foto di 4 halaman) | Bukti visual |
+| 6 | ~~L6~~ | ~~W5/W7/W8 foto~~ | ✅ **SELESAI** 13:37 (commit `729c208`) |
 | 7 | **N4** | `aria-expanded` + `aria-controls` | Aksesibilitas |
 | 8 | **N5** | Breakpoint 720px | Landscape phone |
 | 9 | **L4, L3, L5** | focus-visible, kelas gambar, reduced-motion | Kualitas |

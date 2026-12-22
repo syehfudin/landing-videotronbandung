@@ -1,5 +1,8 @@
 ﻿=== L2 acceptance (live) ===
-p base --text 1rem = False
-p{...color:var(--muted) = True  (target False)
-figcaption muted = False
-contoh paragraf utama tanpa class muted = 1
+CSS yang dimuat halaman: /assets/style.css?v=20261222b
+p base --text 1rem = True
+p{...color:var(--muted) = False  (target False)
+figcaption muted = True
+section__head p tetap muted = True
+card p tetap muted = True
+URL tanpa versi masih cache lama (purge = ACC-1).

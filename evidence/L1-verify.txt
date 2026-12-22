@@ -2,5 +2,7 @@
 /harga-videotron-bandung           table-wrap=1 inline-overflow=0
 /sparepart/videotron               table-wrap=1 inline-overflow=0
 /sparepart/control-system          table-wrap=1 inline-overflow=0
-extra.css .table-wrap = 0
-extra.css th/td padding = TIDAK
+CSS yang dimuat halaman: /assets/extra.css?v=20261222b
+extra.css .table-wrap = 9  (target >0)
+th/td padding rule = ada
+Catatan: URL tanpa versi (/assets/extra.css) masih versi lama dari cache immutable Cloudflare; purge butuh ACC-1.

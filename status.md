@@ -6,7 +6,7 @@ Diperbarui oleh `infrabot` setiap task selesai. Jangan hapus baris; ubah status 
 
 | Item | Nilai | Dicek |
 |---|---|---|
-| Commit ter-deploy (`vm-landing`) | `729c208` | 2026-12-22 13:40 WIB |
+| Commit ter-deploy (`vm-landing`) | `df3442f` | 2026-12-22 13:55 WIB |
 | URL 200 dari `urls.txt` | **21 / 21** | 2026-12-22 13:29 WIB |
 | Sitemap | **21 URL · 43 gambar** | 2026-12-22 13:37 WIB |
 | Footer identik | 1 hash (24 template) | 2026-12-22 13:29 WIB |
@@ -124,6 +124,20 @@ Aturan yang dipatuhi: **tidak** membuat `/layanan/operasional-konten` (live = 40
 | W6 OG per halaman | **DONE** | `evidence/W6-verify.txt` | Instalasi → `og-instalasi-foto.jpg` (Sudirman, 70.616 B); Pengadaan → `og-videowall.jpg` (81.541 B); alt diperbarui; keduanya 200 image/jpeg. Commit `a2a7a8f` |
 | W5 foto wall display di pengadaan | **DONE** | `evidence/W5-verify.txt` | `video-wall-02-1200` di bawah H3 Wall display; alt/width/height/lazy lengkap; image sitemap 40 → **41**. Commit `dada696` |
 
+## Audit navbar & layout `10-AUDIT-NAVBAR-LAYOUT.md` (N1–N3, L1, L2, M1)
+
+| Task | Status | Bukti | Catatan |
+|---|---|---|---|
+| N1 aria-current + gaya aktif | **DONE** | `evidence/N1-verify.txt` | `aria-current="page"` tepat **1** di semua halaman yang punya item nav; `/` dan `/tentang` = 0 (tidak ada item nav — Tentang footer-only sesuai 10 §N3). Gaya: warna `--text` + garis bawah `--brand`; dropdown juga disorot |
+| L2 paragraf utama `--text` 1rem | **DONE** | `evidence/L2-verify.txt` | `p{color:var(--text);font-size:1rem}`; `.muted`, `.section__head p`, `.card p`, `.cta p`, `figcaption` tetap muted |
+| L1 tabel bergaya | **DONE** | `evidence/L1-verify.txt` | `.table-wrap` di `extra.css` (border, padding, header `--surface-2`, scroll sentuh); 3 halaman uang: `table-wrap=1`, inline `overflow-x:auto` = **0** |
+| N2+N3 dropdown & link uang di navbar | **DONE** | `evidence/N2-N3-verify.txt` | Dropdown native `<details>` berisi 5 layanan; **Harga** & **Blog** masuk navbar; `/#layanan` di navbar = **0**; breakpoint hamburger dinaikkan ke **820px** (bagian dari N5, agar navbar 11 item tidak meluber) |
+| M1 CTA hero `/proyek`,`/tentang`,`/blog` | **DONE** | `evidence/M1-verify.txt` | 1 CTA dekat H1 masing-masing: proyek `wa/proyek/hero`, tentang `wa/kontak/hero`, blog `wa/blog/hero`; copy sesuai §3, 0 klaim terlarang |
+
+Catatan teknis: perubahan CSS tidak terlihat di URL lama karena header `immutable` Cloudflare → semua template kini memuat `style.css?v=20261222b` dan `extra.css?v=20261222b`. Purge URL tanpa versi tetap butuh ACC-1.
+
+Belum dikerjakan (di luar batch ini): N4 (aria-expanded), N5 lanjutan/verifikasi visual, N6, L3, L4, L5, L7, M2.
+
 ## Blocker aktif
 
 **Akses (blocking seluruh Grup A, dari `discovery.md` §5)**
@@ -166,3 +180,4 @@ Aturan yang dipatuhi: **tidak** membuat `/layanan/operasional-konten` (live = 40
 | 2026-12-22 | W7 | Foto auditorium dipakai di /tentang (panel 01) dan /area-layanan (panel 03), image sitemap +2; auditorium-02 dihapus (orphan). Deploy c6c5792 |
 | 2026-12-22 | W8 | Foto bukti pekerjaan di homepage (lazy, bawah fold), image sitemap +1; LCP mobile 0,95 s via Lighthouse (PSI 429). Deploy 77718ac |
 | 2026-12-22 | D2 | QA gate 16 template: 0 gagal status/canonical/H1/schema/klaim/404. Netralkan 'jalur tercepat', email_off body di 24 template. Deploy 729c208 |
+| 2026-12-22 | 10 N1/L1/L2/N2-N3/M1 | Navbar dropdown + aria-current, tabel .table-wrap, paragraf --text, CTA hero 3 halaman; CSS cache-bust v=20261222b. Deploy df3442f |

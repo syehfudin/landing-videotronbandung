@@ -20,11 +20,21 @@
     });
   }
 
-  // Dropdown Layanan: tutup saat klik di luar
+  // Dropdown Layanan: tutup saat klik di luar, klik link, atau Escape
   var menu = document.querySelector('.nav__menu');
   if (menu) {
     document.addEventListener('click', function (e) {
       if (menu.open && !menu.contains(e.target)) menu.open = false;
+    });
+    menu.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') menu.open = false;
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && menu.open) {
+        menu.open = false;
+        var summary = menu.querySelector('summary');
+        if (summary) summary.focus();
+      }
     });
   }
 

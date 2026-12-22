@@ -2,11 +2,24 @@
 
 Diperbarui oleh `infrabot` setiap task selesai. Jangan hapus baris; ubah status + tambah bukti.
 
+## Ringkasan live (snapshot terakhir)
+
+| Item | Nilai | Dicek |
+|---|---|---|
+| Commit ter-deploy (`vm-landing`) | `dd77843` | 2026-12-22 13:29 WIB |
+| URL 200 dari `urls.txt` | **21 / 21** | 2026-12-22 13:29 WIB |
+| Sitemap | **21 URL · 40 gambar** | 2026-12-22 13:29 WIB |
+| Footer identik | 1 hash (24 template) | 2026-12-22 13:29 WIB |
+
+**Protokol wajib tiap task:** kerjakan → jalankan acceptance (lokal + live) → simpan `evidence/<ID>-verify.txt` → perbarui baris task **dan snapshot di atas** (commit + waktu cek) → commit/push → `git pull` di `vm-landing` → verifikasi live → catat di log. Status tidak boleh lebih baru dari verifikasi live, dan tidak boleh lebih lama dari pekerjaan.
+
+**Ringkas keputusan:** selesai = A1/A2/A5/A6, B1/B3/B4/B5/B6/B9/B10/B10b, B2(kategori, bukan SKU)/B7/B8, T2–T7/T9, F1/F4/F5/F6/F1b/F8/F5b/F6b/F4b, O1–O3. Menunggu input/akses = IN-1 (SKU & harga), IN-3 (NAP), IN-4 (foto topik baru), IN-5/ACC-4 (GTM), ACC-1 (Cloudflare purge/1-hop), ACC-3 (GSC/Bing), nama penulis (artikel), O4 (siap, menunggu perintah).
+
 | Task | Status | Bukti | Catatan |
 |---|---|---|---|
 | A1 Discovery & peta repo | DONE | `discovery.md`; `evidence/A1-*` | Situs statis di shared hosting fresh.co.id (LiteSpeed) + Cloudflare; tanpa build step; sumber ditarik ke `site/` |
 | A2 `www` 301 + HSTS | DONE | `evidence/REVIEW-B-2026-12-21.txt`; verifikasi 11:29Z | Live: `https://www.` → `301` apex, `http://` → `301` https (nginx origin, bukan Cloudflare Rule). Satu hop untuk `https://www`; `http://www` tetap 2 hop (bisa dirapikan lewat CF bila ACC-1 tersedia) |
-| A3 robots + sitemap multi-URL | WIP | `site/sitemap.xml`; `evidence/REVIEW-B-2026-12-21.txt` | Repo 7 URL (semua halaman ada), live masih 4 URL → unggah bersamaan dengan deploy berikut. Submit GSC tetap butuh ACC-3 |
+| A3 robots + sitemap multi-URL | DONE (kecuali submit) | `site/sitemap.xml`; `evidence/S4-verify.txt` | Live **21 URL + 40 gambar**, semua `image:loc` 200. Submit ke GSC/Bing tetap **BLOCKED (ACC-3)** |
 | A4 GA4 + GTM + 4 event | BLOCKED | `evidence/A1-tags.txt`; `site/assets/tracking.js` | Tidak ada tag sama sekali; butuh IN-5/ACC-4. `tracking.js` siap dan **sengaja belum ditautkan** (push tanpa GTM tidak mengirim data). Wajib Consent Mode v2 default denied (tidak ada CMP) |
 | A5 Header keamanan + kompresi | DONE | `evidence/REVIEW-B-2026-12-21.txt`; verifikasi 11:29Z | Live: `Strict-Transport-Security: max-age=31536000; includeSubDomains`, `Permissions-Policy`, `nosniff`, `SAMEORIGIN`, `Referrer-Policy`; Brotli aktif. `preload` belum (butuh persetujuan pemilik) |
 | A6 404 + normalisasi URL | DONE | `evidence/REVIEW-B-2026-12-21.txt`; verifikasi 11:29Z | Live: `/layanan/instalasi-videotron/` → `301` tanpa slash; `/index.html` → `301` `/`; URL acak → `404` halaman kustom. Versi lokal kustom 404 kini memuat 3 tautan + WA + footer |
@@ -136,3 +149,4 @@ Aturan yang dipatuhi: **tidak** membuat `/layanan/operasional-konten` (live = 40
 | 2026-12-22 | 05 R1/W1-W3 | Running text dihapus total (14 → 0, 5 file; kartu diganti Sparepart), 8 aset video wall, og-videowall.jpg baru, H2 Video wall + galeri 2 foto, image sitemap 8 entri. 3 DNG BLOCKED. Deploy c1a9e87 |
 | 2026-12-22 | 06 B7/S1-S4/B8 | /harga-videotron-bandung (0 angka, indexable), /sparepart + /sparepart/videotron + /sparepart/control-system (CollectionPage+ItemList, tanpa Product/Offer), /proyek + 6 studi kasus (CreativeWork+ImageObject), navbar/footer 02 diseragamkan di 24 template, sitemap 21 URL/40 gambar. Deploy 683776b |
 | 2026-12-22 | 07 O1-O3 | Kartu homepage jadi Operasional Konten & Playlist, H2 id=operasional-konten di maintenance, 1 baris lingkup di pengadaan. Tanpa halaman baru, tanpa klaim aman/cepat. Deploy 16bba60 |
+| 2026-12-22 | Status | Tambah blok *Ringkasan live* + protokol update (snapshot 21/21 URL, 21 URL/40 gambar, HEAD dd77843 @13:29 WIB). A3 dikoreksi jadi DONE (submit tetap ACC-3) |

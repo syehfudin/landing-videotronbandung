@@ -1,0 +1,37 @@
+﻿=== D2 QA GATE — 1 URL per template ===
+waktu: 2026-12-22 13:38 WIB
+
+url                            status robots                               canonical_ok h1 ldjson ld_invalid forbidden
+---                            ------ ------                               ------------ -- ------ ---------- ---------
+/                                 200 index,follow,max-image-preview:large         True  1      2          0         0
+/service-videotron-bandung        200 index,follow,max-image-preview:large         True  1      3          0         0
+/layanan/instalasi-videotron      200 index,follow,max-image-preview:large         True  1      3          0         0
+/layanan/maintenance-videotron    200 index,follow,max-image-preview:large         True  1      3          0         0
+/layanan/konsultasi-videotron     200 index,follow,max-image-preview:large         True  1      3          0         0
+/pengadaan-videotron              200 index,follow,max-image-preview:large         True  1      3          0         0
+/harga-videotron-bandung          200 index,follow,max-image-preview:large         True  1      3          0         0
+/sparepart                        200 index,follow,max-image-preview:large         True  1      2          0         0
+/sparepart/videotron              200 index,follow,max-image-preview:large         True  1      3          0         0
+/sparepart/control-system         200 index,follow,max-image-preview:large         True  1      3          0         0
+/proyek                           200 index,follow,max-image-preview:large         True  1      2          0         0
+/proyek/video-wall                200 index,follow,max-image-preview:large         True  1      2          0         0
+/blog                             200 index,follow,max-image-preview:large         True  1      2          0         0
+/area-layanan                     200 index,follow,max-image-preview:large         True  1      2          0         0
+/kontak                           200 index,follow,max-image-preview:large         True  1      2          0         0
+/tentang                          200 index,follow,max-image-preview:large         True  1      2          0         0
+
+
+
+=== ringkasan ===
+URL dicek           : 16
+status != 200       : 0
+canonical salah     : 0
+H1 != 1             : 0
+blok JSON-LD invalid: 0
+klaim terlarang     : 0  (komentar HTML dikecualikan)
+robots tanpa index  : 0
+link internal unik  : 50
+=== dead link ===
+/cdn-cgi/l/email-protection -> 404
+/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js -> 404
+Catatan: /cdn-cgi/l/email-protection sudah tidak muncul setelah email_off dipasang di / dan /kontak.

@@ -1,0 +1,50 @@
+GTM + CONSENT MODE v2 + EVENT VERIFY — 2026-12-22 17:46:10 WIB
+
+Container       : GTM-N2G3BBMV (satu container untuk dua domain)
+GA4 terdeteksi  : G-6R2DBWWRXK (dipakai videotronbandung.com DAN temankita.id)
+Consent default : ad_storage, ad_user_data, ad_personalization, analytics_storage = denied
+                  functionality_storage, security_storage = granted; wait_for_update = 500
+GA4 collect     : en=page_view, gcs=G100 (denied), npa=1, pscdl=denied → cookieless
+
+Deploy          : videotron b3249ca, temankita bbe7f9d; nginx -t OK; container restart
+CSP             : script-src + img-src + connect-src + frame-src mengizinkan
+                  googletagmanager.com dan *.google-analytics.com (kedua domain, live)
+
+== Hasil uji (headless Chrome + CDP, live) ==
+uji                      gtm  collect  tid              gcs   aksi                                event dataLayer
+videotron /              1    1        G-6R2DBWWRXK     G100  wa|kontak|nav                       wa_click
+videotron /sparepart/videotron 1 1     G-6R2DBWWRXK     G100  wa_sparepart|sparepart|hero        wa_sparepart
+temankita /              1    1        G-6R2DBWWRXK     G100  wa|kontak|nav                       wa_click
+temankita /kontak (call) 1    1        G-6R2DBWWRXK     G100  call|kontak|hero                    call_click
+temankita /kontak (form) 1    1        G-6R2DBWWRXK     G100  form|kontak-temankita                form_submit
+
+dataLayer sebelum klik: consent(default), set, set, gtm.js, gtm.dom, gtm.load
+dataLayer setelah klik: + wa_click / call_click / form_submit / wa_sparepart (dengan cta_service,
+                        cta_location, page_path; form_submit menyertakan form_name; wa_sparepart + sku bila ada)
+
+== Catatan penting: event belum diteruskan ke GA4 ==
+Container GTM saat ini hanya memuat tag konfigurasi GA4 (G-6R2DBWWRXK). Tidak ada
+Custom Event trigger maupun GA4 Event tag, sehingga collect yang terkirim baru page_view.
+Event sudah benar berada di dataLayer (bukti di atas) dan akan langsung mengalir setelah
+trigger/tag dibuat di GTM:
+
+1. Variables → New → Data Layer Variable:
+   cta_service, cta_location, form_name, sku, page_path
+2. Triggers → New → Custom Event:
+   wa_click, call_click, form_submit, wa_sparepart
+3. Tags → New → Google Analytics: GA4 Event, satu per trigger:
+   Event Name = nama event; parameter = {{DLV - cta_service}}, {{DLV - cta_location}},
+   {{DLV - form_name}}, {{DLV - sku}}, {{DLV - page_path}}
+4. Submit → Publish.
+
+== DebugView ==
+Tidak bisa dibuka tanpa akses ke properti GA4 (akun Google pemilik). Verifikasi setara
+dilakukan pada payload collect (tid, gcs, en) dan dataLayer; setelah tag event dipublikasikan,
+DebugView akan menampilkan wa_click/call_click/form_submit/wa_sparepart.
+
+== Lain-lain ==
+- CSP memblokir beacon Cloudflare Insights (static.cloudflareinsights.com). Perilaku ini sudah
+  ada sebelum GTM; tidak memengaruhi GTM/GA4. Bila ingin diizinkan, tambahkan domain tersebut
+  ke script-src/connect-src.
+- Kedua domain melapor ke properti GA4 yang sama (G-6R2DBWWRXK). Jika ingin laporan terpisah,
+  buat dua stream/properti lalu pisahkan tag berdasarkan hostname.

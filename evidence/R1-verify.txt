@@ -11,3 +11,12 @@
    grid--3 = 1
 6) sisa kata 'Wall Display' (boleh ada, hanya Running Text yang dipantau)
    Wall Display = 1
+
+=== R1 verifikasi LIVE (setelah deploy c1a9e87) ===
+homepage 'running text' = 0  (target 0)
+homepage 'Sparepart & Komponen' = 1  (target 1)
+homepage article.card = 10  (10 = 6 layanan + 4 troubleshooting)
+  /pengadaan-videotron                           running text = 0
+  /tentang                                       running text = 0
+  /area-layanan                                  running text = 0
+  /blog/p3-vs-p4-vs-p5-pitch-videotron           running text = 0

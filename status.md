@@ -77,6 +77,18 @@ Aset siap pakai: `site/assets/proyek/{bandung-pasteur,bandung-kodiklat,bandung-s
 | F4b image sitemap | **DONE** | `evidence/F4b-verify.txt` | `image:image` 5 → **6**; semua `image:loc` 200 `image/webp`; entri baru cocok dengan `<img src>` halaman `/service-videotron-bandung` |
 | F2/F3/F7 | **BLOCKED** | `evidence/F2-F3-F7-blocked.txt` | tetap IN-4 (izin tertulis per klien) |
 
+## Koreksi `05-KOREKSI-RUNNING-TEXT.md` (R1, W1–W4) — commit `c1a9e87`
+
+| Task | Status | Bukti | Catatan |
+|---|---|---|---|
+| R1 hapus klaim running text | **DONE** | `evidence/R1-verify.txt` | 14 kemunculan di **5 file** (bukan 7 seperti di dokumen) → **0** di `site/` dan **0 di live** untuk `/`, `/pengadaan-videotron`, `/tentang`, `/area-layanan`, artikel pitch. Kartu "Running Text" diganti **"Sparepart & Komponen"** (link ke `/service-videotron-bandung`, bukan `/sparepart`); centang "Wall Display & Running Text" → "Video Wall multi-panel". Grid layanan tetap **6 kartu** |
+| W1 aset video wall | **DONE** | `evidence/W1-verify.txt`, `W1-exif.txt` | 2 JPG → 8 berkas: `video-wall-01/02` × (1600/1200/600 webp + og.jpg). 12–91 KB, EXIF hilang, nama lowercase-hyphen |
+| W2 OG + galeri H2 | **DONE** | `evidence/W2-verify.txt` | `og-videowall.jpg` (81.541 B, nama **baru**, tidak menimpa) dipakai `og:image` `/layanan/instalasi-videotron`; H2 **Video wall** + 2 `<img>` (`alt` verbatim dari 05 §4, `width`/`height`, `loading="lazy"`), live 200 `image/webp` |
+| W3 image sitemap | **DONE** | `evidence/W3-verify.txt` | `image:image` 6 → **8** (2 entri video wall di URL `/layanan/instalasi-videotron`); semua `image:loc` 200 `image/webp` |
+| W4 3 file DNG | **BLOCKED(DNG)** | 3 file: `PXL_20240509_080008200.dng`, `PXL_20240509_130208854.dng`, `PXL_20240509_130219102.dng` | RAW tidak bisa diproses tanpa konverter (tidak ada darktable/Adobe/libraw; ImageMagick tidak terpasang). **Tidak dipaksa.** Mohon pemilik ekspor JPEG dari Google Photos/kamera ke `foto_project/Videowall/` |
+
+Catatan tambahan: `video-wall-01-og.jpg` tetap tersimpan di `site/assets/proyek/video-wall/` (sesuai `05` §4); `og-videowall.jpg` adalah salinan crop yang dipakai halaman. Galeri H3 "Wall display" di `/pengadaan-videotron` belum diisi foto (di luar W1–W3) — siap memakai `video-wall-02-1200.webp` bila diminta.
+
 ## Blocker aktif
 
 **Akses (blocking seluruh Grup A, dari `discovery.md` §5)**
@@ -109,3 +121,4 @@ Aset siap pakai: `site/assets/proyek/{bandung-pasteur,bandung-kodiklat,bandung-s
 | 2026-12-22 | 03 T2–T9 | T2 CTA `data-cta` + langsung WA, T3 OG 1200×630 (12 kartu), T4 cross-link layanan, T5 `<main>` + aria, T6 navbar layanan, T7 `/index` 301, T9 `AboutPage.mainEntity` (sudah ada). Deploy `024f3ed` ke vm-landing + restart web; verifikasi live tersimpan di `evidence/T2–T9-verify.txt`. T1/T8/T10/T11/T12 BLOCKED |
 | 2026-12-22 | 04 F1/F4/F5/F6 | 25 foto proyek dinormalisasi ke 84 aset WebP/JPG (EXIF dibuang, duplikat dibuang, nama sesuai manifest), galeri 5 foto di 3 halaman layanan, image sitemap 5 entri (semua 200 image/webp), og-home/og-instalasi dari foto asli dengan nama baru (cache bust). F2/F3/F7 BLOCKED (IN-4). Deploy 807158e + 6e62686 |
 | 2026-12-22 | 04 F1b/F8/F5b/F6b/F4b | Paket sosial (auditorium+event) di seo/sosial, 3 panel auditorium diekstrak, foto service lapangan masuk galeri /service, OG v2 (service/tentang/area) tanpa menimpa, image sitemap 6 entri. File 8cd240ae (data klien) tidak diproses. Deploy 0c0c1c0 |
+| 2026-12-22 | 05 R1/W1-W3 | Running text dihapus total (14 → 0, 5 file; kartu diganti Sparepart), 8 aset video wall, og-videowall.jpg baru, H2 Video wall + galeri 2 foto, image sitemap 8 entri. 3 DNG BLOCKED. Deploy c1a9e87 |

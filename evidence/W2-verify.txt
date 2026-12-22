@@ -6,3 +6,11 @@ alt: 2 | width: 2 | height: 2 | lazy: 2
    /assets/proyek/video-wall/video-wall-02-1200.webp
 og:image halaman: https://videotronbandung.com/assets/og/og-videowall.jpg
 H1 count: 1
+
+=== W2 verifikasi LIVE ===
+H2 'Video wall' = 1
+img video-wall = 2 | alt=2 width=2 height=2 lazy=2
+og:image = https://videotronbandung.com/assets/og/og-videowall.jpg
+  og-videowall.jpg         200 image/jpeg 81541 B
+  video-wall-01-1200.webp  200 image/webp 53806 B
+  video-wall-02-1200.webp  200 image/webp 34052 B

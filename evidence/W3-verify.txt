@@ -1,0 +1,11 @@
+﻿=== W3 verifikasi LIVE: image sitemap ===
+urls        : 10
+image:image : 8  (sebelumnya 6)
+  https://videotronbandung.com/assets/proyek/bandung-kodiklat/bandung-kodiklat-01-1200.webp -> 200 image/webp
+  https://videotronbandung.com/assets/proyek/service-lapangan/service-lapangan-01-1200.webp -> 200 image/webp
+  https://videotronbandung.com/assets/proyek/bandung-pasteur/bandung-pasteur-01-1200.webp -> 200 image/webp
+  https://videotronbandung.com/assets/proyek/bandung-sudirman/bandung-sudirman-01-1200.webp -> 200 image/webp
+  https://videotronbandung.com/assets/proyek/lembang-floating-market/lembang-floating-market-01-1200.webp -> 200 image/webp
+  https://videotronbandung.com/assets/proyek/video-wall/video-wall-01-1200.webp -> 200 image/webp
+  https://videotronbandung.com/assets/proyek/video-wall/video-wall-02-1200.webp -> 200 image/webp
+  https://videotronbandung.com/assets/proyek/bandung-kodiklat/bandung-kodiklat-02-1200.webp -> 200 image/webp

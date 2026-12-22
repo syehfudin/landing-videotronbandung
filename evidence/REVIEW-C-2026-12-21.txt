@@ -1,0 +1,115 @@
+﻿# REVIEW C - crawl ke-3 videotronbandung.com - 2026-12-21T11:42Z
+
+## URL status
+/                                      200
+/service-videotron-bandung             200
+/layanan/instalasi-videotron           200
+/layanan/maintenance-videotron         200
+/area-layanan                          200
+/kontak                                200
+/tentang                               200
+/sparepart                             404
+/pengadaan-videotron                   404
+/harga-videotron-bandung               404
+/blog                                  404
+/sitemap.xml                           200
+/assets/tracking.js                    200
+
+## Redirects
+--- https://www.videotronbandung.com/
+HTTP/1.1 301 Moved Permanently
+location: https://videotronbandung.com/
+--- https://videotronbandung.com/area-layanan/
+HTTP/1.1 301 Moved Permanently
+location: https://videotronbandung.com/area-layanan
+
+## Apex headers
+HTTP/1.1 200 OK
+strict-transport-security: max-age=31536000; includeSubDomains
+Content-Encoding: br
+
+## Tracking
+googletagmanager = 0
+gtag = 0
+dataLayer = 0
+tracking.js = 0
+consent = 0
+og:image: https://videotronbandung.com/assets/logo.png
+main-landmark-count: 0
+
+## Per-page audit
+--- /
+  title(56): Videotron Bandung - Teman Kita | LED, Instalasi, Service
+  meta(135): Videotron Bandung - Teman Kita: instalasi, service, dan maintenance LED Videotron di Bandung &amp; Jawa Barat. Konsultasi via WhatsApp.
+  canonical: https://videotronbandung.com/
+  robots: index,follow,max-image-preview:large h1=1 main=0
+  schema: AdministrativeArea,Answer,City,FAQPage,GeoCoordinates,LocalBusiness,Offer,OfferCatalog,Organization,PostalAddress,Question,Service
+  in-body links: /area-layanan /kontak /layanan/instalasi-videotron /layanan/maintenance-videotron /service-videotron-bandung
+  menyusul=0
+--- /service-videotron-bandung
+  title(58): Service Videotron Bandung | Perbaikan &amp; Diagnosa Cepat
+  meta(110): Layar mati sebagian, kedip, atau warna tidak rata? Teknisi videotron Bandung bantu diagnosa awal via WhatsApp.
+  canonical: https://videotronbandung.com/service-videotron-bandung
+  robots: index,follow,max-image-preview:large h1=1 main=0
+  schema: AdministrativeArea,Answer,BreadcrumbList,City,FAQPage,ListItem,Question,Service
+  in-body links: / /area-layanan /kontak
+  menyusul=0
+--- /layanan/instalasi-videotron
+  title(55): Jasa Instalasi Videotron Bandung | Indoor &amp; Outdoor
+  meta(132): Survei lokasi, desain struktur, instalasi panel, wiring, dan commissioning LED videotron indoor/outdoor di Bandung &amp; Jawa Barat.
+  canonical: https://videotronbandung.com/layanan/instalasi-videotron
+  robots: index,follow,max-image-preview:large h1=1 main=0
+  schema: AdministrativeArea,Answer,BreadcrumbList,City,FAQPage,ListItem,Question,Service
+  in-body links: / /area-layanan /kontak
+  menyusul=0
+--- /layanan/maintenance-videotron
+  title(57): Maintenance Videotron Bulanan &amp; Tahunan | Kontrak SLA
+  meta(126): Perawatan videotron terjadwal untuk mall, hotel, kampus, dan instansi. Laporan kondisi berkala, respons cepat saat bermasalah.
+  canonical: https://videotronbandung.com/layanan/maintenance-videotron
+  robots: index,follow,max-image-preview:large h1=1 main=0
+  schema: AdministrativeArea,Answer,BreadcrumbList,City,FAQPage,ListItem,Offer,OfferCatalog,Question,Service
+  in-body links: / /area-layanan /kontak
+  menyusul=0
+--- /area-layanan
+  title(48): Area Layanan Videotron: Bandung &amp; Jawa Barat
+  meta(134): Cakupan layanan videotron: Bandung, Cimahi, Bandung Barat, Sumedang, Garut, Tasikmalaya, Subang, Purwakarta. Cek ketersediaan teknisi.
+  canonical: https://videotronbandung.com/area-layanan
+  robots: index,follow,max-image-preview:large h1=1 main=0
+  schema: AdministrativeArea,BreadcrumbList,City,ListItem,LocalBusiness
+  in-body links: / /area-layanan /kontak /layanan/instalasi-videotron /layanan/maintenance-videotron /service-videotron-bandung
+  menyusul=0
+--- /kontak
+  title(57): Kontak Videotron Bandung &mdash; WhatsApp &amp; Penawaran
+  meta(130): Hubungi Videotron Bandung via WhatsApp atau telepon untuk service, instalasi, pengadaan, sparepart, dan maintenance LED videotron.
+  canonical: https://videotronbandung.com/kontak
+  robots: index,follow,max-image-preview:large h1=1 main=0
+  schema: AdministrativeArea,BreadcrumbList,City,ListItem,LocalBusiness,Organization,PostalAddress
+  in-body links: / /area-layanan /kontak
+  menyusul=0
+--- /tentang
+  title(44): Tentang Videotron Bandung &mdash; Teman Kita
+  meta(144): Kenali Videotron Bandung (Temankita): pengalaman instalasi, maintenance, dan pengadaan LED videotron untuk instansi di Bandung &amp; Jawa Barat.
+  canonical: https://videotronbandung.com/tentang
+  robots: index,follow,max-image-preview:large h1=1 main=0
+  schema: AboutPage,BreadcrumbList,ListItem
+  in-body links: / /area-layanan /kontak /layanan/instalasi-videotron /layanan/maintenance-videotron /service-videotron-bandung
+  menyusul=0
+
+## Claim audit
+--- /
+   hard-price(Rp+digit)=0 words~586
+--- /service-videotron-bandung
+   bergaransi = 1
+   hard-price(Rp+digit)=0 words~672
+--- /layanan/maintenance-videotron
+   hard-price(Rp+digit)=0 words~465
+--- /tentang
+   hard-price(Rp+digit)=0 words~412
+
+## 404 page
+  links: / /area-layanan /assets/extra.css /assets/style.css /cdn-cgi/l/email-protection /kontak /layanan/instalasi-videotron /layanan/maintenance-videotron /service-videotron-bandung /tentang
+  wa-links=1
+
+## Entity @id
+  homepage: https://videotronbandung.com/#localbusiness
+  kontak form-name: kontak-penawaran

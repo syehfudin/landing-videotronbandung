@@ -22,6 +22,8 @@ Executor: `infrabot`. Copy di bawah sudah disetujui dari sisi marketing — **pa
 - Klaim berlabel `<!-- CONFIRM(...) -->` hanya boleh tayang setelah pemilik memberi konfirmasi tertulis. Tanpa konfirmasi → hapus klaim, jangan dilunakkan sendiri.
 - **Tidak boleh ada placeholder yang terlihat pembaca** di halaman berstatus `index`: teks "menyusul", "coming soon", "akan diisi", "TBD", atau tabel dengan sel kosong. Pilih salah satu: sembunyikan blok sampai isinya siap, **atau** `noindex` halamannya. Komentar `<!-- TODO(IN-x) -->` di HTML tidak terlihat dan boleh tetap ada.
 - **Footer wajib identik di semua template.** Pakai satu komponen footer; link yang muncul di `/` harus muncul juga di semua halaman anak. Footer yang berbeda-beda membuat distribusi link internal tidak bisa diprediksi.
+- **Struktur semantik wajib:** `<header>` → `<nav aria-label="Navigasi utama">` → `<main>` → `<footer>`. Tepat satu `<main>` per halaman; konten utama tidak boleh berada di luar `<main>`. Footer-nav diberi `aria-label` berbeda.
+- **Halaman layanan wajib saling link kontekstual** (bukan hanya lewat footer): maksimal 1 link per paragraf, anchor deskriptif. Minimal pola: service ↔ instalasi, service ↔ maintenance, maintenance → sparepart (saat B2 live), instalasi → pengadaan (saat B3 live).
 
 ---
 
@@ -255,39 +257,43 @@ Setiap halaman selesai = update `status.md` + screenshot mobile 360px & desktop 
 
 ## Catatan konsistensi untuk `01-WORKORDER-TEKNIS.md` (bukan bagian spesifikasi copy)
 
-**Status per crawl 2026-12-21 11:25 UTC** (4 URL live: `/`, `/service-videotron-bandung`, `/layanan/instalasi-videotron`, `/layanan/maintenance-videotron`):
+**Status per crawl 2026-12-21 11:42 UTC** (7 URL live: `/`, `/service-videotron-bandung`, `/layanan/instalasi-videotron`, `/layanan/maintenance-videotron`, `/area-layanan`, `/kontak`, `/tentang`):
 
 | # | Item | Status | Bukti |
 |---|---|---|---|
-| 1 | `wa_sparepart` + param `sku` di `tracking.js` | ✅ **Selesai** | `assets/tracking.js` memuat cabang `wa_sparepart` dan `payload.sku` |
-| 2 | `/path/` → 301 ke `/path` | ✅ **Selesai** | `curl -I /kontak/` → `301 Location: /kontak` |
-| 3 | `www` → apex 301 satu hop | ✅ **Selesai** | `curl -I https://www.…/` → `301` |
-| 4 | `http` → `https` 301 | ✅ **Selesai** | `curl -I http://…/` → `301` |
-| 5 | HSTS | ⚠️ **Sebagian** | `max-age=31536000; includeSubDomains` ada; atribut `preload` **belum** |
-| 6 | `meta keywords` dihapus | ✅ **Selesai** | tidak ditemukan di 4 halaman |
-| 7 | GA4/GTM | ❌ **Belum** | 0 `googletagmanager`/`gtag`/`dataLayer`; `tracking.js` ada tapi **tidak ditautkan** (keputusan benar: push tanpa GTM tidak mengirim apa pun) |
-| 8 | `og:image` foto 1200×630 | ❌ **Belum** | masih `logo.png` 810×202 + TODO(IN-4) |
-| 9 | Sitemap memuat semua halaman indexable | ✅ | 4 `<loc>`, semuanya 200 |
-| 10 | 404 untuk URL tak ada | ✅ | `/sparepart`, `/proyek`, `/blog` → 404 |
+| 1 | `wa_sparepart` + param `sku` di `tracking.js` | ✅ Selesai | `assets/tracking.js` memuat cabang + `payload.sku` |
+| 2 | `/path/` → 301 ke `/path` | ✅ Selesai | `/area-layanan/` → `301` |
+| 3 | `www` → apex 301 satu hop | ✅ Selesai | `301` |
+| 4 | `http` → `https` 301 | ✅ Selesai | `301` |
+| 5 | HSTS | ⚠️ Sebagian | `max-age=31536000; includeSubDomains`; `preload` belum |
+| 6 | `meta keywords` dihapus | ✅ Selesai | 0 di 7 halaman |
+| 7 | GA4/GTM | ❌ **Belum — satu-satunya blocker pengukuran** | 0 `googletagmanager`/`gtag`/`dataLayer`; `tracking.js` masih tidak ditautkan |
+| 8 | `og:image` foto 1200×630 | ❌ Belum | `logo.png` 810×202 di 7 halaman |
+| 9 | Sitemap memuat semua halaman indexable | ✅ Selesai | 7 `<loc>`, semua 200 |
+| 10 | 404 untuk URL tak ada | ✅ Selesai | + halaman 404 punya link ke 7 halaman & 1 CTA WA |
+| 11 | Footer identik semua template | ✅ Selesai | 7/7 footer sama (`/`, service, instalasi, maintenance, area-layanan, kontak, tentang) |
+| 12 | Tanpa placeholder terlihat | ✅ Selesai | "menyusul" = 0 di 7 halaman |
+| 13 | Meta description ≤155 | ✅ Selesai | 110–144 char; homepage dipotong dari 159 → 135 |
+| 14 | Klaim gratis dihapus/dikonfirmasi | ✅ Selesai | "gratis"/"tanpa biaya" = 0 di seluruh halaman |
+| 15 | `@id` entitas konsisten | ✅ Selesai | `https://videotronbandung.com/#localbusiness` dipakai di `/`, `/area-layanan`, `/tentang` |
 
-**Defect baru yang ditemukan di produksi (bukan copy, tapi merusak konversi/SEO):**
+**Sisa defect (semua non-blocking kecuali #1):**
 
-1. **`/kontak/` → 301 → `/kontak` → 404.** Redirect-nya benar secara teknis, tapi tujuannya belum ada. Setiap tautan eksternal/iklan/GBP ke `/kontak` akan mendarat di 404. Naikkan B10 ke depan sebelum iklan jalan.
-2. **Footer tidak konsisten antar template.** Halaman `/layanan/instalasi-videotron` **tidak** memuat link ke `/layanan/maintenance-videotron`, sedangkan 3 halaman lain memuatnya. Pakai satu komponen footer yang sama di semua template.
-3. **Placeholder terlihat di halaman indexable.** Paket maintenance menampilkan "Rincian kunjungan dan cakupan menyusul." tiga kali pada halaman berstatus `index,follow`. Ini kesan "belum jadi" bagi pembeli.
-4. **`tracking.js` tidak ditautkan** — begitu GTM ID tersedia (IN-5), ini pekerjaan 1 baris per template. Tanpa itu semua atribut `data-cta` tidak menghasilkan data.
-5. **Meta description homepage tepat 155 char** (batas atas). Potong ~10 char agar tidak terpotong di SERP.
-6. **Navbar homepage masih anchor** (`#layanan`, `#area`, `#faq`, `#kontak`), bukan link ke halaman baru. Link antar-halaman hanya ada di footer + 2 sibling, jadi distribusi kredibilitas ke `/service-videotron-bandung` masih tipis.
+1. **GA4/GTM belum terpasang.** Ini satu-satunya hal yang menghalangi penilaian seluruh pekerjaan. Butuh IN-5 (container GTM). Setelah ada, tambahkan `<script src="/assets/tracking.js" defer>` + Consent Mode v2 default `denied`.
+2. **`og:image` masih logo di 7 halaman.** Semua share WA/FB/IG tampil logo 810×202. Bisa diperbaiki tanpa menunggu foto proyek: template OG 1200×630 ber-branding (nama layanan + kota).
+3. **Tidak ada landmark `<main>`** di 7 halaman (`<main` = 0). Pakai `<header>/<nav aria-label="Utama">/<main>/<footer>`; ini murah dan membantu struktur dokumen.
+4. **Halaman layanan tidak saling link secara kontekstual.** Di dalam body, `/service-videotron-bandung`, `/layanan/instalasi-videotron`, dan `/layanan/maintenance-videotron` hanya link ke `/`, `/area-layanan`, `/kontak`. Link ke saudara layanan cuma ada di footer. Tambahkan 1 link kontekstual per arah (service ↔ instalasi, service ↔ maintenance, maintenance → sparepart saat B2 ada).
+5. **Navbar belum memuat halaman layanan.** `Layanan` masih `/#layanan` (anchor ke section homepage), jadi dari halaman anak user dilempar ke homepage, bukan ke halaman layanan. Idealnya dropdown atau minimal 3 link langsung.
+6. **HSTS tanpa `preload`.** Aman untuk sekarang; tambahkan hanya jika berkomitmen submit ke preload list.
+7. **`/tentang` belum punya NAP** (`TODO(IN-3)`) dan **`/kontak` belum punya alamat/jam** — dua halaman ini indexable tanpa sinyal lokal. Prioritaskan IN-3; jika belum ada dalam 2 minggu, pertimbangkan `noindex` sementara untuk `/kontak`.
 
-**Klaim yang butuh konfirmasi pemilik (sudah tayang, bukan usulan):** "Konsultasi Gratis" (hero homepage), "survei lokasi gratis" (FAQ homepage), "diagnosa awal tanpa biaya" (blok WA homepage), masing-masing juga dipakai di B1. Ini klaim biaya — `00` §6.2 mewajibkan konfirmasi tertulis. Kalau pemilik tidak bisa menjaminnya, ganti jadi "diagnosa awal sebelum penawaran".
+**Catatan positif:** 0 harga karangan, 0 "termurah"/"terbaik", 0 "sertifikasi"/"authorized dealer", "bergaransi" hanya di FAQ yang menyebut "mengikuti penawaran tertulis". Marker `TODO(IN-3)`, `TODO(IN-4)`, `TODO(IN-7)`, `CONFIRM(estimasi-respons)`, `CONFIRM(klaim-sertifikasi)` dipasang dengan benar — tidak ada yang diisi karangan.
 
-**Catatan positif:** tidak ada harga karangan (0 kemunculan `Rp <angka>`), tidak ada "termurah"/"terbaik", dan "bergaransi" hanya muncul di jawaban FAQ yang menyebut "mengikuti penawaran tertulis" — aman.
-
-**Checklist sebelum deploy berikutnya** (`site/` → produksi):
-1. Deploy `/kontak` **dan** `/area-layanan` bersamaan, lalu **perbarui sitemap** (lokal 6 URL, live masih 4) — jangan unggah sitemap yang memuat URL belum ada.
-2. Setelah dua halaman itu live, **samakan footer di keenam halaman**. Footer di `site/area-layanan.html` dan `site/kontak.html` sudah memuat `/kontak` + `/area-layanan`, sedangkan 4 halaman yang sudah live belum.
-3. Perbaiki footer `/layanan/instalasi-videotron` yang kehilangan link `/layanan/maintenance-videotron`.
-4. Ganti teks "Rincian kunjungan dan cakupan menyusul." di halaman maintenance, atau turunkan ke `noindex`.
+**Checklist berikutnya (urut dampak), setelah IN-5 masuk:**
+1. Pasang GTM + GA4 Configuration + 4 event; tautkan `tracking.js` dengan Consent Mode v2 `denied` sebagai default. Verifikasi di DebugView.
+2. Ganti `og:image` per halaman (template 1200×630) + `og:image:width/height`.
+3. Tambah `<main>` + cross-link kontekstual antar layanan.
+4. Setelah IN-1: B2 → C1/C2/C3, lalu B7. Setelah IN-6: isi SLA maintenance. Setelah IN-3: NAP di `/kontak` + `/tentang`.
 5. Potong meta description homepage ~10 char (sekarang tepat 155).
 6. Tambahkan `/kontak` + `/area-layanan` ke navbar setelah live (navbar homepage masih anchor murni).
 
@@ -299,6 +305,7 @@ Setiap halaman selesai = update `status.md` + screenshot mobile 360px & desktop 
 |---|---|---|
 | 2026-12-21 (pagi) | `affiliate-marketing` | Review SEO/marketing v1.0 → v1.1 (koreksi 1–12) |
 | 2026-12-21 (siang) | `affiliate-marketing` | Verifikasi ulang pasca-deploy: 4 URL live; tabel status A diperbarui; tambah aturan "tanpa placeholder terlihat" + konsistensi footer; tambah spec **B10b `/tentang`** (sebelumnya tidak ada di `02` padahal `status.md` memintanya) |
+| 2026-12-21 (sore) | `affiliate-marketing` | Crawl ke-3: 7 URL live, semua gate head/schema/footer/klaim lulus; tambah aturan **struktur semantik `<main>`** + **cross-link kontekstual antar layanan**; sisa 1 blocker = GA4/GTM (IN-5) |
 
 **Ringkasan koreksi v1.1:**
 

@@ -9,7 +9,7 @@
 | Status | READY — menunggu input pemilik (lihat §7) untuk task B2, B7, C1–C3 |
 | Versi | 1.0 |
 
-Baca file dalam urutan ini: **00 → 01 → 02**. Jangan mulai Task B sebelum Task A selesai (A adalah fondasi pengukuran; tanpa itu hasil kerja tidak bisa dinilai).
+Baca file dalam urutan ini: **00 → 01 → 02 → 03**. Jangan mulai Task B sebelum Task A selesai (A adalah fondasi pengukuran; tanpa itu hasil kerja tidak bisa dinilai).
 
 ---
 
@@ -145,3 +145,4 @@ Aturan bukti: sertakan output perintah verifikasi apa adanya (bukan ringkasan), 
 | `00-HANDOFF.md` | Dokumen ini: konteks, protokol, audit, gate, guardrail |
 | `01-WORKORDER-TEKNIS.md` | Task A (fondasi), C (katalog/Merchant), D (verifikasi) — lengkap dengan acceptance + perintah verifikasi |
 | `02-SPESIFIKASI-HALAMAN.md` | Task B1–B11: URL, title, meta, H1, struktur bagian, schema, CTA, internal link |
+| `03-REKOMENDASI-TEKNIS.md` | Tindak lanjut audit 2026-12-22 (T1–T12): GTM/GA4, lubang tracking CTA, OG image per halaman, cross-link, `<main>`, navbar, `/index` 301, percepatan indexing. Baca setelah `02` |

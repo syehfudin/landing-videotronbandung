@@ -1,0 +1,5 @@
+﻿=== L2 acceptance (live) ===
+p base --text 1rem = False
+p{...color:var(--muted) = True  (target False)
+figcaption muted = False
+contoh paragraf utama tanpa class muted = 1

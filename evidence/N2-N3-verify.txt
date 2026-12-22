@@ -1,0 +1,15 @@
+﻿=== N2/N3 acceptance (live) ===
+details/summary dropdown = 1 / 1
+child links dropdown = 1
+  nav memuat /service-videotron-bandung         = 1
+  nav memuat /layanan/instalasi-videotron       = 1
+  nav memuat /layanan/maintenance-videotron     = 1
+  nav memuat /pengadaan-videotron               = 1
+  nav memuat /layanan/konsultasi-videotron      = 1
+  nav memuat /sparepart                         = 1
+  nav memuat /proyek                            = 1
+  nav memuat /area-layanan                      = 1
+  nav memuat /harga-videotron-bandung           = 1
+  nav memuat /blog                              = 1
+  nav memuat /kontak                            = 1
+anchor /#layanan di navbar = 0  (target 0)

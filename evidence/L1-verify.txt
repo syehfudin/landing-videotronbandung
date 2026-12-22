@@ -1,0 +1,6 @@
+﻿=== L1 acceptance (live) ===
+/harga-videotron-bandung           table-wrap=1 inline-overflow=0
+/sparepart/videotron               table-wrap=1 inline-overflow=0
+/sparepart/control-system          table-wrap=1 inline-overflow=0
+extra.css .table-wrap = 0
+extra.css th/td padding = TIDAK

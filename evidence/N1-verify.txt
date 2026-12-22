@@ -1,0 +1,25 @@
+﻿=== N1 acceptance (live, 21 URL) ===
+/                                                    aria-current-page=0
+/service-videotron-bandung                           aria-current-page=1
+/layanan/instalasi-videotron                         aria-current-page=1
+/layanan/maintenance-videotron                       aria-current-page=1
+/pengadaan-videotron                                 aria-current-page=1
+/layanan/konsultasi-videotron                        aria-current-page=1
+/harga-videotron-bandung                             aria-current-page=1
+/sparepart                                           aria-current-page=1
+/sparepart/videotron                                 aria-current-page=1
+/sparepart/control-system                            aria-current-page=1
+/area-layanan                                        aria-current-page=1
+/kontak                                              aria-current-page=1
+/tentang                                             aria-current-page=0
+/blog                                                aria-current-page=1
+/proyek                                              aria-current-page=1
+/proyek/bandung-pasteur                              aria-current-page=1
+/proyek/bandung-kodiklat                             aria-current-page=1
+/proyek/bandung-sudirman                             aria-current-page=1
+/proyek/lembang-floating-market                      aria-current-page=1
+/proyek/jakarta                                      aria-current-page=1
+/proyek/video-wall                                   aria-current-page=1
+Catatan: / dan /tentang = 0 karena tidak ada item navbar yang menunjuk ke sana (/tentang footer-only sesuai 10 §N3; homepage = brand).
+=== gaya aktif di CSS ===
+rule aria-current = 0

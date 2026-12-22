@@ -1,0 +1,4 @@
+﻿=== M1 acceptance (live) ===
+/proyek      cta-dekat-h1=1 service=proyek location=hero klaim-terlarang=0
+/tentang     cta-dekat-h1=1 service=kontak location=hero klaim-terlarang=0
+/blog        cta-dekat-h1=1 service=blog location=hero klaim-terlarang=0

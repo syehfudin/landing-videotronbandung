@@ -1,0 +1,14 @@
+﻿=== FIX: huruf anomali di atas header /kontak ===
+Penyebab: teks literal ` 
+ ` (escape PowerShell yang bocor) berada di <head> setelah <link extra.css>.
+Browser memindahkannya ke <body> sebagai text node pertama -> tampil sebagai huruf di atas header.
+
+SEBELUM (CDP Runtime.evaluate, text nodes body):
+  ` 
+ | Layanan | Service & Perbaikan | Instalasi | Maintenance | Pengadaan | Konsultasi | Sparepart | ...
+SESUDAH (live, cache-buster):
+  Layanan | Service & Perbaikan | Instalasi | Maintenance | Pengadaan | Konsultasi
+
+Perbaikan: hapus literal backtick-n di site/kontak.html; cek seluruh site = 0 backtick.
+Bukti visual: evidence/kontak-top-1280.png (sebelum) vs evidence/kontak-top-1280-fixed.png (sesudah).
+Commit: 2efb23a

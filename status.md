@@ -6,7 +6,7 @@ Diperbarui oleh `infrabot` setiap task selesai. Jangan hapus baris; ubah status 
 
 | Item | Nilai | Dicek |
 |---|---|---|
-| Commit ter-deploy (`vm-landing`) | `df3442f` | 2026-12-22 13:55 WIB |
+| Commit ter-deploy (`vm-landing`) | `c1f651e` | 2026-12-22 16:19 WIB |
 | URL 200 dari `urls.txt` | **21 / 21** | 2026-12-22 13:29 WIB |
 | Sitemap | **21 URL · 43 gambar** | 2026-12-22 13:37 WIB |
 | Footer identik | 1 hash (24 template) | 2026-12-22 13:29 WIB |
@@ -138,6 +138,17 @@ Catatan teknis: perubahan CSS tidak terlihat di URL lama karena header `immutabl
 
 Belum dikerjakan (di luar batch ini): N4 (aria-expanded), N5 lanjutan/verifikasi visual, N6, L3, L4, L5, L7, M2.
 
+## Pasca REVIEW-D — Navbar Opsi A (videotron + temankita)
+
+| Task | Status | Bukti | Catatan |
+|---|---|---|---|
+| Opsi A videotron | **DONE** | `evidence/NAV-OPSI-A.txt` + 6 screenshot | Navbar: `Layanan ▾` (details, 5 layanan) · Sparepart · Harga · Proyek · Area Layanan · Kontak · WhatsApp = **6 tautan + tombol**, muat di 1024/1280/1440. **Blog keluar dari navbar** (tetap di footer). `/#layanan` = 0, `aria-current` tetap 1/halaman. Commit `c1f651e` |
+| Panel mobile scroll | **DONE** | `evidence/nav-open-360x740.png` | `.nav__links{max-height:calc(100vh - 68px);overflow-y:auto}` di `extra.css`; panel terbuka 360×740 menampilkan semua item + WhatsApp tanpa terpotong |
+| Temankita pola sama | **DONE** | `evidence/temankita-nav-*.png` + `NAV-OPSI-A.txt` | `Layanan ▾` (6 layanan) · Area Layanan · Tentang · Kontak · WhatsApp; max-height panel ditambahkan; CSS `?v=20261222b`. Commit `5a8bd69` (repo `landing-temankita`) |
+| Verifikasi screenshot | **DONE** | `nav-1024/1280/1440/360x740.png`, `nav-dropdown-1280.png`, `nav-open-360x740.png`, `temankita-nav-*` (6) | Diambil via Chrome CDP + `Emulation.setDeviceMetricsOverride` (Chrome headless biasa mengunci lebar ≥500 px) |
+
+Tidak diubah: title/meta/H1 (title home & H1 diverifikasi sama), breadcrumb, footer (1 hash, 11 link), dan task DONE sebelumnya.
+
 ## Blocker aktif
 
 **Akses (blocking seluruh Grup A, dari `discovery.md` §5)**
@@ -184,3 +195,4 @@ Belum dikerjakan (di luar batch ini): N4 (aria-expanded), N5 lanjutan/verifikasi
 | 2026-12-22 | 10 N4/L4/L5/N6/L7 | aria-expanded+aria-controls 23 template (handler di main.js), :focus-visible, prefers-reduced-motion, panel nav top:100%, CSS form kontak pindah ke extra.css (inline `<style>` 0). Cache-bust v=20261222c. Deploy f26586d + 4bfcd19; bukti `evidence/10-N4-L7-verify.txt` |
 | 2026-12-22 | GTM/GA4 | BLOCKED — tidak ada container GTM/Measurement ID di repo maupun lokal; tracking.js sengaja belum ditautkan. Menunggu pemilik (IN-5) |
 | 2026-12-22 | GSC baseline | KIT SIAP (`seo/baseline/gsc-baseline.mjs` + README) tetapi data belum bisa ditarik: Search Console API 403 (belum aktif di project 12964297199) dan service account belum jadi user GSC. Bukti `evidence/GSC-baseline-blocked.txt` |
+| 2026-12-22 | Nav Opsi A | Videotron: 5 layanan ke details + Sparepart/Harga/Proyek/Area/Kontak + WA (Blog ke footer), panel mobile max-height, CSS v=d. Temankita: max-height panel, CSS v=b. Screenshot 4 ukuran ×2 situs + dropdown/mobile-open. c1f651e / 5a8bd69 |

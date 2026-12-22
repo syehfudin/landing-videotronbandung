@@ -1,0 +1,30 @@
+﻿=== NAV OPSI A — videotron (live) ===
+struktur: Layanan(details)=1 | tautan top-level=6 (Sparepart,Harga,Proyek,Area,Kontak + tombol WA) | tombol WhatsApp=1 | item dropdown=5
+total kontrol visual = 7  (6 tautan + tombol)
+blog di navbar = False  (harus False; Blog tetap di footer)
+anchor #layanan di navbar = 0
+aria-current page: home=0 sparepart=1
+CSS mobile: max-height+overflow = ada
+CSS dropdown top:calc(100%+10px) = ada
+keyboard: elemen native <summary> = 1 (fokusable, Enter/Space membuka)
+=== batasan tidak berubah ===
+title home = Videotron Bandung - Teman Kita | LED, Instalasi, Service
+H1 home    = Videotron Bandung - Teman Kita
+footer hash unik = 1
+=== Temankita (live) ===
+struktur: Layanan(details)=1 | tautan top-level=4 (Area,Tentang,Kontak) | tombol WhatsApp=1 | item dropdown=6
+CSS mobile max-height = ada
+=== screenshot (evidence/) ===
+  nav-1024.png                            239269 B
+  nav-1280.png                            252466 B
+  nav-1440.png                            257063 B
+  nav-360x740.png                         106449 B
+  nav-dropdown-1280.png                   262456 B
+  nav-open-360x740.png                     36036 B
+  temankita-nav-1024.png                  261946 B
+  temankita-nav-1280.png                  277809 B
+  temankita-nav-1440.png                  286634 B
+  temankita-nav-360x740.png               111739 B
+  temankita-nav-dropdown-1280.png         276711 B
+  temankita-nav-open-360x740.png           42238 B
+

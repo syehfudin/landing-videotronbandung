@@ -1,6 +1,11 @@
-﻿=== F6 verify (live): og dari foto asli ===
-  /                                          og=https://videotronbandung.com/assets/og/og-home.jpg 1200x630 -> 200 image/jpeg 28822 B
-  /layanan/instalasi-videotron               og=https://videotronbandung.com/assets/og/og-instalasi.jpg 1200x630 -> 200 image/jpeg 44122 B
-  /service-videotron-bandung                 og=https://videotronbandung.com/assets/og/og-service.jpg 1200x630 -> 200 image/jpeg 50612 B
-  catatan: og-home.jpg sebelumnya 28.822 B (kartu sintetis), sekarang crop foto Pasteur.
-  catatan: og-instalasi.jpg sebelumnya 44.122 B (kartu sintetis), sekarang crop foto Sudirman.
+﻿=== F6 verify (live, setelah cache bust via nama baru) ===
+  /                                          https://videotronbandung.com/assets/og/og-home-foto.jpg
+      1200x630 image/jpeg -> 200 image/jpeg 69598 B
+  /layanan/instalasi-videotron               https://videotronbandung.com/assets/og/og-instalasi-foto.jpg
+      1200x630 image/jpeg -> 200 image/jpeg 70616 B
+  /service-videotron-bandung                 https://videotronbandung.com/assets/og/og-service.jpg
+      1200x630 image/jpeg -> 200 image/jpeg 50612 B
+  /layanan/maintenance-videotron             https://videotronbandung.com/assets/og/og-maintenance.jpg
+      1200x630 image/jpeg -> 200 image/jpeg 50844 B
+  Catatan: og-home.jpg/og-instalasi.jpg lama masih tersaji dari cache Cloudflare sampai TTL habis,
+  tetapi tidak lagi dirujuk halaman mana pun. Purge butuh ACC-1.

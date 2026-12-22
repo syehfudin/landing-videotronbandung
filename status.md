@@ -50,6 +50,22 @@ Commit deploy: **`024f3ed`** (dipush ke `origin/main`, di-pull + `docker compose
 | T11 Kedalaman konten komersial | P2 | **BLOCKED** | — | Butuh **IN-6** (isi paket & SLA maintenance). Sub-bagian instalasi/tentang bisa dikerjakan tanpa IN-6, tetapi tidak menutup acceptance ≥700 kata → ditandai BLOCKED |
 | T12 NAP `/kontak` & `/tentang` | P1 | **BLOCKED** | `TODO(IN-3)` di 2 halaman | Butuh **IN-3** (alamat/entitas legal, jam operasional, GBP) sebelum mengisi schema `streetAddress`/`openingHoursSpecification` |
 
+## Dokumentasi foto proyek `04-FOTO-PROYEK.md` (F1–F7)
+
+Commit: **`807158e`** (aset + galeri + image sitemap), **`6e62686`** (nama OG baru untuk menembus cache).
+
+| Task | Prioritas | Status | Bukti | Catatan |
+|---|---|---|---|---|
+| F1 Normalisasi aset | P0 | **DONE** | `evidence/F1-verify.txt`, `evidence/F1-exif.txt` | 25 foto unik (2 duplikat dibuang) → **84 berkas / 5,5 MB**: `.webp` 67 (1600/1200/600) + `.jpg` 17 (OG 1200×630). Nama lowercase-hyphen, 0 file >200 KB, EXIF/GPS **hilang** (sharp re-encode). Kodiklat hanya 1200+600 sesuai audit resolusi |
+| F2 `/proyek` hub | P0 | **BLOCKED** | `evidence/F2-F3-F7-blocked.txt` | **IN-4**: izin publikasi tertulis per klien. Live `/proyek` = 404 |
+| F3 5 halaman studi kasus | P1 | **BLOCKED** | sama | IN-4 + ukuran/pitch/tahun `TODO(IN-4)`. Tidak ada halaman per-lokasi (doorway) |
+| F4 Image sitemap | P0 | **DONE (cakupan galeri)** | `evidence/F4-verify.txt` | 5 `image:image` pada 3 halaman yang benar-benar menampilkan foto; semua `image:loc` 200 + `Content-Type: image/webp`; tiap `image:loc` cocok dengan `<img src>` halamannya. Entri `/proyek/*` menyusul setelah F2/F3 |
+| F5 Galeri di halaman layanan | P2 | **DONE** | `evidence/F5-verify.txt` | instalasi 3 foto, service 1, maintenance 1; semua punya `alt`, `width`, `height`, `loading="lazy"`. Tautan `/proyek` sengaja **belum** dipasang (target 404) — `TODO(F2)` di HTML |
+| F6 OG dari foto asli | P1 | **DONE** | `evidence/F6-verify.txt` | `og-home-foto.jpg` (crop Pasteur, 69.598 B) & `og-instalasi-foto.jpg` (crop Sudirman, 70.616 B). Nama baru dipakai karena `og-home.jpg` lama masih tersaji dari cache `immutable` Cloudflare (butuh ACC-1 untuk purge) |
+| F7 Paket GBP 10 foto | P2 | **BLOCKED** | `evidence/F2-F3-F7-blocked.txt` | Butuh izin klien sebelum dipakai di kanal eksternal |
+
+Aset siap pakai: `site/assets/proyek/{bandung-pasteur,bandung-kodiklat,bandung-sudirman,jakarta,lembang-floating-market,kolase}/`. File mentah `foto_project/` **di-gitignore** (berat + EXIF GPS), turunan ada di repo.
+
 ## Blocker aktif
 
 **Akses (blocking seluruh Grup A, dari `discovery.md` §5)**
@@ -80,3 +96,4 @@ Commit deploy: **`024f3ed`** (dipush ke `origin/main`, di-pull + `docker compose
 | 2026-12-21 | Review B | Tindak lanjut `evidence/REVIEW-B-2026-12-21.txt` + `02` v1.2: halaman `/tentang` (B10b) dibuat; navbar & footer **identik di 8 template** (7 halaman + 404); placeholder "menyusul"/"belum ditampilkan" dihapus; klaim "Konsultasi Gratis"/"survei gratis"/"tanpa biaya" diganti (homepage meta 159→131 char); sitemap 7 URL; A2/A5/A6 diverifikasi live |
 | 2026-12-21 | B3/B6/B11 | Build lokal: `/pengadaan-videotron`, `/layanan/konsultasi-videotron`, hub `/blog` + 2 artikel (937 & 925 kata, `noindex` menunggu penulis). Footer 11 tautan identik di 13 template, sitemap 10 URL (artikel dikecualikan), 0 link mati, 0 placeholder/klaim biaya |
 | 2026-12-22 | 03 T2–T9 | T2 CTA `data-cta` + langsung WA, T3 OG 1200×630 (12 kartu), T4 cross-link layanan, T5 `<main>` + aria, T6 navbar layanan, T7 `/index` 301, T9 `AboutPage.mainEntity` (sudah ada). Deploy `024f3ed` ke vm-landing + restart web; verifikasi live tersimpan di `evidence/T2–T9-verify.txt`. T1/T8/T10/T11/T12 BLOCKED |
+| 2026-12-22 | 04 F1/F4/F5/F6 | 25 foto proyek dinormalisasi ke 84 aset WebP/JPG (EXIF dibuang, duplikat dibuang, nama sesuai manifest), galeri 5 foto di 3 halaman layanan, image sitemap 5 entri (semua 200 image/webp), og-home/og-instalasi dari foto asli dengan nama baru (cache bust). F2/F3/F7 BLOCKED (IN-4). Deploy 807158e + 6e62686 |

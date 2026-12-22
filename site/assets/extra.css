@@ -38,3 +38,38 @@
 @media (max-width:900px){
   .grid--2{grid-template-columns:1fr}
 }
+
+/* ===== N1: state halaman aktif di navbar ===== */
+.nav__links a[aria-current="page"]{color:var(--text);font-weight:700;box-shadow:inset 0 -2px 0 var(--brand)}
+.nav__menu>summary[aria-current="true"]{color:var(--text);font-weight:700}
+
+/* ===== N2: dropdown Layanan (native details/summary) ===== */
+.nav__menu{position:relative}
+.nav__menu>summary{cursor:pointer;list-style:none;color:var(--muted);font-weight:500;font-size:.95rem;display:inline-flex;align-items:center;gap:.3rem}
+.nav__menu>summary::-webkit-details-marker{display:none}
+.nav__menu>summary::after{content:"\25BE";font-size:.7em;line-height:1}
+.nav__menu[open]>summary,.nav__menu>summary:hover{color:var(--text)}
+.nav__dropdown{position:absolute;top:calc(100% + 10px);left:0;min-width:220px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(2,6,23,.14);padding:.4rem;display:flex;flex-direction:column;z-index:80}
+.nav__dropdown a{color:var(--muted);font-weight:500;font-size:.92rem;padding:.55rem .7rem;border-radius:9px;box-shadow:none}
+.nav__dropdown a:hover,.nav__dropdown a[aria-current="page"]{background:var(--surface-2);color:var(--text);box-shadow:none}
+
+/* ===== L1: tabel ===== */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.2rem 0}
+.table-wrap table{width:100%;border-collapse:collapse;font-size:.92rem}
+.table-wrap th,.table-wrap td{padding:.6rem .7rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.table-wrap th{font-weight:700;color:var(--text);background:var(--surface-2);white-space:nowrap}
+.table-wrap tr:last-child td{border-bottom:0}
+
+/* ===== L2: figcaption tetap muted ===== */
+figcaption{color:var(--muted)}
+
+/* ===== N3: navbar lebih padat -> hamburger sampai 820px ===== */
+@media (max-width:820px){
+  .nav__links{position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:1rem;background:#ffffff;border-bottom:1px solid var(--line);box-shadow:var(--shadow-sm);padding:1.2rem 20px;transform:translateY(-120%);transition:transform .25s ease}
+  .nav__links.is-open{transform:none}
+  .nav__toggle{display:flex}
+  .nav__menu{width:100%}
+  .nav__dropdown{position:static;top:auto;left:auto;min-width:0;width:100%;border:0;box-shadow:none;padding:.2rem 0 .2rem .9rem}
+  .nav__links a[aria-current="page"]{box-shadow:inset 3px 0 0 var(--brand);padding-left:.5rem}
+}
+@media (max-width:640px){.table-wrap table{font-size:.85rem}.table-wrap th,.table-wrap td{padding:.5rem}}

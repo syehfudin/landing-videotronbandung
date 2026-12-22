@@ -30,6 +30,7 @@ body{
 }
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
+p{color:var(--text);font-size:1rem}
 
 .container{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 20px}
 .narrow{max-width:760px}
@@ -112,7 +113,7 @@ a{color:inherit;text-decoration:none}
 }
 .section__head{text-align:center;max-width:620px;margin:0 auto 3rem}
 .section__head h2,.split__text h2,.center h2{font-size:clamp(1.6rem,3.2vw,2.3rem);margin:.3rem 0 .6rem;font-weight:800;letter-spacing:-.4px}
-.section__head p{color:var(--muted);margin:0}
+.section__head p {color:var(--muted);margin:0}
 
 /* ===== Cards grid ===== */
 .grid{display:grid;gap:1.2rem}
@@ -125,7 +126,7 @@ a{color:inherit;text-decoration:none}
 .card:hover{transform:translateY(-4px);border-color:rgba(37,99,235,.35);box-shadow:var(--shadow)}
 .card__icon{font-size:1.6rem;width:52px;height:52px;display:grid;place-items:center;border-radius:14px;background:var(--surface-2);margin-bottom:1rem}
 .card h3{margin:.2rem 0 .5rem;font-size:1.1rem;font-weight:700}
-.card p{margin:0;color:var(--muted);font-size:.95rem}
+.card p {margin:0;color:var(--muted);font-size:.95rem}
 
 /* ===== Split ===== */
 .split{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
@@ -148,7 +149,7 @@ a{color:inherit;text-decoration:none}
 /* ===== CTA ===== */
 .cta{text-align:center;max-width:720px;margin:0 auto}
 .cta h2{font-size:clamp(1.7rem,3.4vw,2.5rem);margin:0 0 .6rem;font-weight:800;letter-spacing:-.5px}
-.cta p{color:var(--muted);margin:0 0 1.6rem}
+.cta p {color:var(--muted);margin:0 0 1.6rem}
 .cta__actions{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
 .cta__actions .btn{margin-bottom:.3rem}
 .cta__actions .btn--lg{padding:.85rem 1.4rem;font-size:.95rem}

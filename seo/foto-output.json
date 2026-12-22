@@ -1,0 +1,681 @@
+[
+  {
+    "slug": "kolase",
+    "base": "kolase-01",
+    "src": "foto_project/IMG_20230120_091551-COLLAGE.jpg",
+    "sizes": {
+      "600": {
+        "bytes": 49362,
+        "w": 600,
+        "h": 900,
+        "q": 48
+      },
+      "1200": {
+        "bytes": 133132,
+        "w": 1200,
+        "h": 1800,
+        "q": 48
+      }
+    }
+  },
+  {
+    "slug": "bandung-pasteur",
+    "base": "bandung-pasteur-01",
+    "src": "Installasi_LED Bandung_Pasteur/IMG_20221128_183621.jpg",
+    "sizes": {
+      "600": {
+        "bytes": 16054,
+        "w": 600,
+        "h": 445,
+        "q": 72
+      },
+      "1200": {
+        "bytes": 50704,
+        "w": 1200,
+        "h": 890,
+        "q": 78
+      },
+      "1600": {
+        "bytes": 102354,
+        "w": 1600,
+        "h": 1186,
+        "q": 80
+      }
+    },
+    "og": {
+      "bytes": 69598,
+      "w": 1200,
+      "h": 630,
+      "q": 82
+    }
+  },
+  {
+    "slug": "bandung-pasteur",
+    "base": "bandung-pasteur-02",
+    "src": "Installasi_LED Bandung_Pasteur/IMG_20221128_183636.jpg",
+    "sizes": {
+      "600": {
+        "bytes": 13518,
+        "w": 600,
+        "h": 445,
+        "q": 72
+      },
+      "1200": {
+        "bytes": 47684,
+        "w": 1200,
+        "h": 890,
+        "q": 78
+      },
+      "1600": {
+        "bytes": 152656,
+        "w": 1600,
+        "h": 1186,
+        "q": 80
+      }
+    },
+    "og": {
+      "bytes": 61720,
+      "w": 1200,
+      "h": 630,
+      "q": 82
+    }
+  },
+  {
+    "slug": "bandung-pasteur",
+    "base": "bandung-pasteur-03",
+    "src": "Installasi_LED Bandung_Pasteur/IMG_20221130_140643.jpg",
+    "sizes": {
+      "600": {
+        "bytes": 26598,
+        "w": 600,
+        "h": 445,
+        "q": 72
+      },
+      "1200": {
+        "bytes": 83574,
+        "w": 1200,
+        "h": 890,
+        "q": 78
+      },
+      "1600": {
+        "bytes": 145294,
+        "w": 1600,
+        "h": 1186,
+        "q": 80
+      }
+    },
+    "og": {
+      "bytes": 104553,
+      "w": 1200,
+      "h": 630,
+      "q": 82
+    }
+  },
+  {
+    "slug": "bandung-pasteur",
+    "base": "bandung-pasteur-04",
+    "src": "Installasi_LED Bandung_Pasteur/IMG_20221130_144540.jpg",
+    "sizes": {
+      "600": {
+        "bytes": 16106,
+        "w": 600,
+        "h": 445,
+        "q": 72
+      },
+      "1200": {
+        "bytes": 47720,
+        "w": 1200,
+        "h": 890,
+        "q": 78
+      },
+      "1600": {
+        "bytes": 81108,
+        "w": 1600,
+        "h": 1186,
+        "q": 80
+      }
+    },
+    "og": {
+      "bytes": 60612,
+      "w": 1200,
+      "h": 630,
+      "q": 82
+    }
+  },
+  {
+    "slug": "bandung-pasteur",
+    "base": "bandung-pasteur-05",
+    "src": "Installasi_LED Bandung_Pasteur/IMG_20221130_144542.jpg",
+    "sizes": {
+      "600": {
+        "bytes": 15188,
+        "w": 600,
+        "h": 445,
+        "q": 72
+      },
+      "1200": {
+        "bytes": 46942,
+        "w": 1200,
+        "h": 890,
+        "q": 78
+      },
+      "1600": {
+        "bytes": 83416,
+        "w": 1600,
+        "h": 1186,
+        "q": 80
+      }
+    },
+    "og": {
+      "bytes": 60372,
+      "w": 1200,
+      "h": 630,
+      "q": 82
+    }
+  },
+  {
+    "slug": "bandung-kodiklat",
+    "base": "bandung-kodiklat-01",
+    "src": "Installasi_LED_Bandung_Kodiklat/WhatsApp Image 2026-11-04 at 18.58.49.jpeg",
+    "sizes": {
+      "600": {
+        "bytes": 23660,
+        "w": 600,
+        "h": 450,
+        "q": 72
+      },
+      "1200": {
+        "bytes": 78158,
+        "w": 1200,
+        "h": 900,
+        "q": 78
+      }
+    }
+  },
+  {
+    "slug": "bandung-kodiklat",
+    "base": "bandung-kodiklat-02",
+    "src": "Installasi_LED_Bandung_Kodiklat/WhatsApp Image 2026-11-06 at 01.43.55.jpeg",
+    "sizes": {
+      "600": {
+        "bytes": 35090,
+        "w": 600,
+        "h": 450,
+        "q": 72
+      },
+      "1200": {
+        "bytes": 108462,
+        "w": 1200,
+        "h": 900,
+        "q": 78
+      }
+    }
+  },
+  {
+    "slug": "bandung-kodiklat",
+    "base": "bandung-kodiklat-03",
+    "src": "Installasi_LED_Bandung_Kodiklat/WhatsApp Image 2026-11-09 at 05.20.28.jpeg",
+    "sizes": {
+      "600": {
+        "bytes": 32018,
+        "w": 600,
+        "h": 450,
+        "q": 72
+      },
+      "1200": {
+        "bytes": 102200,
+        "w": 1200,
+        "h": 900,
+        "q": 78
+      }
+    }
+  },
+  {
+    "slug": "bandung-kodiklat",
+    "base": "bandung-kodiklat-04",
+    "src": "Installasi_LED_Bandung_Kodiklat/WhatsApp Image 2026-11-09 at 05.20.29.jpeg",
+    "sizes": {
+      "600": {
+        "bytes": 28722,
+        "w": 600,
+        "h": 450,
+        "q": 72
+      },
+      "1200": {
+        "bytes": 90368,
+        "w": 1200,
+        "h": 900,
+        "q": 78
+      }
+    }
+  },
+  {
+    "slug": "bandung-kodiklat",
+    "base": "bandung-kodiklat-05",
+    "src": "Installasi_LED_Bandung_Kodiklat/WhatsApp Image 2026-11-10 at 01.42.41.jpeg",
+    "sizes": {
+      "600": {
+        "bytes": 14544,
+        "w": 600,
+        "h": 277,
+        "q": 72
+      },
+      "1200": {
+        "bytes": 50528,
+        "w": 1200,
+        "h": 554,
+        "q": 78
+      }
+    }
+  },
+  {
+    "slug": "bandung-kodiklat",
+    "base": "bandung-kodiklat-06",
+    "src": "Installasi_LED_Bandung_Kodiklat/WhatsApp Image 2026-11-13 at 07.20.43.jpeg",
+    "sizes": {
+      "600": {
+        "bytes": 15566,
+        "w": 600,
+        "h": 269,
+        "q": 72
+      },
+      "1200": {
+        "bytes": 42008,
+        "w": 1200,
+        "h": 539,
+        "q": 78
+      }
+    }
+  },
+  {
+    "slug": "bandung-kodiklat",
+    "base": "bandung-kodiklat-07",
+    "src": "Installasi_LED_Bandung_Kodiklat/WhatsApp Image 2026-11-13 at 08.32.41.jpeg",
+    "sizes": {
+      "600": {
+        "bytes": 36166,
+        "w": 600,
+        "h": 450,
+        "q": 72
+      },
+      "1200": {
+        "bytes": 107946,
+        "w": 1200,
+        "h": 900,
+        "q": 78
+      }
+    }
+  },
+  {
+    "slug": "bandung-sudirman",
+    "base": "bandung-sudirman-01",
+    "src": "Installasi_LED_Bandung_Sudirman/IMG_20221203_044111.jpg",
+    "sizes": {
+      "600": {
+        "bytes": 14710,
+        "w": 600,
+        "h": 445,
+        "q": 72
+      },
+      "1200": {
+        "bytes": 47676,
+        "w": 1200,
+        "h": 890,
+        "q": 78
+      },
+      "1600": {
+        "bytes": 98862,
+        "w": 1600,
+        "h": 1186,
+        "q": 80
+      }
+    },
+    "og": {
+      "bytes": 70616,
+      "w": 1200,
+      "h": 630,
+      "q": 82
+    }
+  },
+  {
+    "slug": "bandung-sudirman",
+    "base": "bandung-sudirman-02",
+    "src": "Installasi_LED_Bandung_Sudirman/IMG_20221203_044114.jpg",
+    "sizes": {
+      "600": {
+        "bytes": 11442,
+        "w": 600,
+        "h": 445,
+        "q": 72
+      },
+      "1200": {
+        "bytes": 48720,
+        "w": 1200,
+        "h": 890,
+        "q": 78
+      },
+      "1600": {
+        "bytes": 159958,
+        "w": 1600,
+        "h": 1186,
+        "q": 80
+      }
+    },
+    "og": {
+      "bytes": 56141,
+      "w": 1200,
+      "h": 630,
+      "q": 82
+    }
+  },
+  {
+    "slug": "bandung-sudirman",
+    "base": "bandung-sudirman-03",
+    "src": "Installasi_LED_Bandung_Sudirman/IMG_20221203_044128.jpg",
+    "sizes": {
+      "600": {
+        "bytes": 13782,
+        "w": 600,
+        "h": 445,
+        "q": 72
+      },
+      "1200": {
+        "bytes": 44438,
+        "w": 1200,
+        "h": 890,
+        "q": 78
+      },
+      "1600": {
+        "bytes": 89988,
+        "w": 1600,
+        "h": 1186,
+        "q": 80
+      }
+    },
+    "og": {
+      "bytes": 57249,
+      "w": 1200,
+      "h": 630,
+      "q": 82
+    }
+  },
+  {
+    "slug": "jakarta",
+    "base": "jakarta-01",
+    "src": "Installasi_LED_Jakarta/2023-01-28_13-58-16.jpg",
+    "sizes": {
+      "600": {
+        "bytes": 19864,
+        "w": 600,
+        "h": 316,
+        "q": 72
+      },
+      "1200": {
+        "bytes": 61258,
+        "w": 1200,
+        "h": 632,
+        "q": 78
+      },
+      "1600": {
+        "bytes": 95800,
+        "w": 1600,
+        "h": 843,
+        "q": 80
+      }
+    },
+    "og": {
+      "bytes": 99060,
+      "w": 1200,
+      "h": 630,
+      "q": 82
+    }
+  },
+  {
+    "slug": "jakarta",
+    "base": "jakarta-02",
+    "src": "Installasi_LED_Jakarta/IMG_20230128_113705.jpg",
+    "sizes": {
+      "600": {
+        "bytes": 28412,
+        "w": 600,
+        "h": 445,
+        "q": 72
+      },
+      "1200": {
+        "bytes": 84096,
+        "w": 1200,
+        "h": 890,
+        "q": 78
+      },
+      "1600": {
+        "bytes": 133664,
+        "w": 1600,
+        "h": 1186,
+        "q": 80
+      }
+    },
+    "og": {
+      "bytes": 93333,
+      "w": 1200,
+      "h": 630,
+      "q": 82
+    }
+  },
+  {
+    "slug": "jakarta",
+    "base": "jakarta-03",
+    "src": "Installasi_LED_Jakarta/IMG_20230128_162608.jpg",
+    "sizes": {
+      "600": {
+        "bytes": 26288,
+        "w": 600,
+        "h": 445,
+        "q": 72
+      },
+      "1200": {
+        "bytes": 84496,
+        "w": 1200,
+        "h": 890,
+        "q": 78
+      },
+      "1600": {
+        "bytes": 142344,
+        "w": 1600,
+        "h": 1186,
+        "q": 80
+      }
+    },
+    "og": {
+      "bytes": 100900,
+      "w": 1200,
+      "h": 630,
+      "q": 82
+    }
+  },
+  {
+    "slug": "jakarta",
+    "base": "jakarta-04",
+    "src": "Installasi_LED_Jakarta/IMG_20230128_210148.jpg",
+    "sizes": {
+      "600": {
+        "bytes": 18474,
+        "w": 600,
+        "h": 445,
+        "q": 72
+      },
+      "1200": {
+        "bytes": 57210,
+        "w": 1200,
+        "h": 890,
+        "q": 78
+      },
+      "1600": {
+        "bytes": 94672,
+        "w": 1600,
+        "h": 1186,
+        "q": 80
+      }
+    },
+    "og": {
+      "bytes": 85101,
+      "w": 1200,
+      "h": 630,
+      "q": 82
+    }
+  },
+  {
+    "slug": "jakarta",
+    "base": "jakarta-06",
+    "src": "Installasi_LED_Jakarta/IMG_20230129_134134.jpg",
+    "sizes": {
+      "600": {
+        "bytes": 8520,
+        "w": 600,
+        "h": 445,
+        "q": 72
+      },
+      "1200": {
+        "bytes": 25926,
+        "w": 1200,
+        "h": 890,
+        "q": 78
+      },
+      "1600": {
+        "bytes": 47196,
+        "w": 1600,
+        "h": 1186,
+        "q": 80
+      }
+    },
+    "og": {
+      "bytes": 40901,
+      "w": 1200,
+      "h": 630,
+      "q": 82
+    }
+  },
+  {
+    "slug": "lembang-floating-market",
+    "base": "lembang-floating-market-01",
+    "src": "Installasi_LED_Lembang_FloatingMarket/IMG_20221220_074412.jpg",
+    "sizes": {
+      "600": {
+        "bytes": 22740,
+        "w": 600,
+        "h": 445,
+        "q": 72
+      },
+      "1200": {
+        "bytes": 85710,
+        "w": 1200,
+        "h": 890,
+        "q": 78
+      },
+      "1600": {
+        "bytes": 170898,
+        "w": 1600,
+        "h": 1186,
+        "q": 74
+      }
+    },
+    "og": {
+      "bytes": 91981,
+      "w": 1200,
+      "h": 630,
+      "q": 82
+    }
+  },
+  {
+    "slug": "lembang-floating-market",
+    "base": "lembang-floating-market-02",
+    "src": "Installasi_LED_Lembang_FloatingMarket/IMG_20221220_091547.jpg",
+    "sizes": {
+      "600": {
+        "bytes": 17058,
+        "w": 600,
+        "h": 445,
+        "q": 72
+      },
+      "1200": {
+        "bytes": 64670,
+        "w": 1200,
+        "h": 890,
+        "q": 78
+      },
+      "1600": {
+        "bytes": 145424,
+        "w": 1600,
+        "h": 1186,
+        "q": 74
+      }
+    },
+    "og": {
+      "bytes": 76342,
+      "w": 1200,
+      "h": 630,
+      "q": 82
+    }
+  },
+  {
+    "slug": "lembang-floating-market",
+    "base": "lembang-floating-market-03",
+    "src": "Installasi_LED_Lembang_FloatingMarket/IMG_20221222_064513.jpg",
+    "sizes": {
+      "600": {
+        "bytes": 29772,
+        "w": 600,
+        "h": 445,
+        "q": 72
+      },
+      "1200": {
+        "bytes": 109058,
+        "w": 1200,
+        "h": 890,
+        "q": 78
+      },
+      "1600": {
+        "bytes": 164854,
+        "w": 1600,
+        "h": 1186,
+        "q": 74
+      }
+    },
+    "og": {
+      "bytes": 122475,
+      "w": 1200,
+      "h": 630,
+      "q": 82
+    }
+  },
+  {
+    "slug": "lembang-floating-market",
+    "base": "lembang-floating-market-04",
+    "src": "Installasi_LED_Lembang_FloatingMarket/IMG_20221222_064515.jpg",
+    "sizes": {
+      "600": {
+        "bytes": 29842,
+        "w": 600,
+        "h": 445,
+        "q": 72
+      },
+      "1200": {
+        "bytes": 108870,
+        "w": 1200,
+        "h": 890,
+        "q": 78
+      },
+      "1600": {
+        "bytes": 162488,
+        "w": 1600,
+        "h": 1186,
+        "q": 74
+      }
+    },
+    "og": {
+      "bytes": 108261,
+      "w": 1200,
+      "h": 630,
+      "q": 82
+    }
+  }
+]

@@ -148,7 +148,7 @@ Sampai `/harga-videotron-bandung` indexable, footer hanya memuat: `Service` · `
 **Title:** `Jasa Instalasi Videotron Bandung | Indoor & Outdoor`
 **H1:** `Jasa Instalasi Videotron Bandung`
 **Meta:** `Survei lokasi, desain struktur, instalasi panel, wiring, dan commissioning LED videotron indoor/outdoor di Bandung & Jawa Barat.`
-**Struktur:** hero → lingkup pekerjaan (6 item) → tahapan (survei → desain → instalasi → commissioning → serah terima + pelatihan) → struktur & keamanan → galeri 3 foto `<!-- TODO(IN-4) -->` → FAQ 4 → CTA `Minta Survei Lokasi`.
+**Struktur:** hero → lingkup pekerjaan (6 item) → tahapan (survei → desain → instalasi → commissioning → serah terima + pelatihan) → struktur & keamanan → **galeri 3 foto proyek nyata** (Pasteur, Sudirman, Lembang — lihat `04-FOTO-PROYEK.md` F5; setiap foto `width`/`height` + alt lokasi, `loading="lazy"`) + link "lihat semua proyek" ke `/proyek` → FAQ 4 → CTA `Minta Survei Lokasi`.
 **Schema:** `Service` + `FAQPage` + `BreadcrumbList`.
 **Catatan:** halaman ini **tidak** menargetkan "maintenance" atau "pengadaan" — cukup 1 link kontekstual ke masing-masing.
 
@@ -172,16 +172,20 @@ Sampai `/harga-videotron-bandung` indexable, footer hanya memuat: `Service` · `
 **Konsekuensi index:** selama `noindex`, halaman ini **tidak boleh** muncul di footer/navbar/sitemap (lihat §Kebijakan noindex & footer). Setelah IN-1 masuk, baru dipromosikan ke footer.
 **Schema:** `FAQPage` + `BreadcrumbList` + `Service` (bila rentang harga tersedia, tambahkan `Offer`/`PriceSpecification` per kategori).
 
-## B8 — `/proyek` + 3 studi kasus (template)
+## B8 — `/proyek` + studi kasus per proyek
 **Intent:** bukti/E-E-A-T sebelum membeli. **Keyword:** proyek videotron bandung, portofolio videotron, contoh instalasi videotron.
 **Title:** `Proyek Videotron Bandung — Portofolio Instalasi` <!-- 47 char -->
 **H1:** `Proyek Videotron Bandung`
 **Meta:** `Contoh proyek instalasi LED videotron indoor & outdoor di Bandung dan Jawa Barat: ukuran, pitch, kendala lokasi, dan hasil akhir.`
-**Struktur hub:** grid 6–12 kartu (foto, lokasi, jenis layar, ukuran, tahun) → filter sederhana per jenis layar (opsional, tanpa JS berat) → CTA.
-**Studi kasus (per proyek):** konteks & kebutuhan → kendala (akses, struktur, jadwal) → solusi teknis → hasil (foto sebelum/sesudah, ukuran, pitch) → testimoni klien asli `<!-- TODO(IN-4) -->` → CTA.
-**Schema:** hub → `CollectionPage` + `ItemList` + `BreadcrumbList`; studi kasus → `Article` (atau `CreativeWork`) + `BreadcrumbList`. Tanpa `Review`/`AggregateRating` palsu.
-**Acceptance:** setiap gambar punya alt deskriptif berisi jenis layar + lokasi; nama klien hanya tayang dengan izin tertulis, kalau tidak → "klien institusi pendidikan, Bandung".
-**Catatan index:** selama <3 studi kasus berfoto nyata, hub `noindex` dan tidak masuk navbar.
+**Status aset (2026-12-22):** 5 proyek berfoto sudah tersedia di `foto_project/` — Pasteur (5 foto), Kodiklat (8), Sudirman (3), Jakarta (6), Lembang Floating Market (4). Syarat jumlah (<3) **sudah terpenuhi**. Detail pipeline di `04-FOTO-PROYEK.md`.
+**Struktur hub:** grid 5 kartu (thumb 600×400, judul proyek, lokasi, jenis layar, tahun) → filter sederhana per jenis layar (opsional, tanpa JS berat) → CTA.
+**Studi kasus (per proyek):** konteks & kebutuhan → kendala (akses, struktur, jadwal) → solusi teknis → hasil (galeri foto **proses & akhir**; ukuran/pitch `<!-- TODO(IN-4) -->`) → testimoni klien asli `<!-- TODO(IN-4) -->` → CTA.
+**Schema:** hub → `CollectionPage` + `ItemList` + `BreadcrumbList`; studi kasus → `CreativeWork` (atau `Article`) + `ImageObject` per foto (wajib `contentUrl`, `width`, `height`, `caption`, `creditText`) + `BreadcrumbList`. Tanpa `Review`/`AggregateRating` palsu.
+**Image sitemap:** tambahkan ekstensi `image:image` (`image:loc`, `image:title`, `image:caption`) untuk setiap foto yang tampil di halaman itu. `image:loc` wajib identik dengan `<img src>` dan berstatus 200.
+**Acceptance:** setiap gambar punya `alt` deskriptif berisi lokasi + konteks, `width`/`height` eksplisit, `loading="lazy"` kecuali hero; nama klien hanya tayang dengan izin tertulis, kalau tidak → "klien institusi pelatihan, Bandung".
+**Larangan keyword:** halaman proyek adalah bukti, **bukan** landing page lokasi. Jangan menargetkan `jasa videotron pasteur`, `videotron sudirman`, atau nama jalan sebagai keyword — risiko doorway. Keyword tetap `proyek videotron bandung` + nama proyek.
+**Larangan klaim:** tidak ada foto "sebelum" di arsip → **jangan** membuat klaim before/after. Foto AI/stock dilarang dipakai sebagai dokumentasi proyek.
+**Catatan index:** hub dan halaman proyek `noindex` sampai izin tertulis per klien tersedia (IN-4). Proyek Jakarta di luar area layanan → tampil sebagai bukti kapabilitas, **jangan** dijadikan halaman `/jakarta` dan jangan ditambahkan ke `/area-layanan`.
 
 ## B9 — `/area-layanan`
 **Intent:** lokal/navigasi. **Keyword:** area layanan videotron bandung, service videotron jawa barat.

@@ -1,0 +1,25 @@
+﻿=== F1 acceptance (1/3): ekstensi ===
+
+Name  Count
+----  -----
+.webp    67
+.jpg     17
+
+
+
+=== F1 acceptance (2/3): nama berspasi/huruf besar ===
+CATATAN: perintah di 04 §8 memakai -match (case-insensitive di PowerShell) sehingga menandai semua file.
+Di bawah dipakai -cmatch (case-sensitive) agar sesuai maksud acceptance.
+0 hasil
+=== F1 acceptance (3/3): file >200KB ===
+0 hasil
+=== total: 5.5 MB / 84 file ===
+=== per proyek ===
+bandung-kodiklat                  14 file     747 KB
+bandung-pasteur                   20 file   1,256 KB
+bandung-sudirman                  12 file     697 KB
+jakarta                           20 file   1,316 KB
+kolase                             2 file     178 KB
+lembang-floating-market           16 file   1,475 KB
+=== EXIF/GPS check (sharp re-encode membuang metadata) ===
+Sample: bandung-pasteur-01-1600.webp, bandung-pasteur-01-og.jpg -- lihat F1-exif.txt

@@ -1,28 +1,54 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://videotronbandung.com/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://videotronbandung.com/service-videotron-bandung</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://videotronbandung.com/assets/proyek/bandung-kodiklat/bandung-kodiklat-01-1200.webp</image:loc>
+      <image:title>Instalasi videotron di Kodiklat, Bandung</image:title>
+      <image:caption>Pemasangan videotron di Kodiklat, Bandung.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://videotronbandung.com/layanan/instalasi-videotron</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://videotronbandung.com/assets/proyek/bandung-pasteur/bandung-pasteur-01-1200.webp</image:loc>
+      <image:title>Instalasi videotron di Pasteur, Bandung</image:title>
+      <image:caption>Pemasangan videotron di Pasteur, Bandung.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://videotronbandung.com/assets/proyek/bandung-sudirman/bandung-sudirman-01-1200.webp</image:loc>
+      <image:title>Instalasi videotron di Jl. Sudirman, Bandung</image:title>
+      <image:caption>Pemasangan videotron di Jl. Sudirman, Bandung.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://videotronbandung.com/assets/proyek/lembang-floating-market/lembang-floating-market-01-1200.webp</image:loc>
+      <image:title>Instalasi videotron di Lembang, Bandung Barat</image:title>
+      <image:caption>Pemasangan videotron di Lembang, Bandung Barat.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://videotronbandung.com/layanan/maintenance-videotron</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://videotronbandung.com/assets/proyek/bandung-kodiklat/bandung-kodiklat-02-1200.webp</image:loc>
+      <image:title>Instalasi videotron di Kodiklat, Bandung</image:title>
+      <image:caption>Pemasangan videotron di Kodiklat, Bandung.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://videotronbandung.com/pengadaan-videotron</loc>

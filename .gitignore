@@ -27,3 +27,7 @@ dist/
 # artefak berat baseline SEO (simpan di luar git)
 seo/baseline/*.json
 seo/baseline/**/Screenshot*.png
+
+# foto mentah proyek (aset berat + EXIF GPS; turunan ada di site/assets/proyek)
+foto_project/
+foto_Project/

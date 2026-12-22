@@ -1,0 +1,3 @@
+﻿C:\Users\cafs-dev-02\Documents\videotronbandung\site\assets\proyek\bandung-pasteur\bandung-pasteur-01-1600.webp | format=webp | exif=tidak ada | icc=- | 1600x1186
+C:\Users\cafs-dev-02\Documents\videotronbandung\site\assets\proyek\bandung-pasteur\bandung-pasteur-01-og.jpg | format=jpeg | exif=tidak ada | icc=- | 1200x630
+C:\Users\cafs-dev-02\Documents\videotronbandung\site\assets\proyek\bandung-kodiklat\bandung-kodiklat-01-1200.webp | format=webp | exif=tidak ada | icc=- | 1200x900

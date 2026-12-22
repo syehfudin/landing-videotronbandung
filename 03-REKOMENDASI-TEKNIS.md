@@ -92,6 +92,8 @@ $h=(Invoke-WebRequest "https://videotronbandung.com/" -UseBasicParsing).Content
 
 **Acceptance:** Facebook Sharing Debugger & preview WA menampilkan kartu 1.91:1 dengan teks layanan, bukan logo.
 
+> **Update 2026-12-22:** 12 file OG sudah dibuat di `site/assets/og/`. Untuk `og-home.jpg` dan `og-instalasi.jpg`, ganti dengan crop 1200×630 dari foto proyek asli — lihat F6 di `04-FOTO-PROYEK.md`.
+
 **Verify:** `https://developers.facebook.com/tools/debug/` → Scrape Again untuk 7 URL.
 
 ---

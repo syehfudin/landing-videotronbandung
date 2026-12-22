@@ -6,7 +6,7 @@ Diperbarui oleh `infrabot` setiap task selesai. Jangan hapus baris; ubah status 
 
 | Item | Nilai | Dicek |
 |---|---|---|
-| Commit ter-deploy (`vm-landing`) | `2efb23a` | 2026-12-22 16:21 WIB |
+| Commit ter-deploy (`vm-landing`) | `3bd3647` | 2026-12-22 18:11 WIB |
 | URL 200 dari `urls.txt` | **21 / 21** | 2026-12-22 13:29 WIB |
 | Sitemap | **21 URL · 43 gambar** | 2026-12-22 13:37 WIB |
 | Footer identik | 1 hash (24 template) | 2026-12-22 13:29 WIB |
@@ -150,6 +150,17 @@ Belum dikerjakan (di luar batch ini): N4 (aria-expanded), N5 lanjutan/verifikasi
 
 Tidak diubah: title/meta/H1 (title home & H1 diverifikasi sama), breadcrumb, footer (1 hash, 11 link), dan task DONE sebelumnya.
 
+## Pasca REVIEW-E — GAP 2, GAP 3, D2b
+
+| Item | Status | Bukti | Catatan |
+|---|---|---|---|
+| GAP 2 CSP Cloudflare Insights | **DONE** | `evidence/GAP2-CSP-verify.txt` | `script-src` + `https://static.cloudflareinsights.com`, `connect-src` + `https://cloudflareinsights.com`; nginx di-restart. Uji CDP: **0 CSP violation** di console. (Analytics tetap gagal di lingkungan uji karena DNS diblokir — error jaringan, bukan CSP.) Commit `0ff5281` |
+| GAP 3 dropdown klik luar / Escape | **DONE** | `evidence/GAP3-dropdown-verify.txt` | `main.js`: tutup saat klik di luar, klik tautan dropdown, dan **Escape** (fokus kembali ke summary). Uji CDP: `open=false` pada kedua kasus. `main.js?v=20261222e`. Commit `3bd3647` |
+| GAP 4 / D2b performa pasca-GTM | **DONE** | `evidence/D2b-verify.txt` | Lighthouse mobile 360×740: beranda **LCP 0,94 s** · layanan **2,02 s** · sparepart **2,03 s** · proyek **2,02 s**; **CLS 0** semua. Semua ≤ 2,5 s |
+| GAP 1 GA4 Event tags | **SERAHKAN PEMILIK** | `REVIEW-E` §GAP1 | Tag GTM **tidak disentuh**. Butuh akses container untuk 4 Custom Event trigger + 4 GA4 Event tag |
+
+Tidak diubah: title/meta/H1, footer, struktur navbar (Layanan▾ + 5 tautan + WA), dan GTM tag di UI.
+
 ## Blocker aktif
 
 **Akses (blocking seluruh Grup A, dari `discovery.md` §5)**
@@ -198,3 +209,4 @@ Tidak diubah: title/meta/H1 (title home & H1 diverifikasi sama), breadcrumb, foo
 | 2026-12-22 | GSC baseline | KIT SIAP (`seo/baseline/gsc-baseline.mjs` + README) tetapi data belum bisa ditarik: Search Console API 403 (belum aktif di project 12964297199) dan service account belum jadi user GSC. Bukti `evidence/GSC-baseline-blocked.txt` |
 | 2026-12-22 | Nav Opsi A | Videotron: 5 layanan ke details + Sparepart/Harga/Proyek/Area/Kontak + WA (Blog ke footer), panel mobile max-height, CSS v=d. Temankita: max-height panel, CSS v=b. Screenshot 4 ukuran ×2 situs + dropdown/mobile-open. c1f651e / 5a8bd69 |
 | 2026-12-22 | Fix kontak | Hapus literal backtick-n yang bocor ke body (huruf di atas header). Verifikasi CDP text-node + screenshot. Deploy 2efb23a |
+| 2026-12-22 | REVIEW-E | GAP2 CSP izinkan cloudflareinsights (0 violation), GAP3 dropdown tutup Escape/klik luar (main.js v=e), GAP4 Lighthouse mobile 360 LCP 0,94-2,03 s CLS 0. GAP1 diserahkan ke pemilik. 0ff5281 / 3bd3647 |

@@ -1,0 +1,13 @@
+﻿=== GAP 2 — CSP Cloudflare Insights (commit 0ff5281) ===
+script-src memuat static.cloudflareinsights.com : True
+connect-src memuat cloudflareinsights.com        : True
+
+CSP lengkap (live):
+default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://cloudflareinsights.com; frame-src https://www.googletagmanager.com; form-action 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'
+
+Uji console via CDP (360x740, 6 detik, halaman /):
+  CSP violations = 0
+  (resource analytics gagal karena DNS diblokir di workstation/host uji, bukan karena CSP;
+   error yang muncul: ERR_NAME_NOT_RESOLVED, bukan 'Refused to load ... Content Security Policy')
+Reachability dari host vm-landing: static.cloudflareinsights.com / googletagmanager.com / google-analytics.com = 000
+  -> lingkungan uji tidak punya egress ke domain analytics; validasi akhir butuh jaringan normal/pemilik.

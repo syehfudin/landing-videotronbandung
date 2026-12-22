@@ -1,0 +1,9 @@
+﻿=== GAP 3 — dropdown tutup saat klik luar / Escape (commit 0ff5281, main.js?v=20261222e) ===
+handler Escape di JS live       : True
+handler klik luar (document)    : True
+handler klik link di dropdown   : True
+fokus kembali ke summary        : True
+
+Uji perilaku via CDP (halaman live):
+  buka menu lalu tekan Escape     -> open = false
+  buka menu lalu klik di luar     -> open = false

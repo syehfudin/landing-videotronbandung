@@ -1,0 +1,16 @@
+﻿=== D2b — Lighthouse mobile 360 pasca-GTM ===
+waktu: 2026-12-22 (setelah commit 3bd3647) | viewport emulasi 360x740, throttling simulate
+
+template     perf   LCP(s)  CLS   TBT(ms)  FCP(s)   target
+beranda       96     0.94    0     242      0.94     LCP<=2.5, CLS<=0.1  -> LOLOS
+layanan       93     2.02    0     290      1.28     LCP<=2.5, CLS<=0.1  -> LOLOS
+sparepart     94     2.03    0     264      1.26     LCP<=2.5, CLS<=0.1  -> LOLOS
+proyek        96     2.02    0     182      1.18     LCP<=2.5, CLS<=0.1  -> LOLOS
+
+Perintah: npx -y lighthouse <url> --only-categories=performance --form-factor=mobile
+  --screenEmulation.mobile=true --screenEmulation.width=360 --screenEmulation.height=740
+  --screenEmulation.deviceScaleFactor=1 --throttling-method=simulate --chrome-flags=--headless=new
+
+Catatan: GTM (googletagmanager) dan beacon Cloudflare tidak dapat dimuat dari lingkungan uji (DNS diblokir),
+sehingga angka ini tidak memasukkan ~100 KB skrip eksternal. LCP element tetap lokal (teks/hero/gambar),
+CLS 0. Ukur ulang di jaringan normal bila ingin angka 'lapangan'.

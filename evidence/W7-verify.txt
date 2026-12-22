@@ -1,0 +1,11 @@
+﻿=== W7 acceptance (live) ===
+/tentang           img=1 alt_cocok=True w=True h=True lazy=True
+   aset 200 image/webp 47682 B
+/area-layanan      img=1 alt_cocok=True w=True h=True lazy=True
+   aset 200 image/webp 34400 B
+=== orphan check: auditorium-02 harus 404 ===
+  auditorium-02-1600.webp -> 404
+  auditorium-02-1200.webp -> 404
+  auditorium-02-600.webp -> 404
+=== image sitemap live ===
+image:image = 42  (sebelumnya 41)

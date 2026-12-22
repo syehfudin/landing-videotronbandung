@@ -6,7 +6,7 @@ Diperbarui oleh `infrabot` setiap task selesai. Jangan hapus baris; ubah status 
 
 | Item | Nilai | Dicek |
 |---|---|---|
-| Commit ter-deploy (`vm-landing`) | `dd77843` | 2026-12-22 13:29 WIB |
+| Commit ter-deploy (`vm-landing`) | `c9bb78d` | 2026-12-22 13:33 WIB |
 | URL 200 dari `urls.txt` | **21 / 21** | 2026-12-22 13:29 WIB |
 | Sitemap | **21 URL · 40 gambar** | 2026-12-22 13:29 WIB |
 | Footer identik | 1 hash (24 template) | 2026-12-22 13:29 WIB |
@@ -109,7 +109,7 @@ Catatan tambahan: `video-wall-01-og.jpg` tetap tersimpan di `site/assets/proyek/
 | O1 kartu homepage | **DONE** | `evidence/O1-verify.txt` | Kartu `Controller & Playlist` → **`Operasional Konten & Playlist`** (copy §2.1 apa adanya), link ke `/layanan/maintenance-videotron#operasional-konten`. Live: 1 kemunculan, 0 "Controller & Playlist", 0 klaim terlarang, kartu tetap 6 |
 | O2 H2 + anchor maintenance | **DONE** | `evidence/O2-verify.txt` | `<h2 id="operasional-konten">` + paragraf + 4 bullet + CTA `wa/maintenance/mid`, ditempatkan setelah "Apa yang dicek" sebelum "Pilihan paket". Live: id=1, H2=8, H1=1 |
 | O3 baris lingkup pengadaan | **DONE** | `evidence/O3-verify.txt` | 1 baris `<li>Operasional konten: …</li>` di dalam section lingkup (bukan section baru). Live: 1, tanpa klaim terlarang |
-| O4 paragraf pembeda control-system | **BLOCKED (per instruksi)** | — | Menunggu perintah; prasyarat "setelah S3 live" **sudah terpenuhi** (`/sparepart/control-system` live), jadi siap dikerjakan kapan diminta |
+| O4 paragraf pembeda control-system | **DONE** | `evidence/O4-verify.txt` | Paragraf §2.4 tayang (hardware vs layanan cloud) + link anchor; live: 1 frasa, 1 link, 0 klaim terlarang. Commit `c9bb78d` |
 | O5 artikel software operator | **BLOCKED** | — | Menunggu nama penulis nyata (sama dengan B11 D1) |
 
 Aturan yang dipatuhi: **tidak** membuat `/layanan/operasional-konten` (live = 404), **tidak** menulis "aman/cepat/teraman/tercepat/tanpa batas/cloud terbaik" di copy baru. Catatan: "jalur tercepat" pada `/kontak` adalah copy `02` B10 yang sudah ada sebelumnya, bukan bagian O1–O3.
@@ -150,3 +150,4 @@ Aturan yang dipatuhi: **tidak** membuat `/layanan/operasional-konten` (live = 40
 | 2026-12-22 | 06 B7/S1-S4/B8 | /harga-videotron-bandung (0 angka, indexable), /sparepart + /sparepart/videotron + /sparepart/control-system (CollectionPage+ItemList, tanpa Product/Offer), /proyek + 6 studi kasus (CreativeWork+ImageObject), navbar/footer 02 diseragamkan di 24 template, sitemap 21 URL/40 gambar. Deploy 683776b |
 | 2026-12-22 | 07 O1-O3 | Kartu homepage jadi Operasional Konten & Playlist, H2 id=operasional-konten di maintenance, 1 baris lingkup di pengadaan. Tanpa halaman baru, tanpa klaim aman/cepat. Deploy 16bba60 |
 | 2026-12-22 | Status | Tambah blok *Ringkasan live* + protokol update (snapshot 21/21 URL, 21 URL/40 gambar, HEAD dd77843 @13:29 WIB). A3 dikoreksi jadi DONE (submit tetap ACC-3) |
+| 2026-12-22 | O4 | Paragraf pembeda hardware (controller/processor) vs layanan operasional cloud di /sparepart/control-system + link anchor. Deploy c9bb78d |

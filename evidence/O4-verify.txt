@@ -1,0 +1,6 @@
+﻿=== O4 acceptance (live) ===
+paragraf pembeda = 1  (target 1)
+frasa 'layanan operasional berbasis cloud' = 1
+link anchor operasional = 1
+klaim terlarang = 0
+kata aman/cepat = 0

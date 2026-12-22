@@ -1,8 +1,12 @@
-{
+﻿{
   "folders": [
     {
       "name": "videotronbandung",
       "path": "."
+    },
+    {
+      "name": "temankita",
+      "path": "../temankita"
     }
   ],
   "settings": {
@@ -12,7 +16,8 @@
     "files.trimTrailingWhitespace": true,
     "search.exclude": {
       "**/evidence/**": true,
-      "**/seo/baseline/**": true
+      "**/seo/baseline/**": true,
+      "**/foto_project/**": true
     }
   }
 }

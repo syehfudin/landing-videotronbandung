@@ -1,4 +1,4 @@
-# 07 — OPERASIONAL KONTEN & PLAYLIST BERBASIS CLOUD
+﻿# 07 — OPERASIONAL KONTEN & PLAYLIST BERBASIS CLOUD
 
 | Field | Isi |
 |---|---|
@@ -129,9 +129,11 @@ Anda menulis "aman dan cepat". Dua kata itu **klaim yang tidak bisa dibuktikan**
 | "tanpa batas titik" | sebutkan batas nyata atau tidak menyebut sama sekali |
 | "software kami" (bila platform pihak ketiga) | "platform cloud" — jangan klaim kepemilikan software bila memakai platform merek lain (mis. Colorlight) |
 
+**Klarifikasi 2026-12-22:** dukungan **jaringan** untuk layanan ini dilakukan tim **Temankita** (`temankita.id`), bukan tim videotron. Karena itu kalimat `Didukung tim infrastruktur IT dari Temankita` **boleh** dipakai — dan itu satu-satunya sebutan yang diizinkan (`08` §4).
+
 **Perlu konfirmasi pemilik sebelum tayang:**
 
-1. Platform cloud-nya milik sendiri, atau memakai platform merek (Colorlight/Magnimage/dll)? → menentukan boleh/tidak menulis "software kami".
+1. Platform cloud-nya milik sendiri, atau memakai platform merek (Colorlight/Magnimage/dll)? → menentukan boleh/tidak menulis "software kami". (Dukungan jaringan sudah jelas: Temankita.)
 2. Apakah ada kontrol akses per pengguna dan riwayat perubahan? → menentukan boleh menulis "akses per pengguna".
 3. Berapa titik layar yang sudah dikelola? → hanya jika ingin menulis angka (jangan dikarang).
 4. Apakah layanan ini berdiri sendiri (berlangganan) atau hanya bagian dari kontrak maintenance? → menentukan apakah halaman sendiri layak dibuat nanti.

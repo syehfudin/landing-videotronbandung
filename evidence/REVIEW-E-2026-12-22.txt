@@ -1,0 +1,48 @@
+﻿# REVIEW E - videotronbandung.com - 2026-12-22 18:10 WIB (commit d888522)
+
+## NAVBAR (Opsi A) - LULUS
+  struktur : Layanan(details) + Sparepart + Harga + Proyek + Area Layanan + Kontak + WA = 6 kontrol visual
+  dropdown : 5 item (Service, Instalasi, Maintenance, Pengadaan, Konsultasi), native summary
+  lebar    : ~747 px vs container 1140 px -> muat; screenshot 1280 diperiksa manual: lega
+  mobile   : max-height + overflow-y ada; screenshot 360x740: semua item terjangkau, WA terlihat
+  a11y     : aria-expanded/aria-controls di toggle; tutup saat klik link; aria-current=1 di halaman dalam
+  blog     : tidak di navbar (footer saja) - deviasi diterima, bukan halaman uang
+
+## GTM + GA4 + CONSENT (A4/T1) - LULUS DI DATA LAYER
+  loader   : /assets/gtm.js?v=20261222a (1.887 B), container GTM-N2G3BBMV, dimuat sebelum <body>
+  consent  : default denied + wait_for_update 500, di dalam loader (bukan inline) -> kompatibel CSP
+  urutan   : gtm.js (idx 6189) -> body (6234) -> tracking.js (20895, defer). Benar.
+  coverage : 7/7 halaman diuji punya gtm.js + tracking.js
+  GA4      : G-6R2DBWWRXK, page_view terkirim, gcs=G100 (cookieless saat consent denied)
+  events   : wa_click, wa_sparepart, call_click, form_submit masuk dataLayer dengan
+             cta_service/cta_location/page_path (+form_name, +sku)
+  script   : gtm.js Google endpoint 200; berat halaman tetap 4,3-5,6 KB HTML (br)
+
+## GAP 1 (P1) - event belum diteruskan ke GA4
+  Container hanya berisi tag konfigurasi GA4. Tidak ada Custom Event trigger / GA4 Event tag,
+  sehingga collect yang terkirim baru page_view. Perlu dibuat di UI GTM (butuh akses container):
+  DLV: cta_service, cta_location, form_name, sku, page_path; trigger 4 event; 4 tag GA4 Event.
+
+## GAP 2 (P2) - CSP memblokir Cloudflare Web Analytics beacon
+  HTML memuat static.cloudflareinsights.com/beacon.min.js, tetapi CSP:
+  script-src  = 'self' + googletagmanager + google-analytics   (tanpa static.cloudflareinsights.com)
+  connect-src = ... (tanpa cloudflareinsights.com)
+  Akibat: 1 CSP violation di console tiap halaman + data CF Web Analytics berhenti.
+  Pilih: (a) izinkan domain tsb, atau (b) matikan beacon di dashboard Cloudflare.
+  Jangan dibiarkan: error console menyulitkan diagnosis lain.
+
+## GAP 3 (P3) - dropdown tidak menutup saat klik luar / Escape
+  <details> native hanya menutup saat summary diklik ulang. Tambah handler di main.js:
+  click di luar details -> removeAttribute('open'); keydown Escape -> sama.
+
+## GAP 4 (P2) - ukur ulang performa pasca-GTM
+  GTM menambah ~100 KB eksternal. D2/lighthouse terakhir sebelum GTM.
+  Ukur ulang LCP/CLS/INP pasca-GTM pada 1 URL per template.
+
+## Perbaikan lain yang terverifikasi
+  - Huruf anomali di /kontak (literal backtick-n) sudah hilang: 0 kemunculan.
+  - Cache-bust v=20261222d dipakai; CSS dropdown & max-height benar-benar tersaji.
+
+## Masih menunggu pemilik
+  GSC/Bing akses (403), HSTS preload, nama penulis artikel B11, IN-1 SKU/harga, IN-2 ongkir,
+  IN-3 NAP, IN-6 SLA maintenance, IN-7 bukti per kota.

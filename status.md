@@ -6,7 +6,7 @@ Diperbarui oleh `infrabot` setiap task selesai. Jangan hapus baris; ubah status 
 
 | Item | Nilai | Dicek |
 |---|---|---|
-| Commit ter-deploy (`vm-landing`) | `77718ac` | 2026-12-22 13:37 WIB |
+| Commit ter-deploy (`vm-landing`) | `729c208` | 2026-12-22 13:40 WIB |
 | URL 200 dari `urls.txt` | **21 / 21** | 2026-12-22 13:29 WIB |
 | Sitemap | **21 URL · 43 gambar** | 2026-12-22 13:37 WIB |
 | Footer identik | 1 hash (24 template) | 2026-12-22 13:29 WIB |
@@ -118,6 +118,7 @@ Aturan yang dipatuhi: **tidak** membuat `/layanan/operasional-konten` (live = 40
 
 | Task | Status | Bukti | Catatan |
 |---|---|---|---|
+| D2 QA gate per template | **DONE** | `evidence/D2-qa.csv`, `evidence/D2-verify.txt` | 16 URL mewakili semua template: status **16/16 200**, canonical self **16/16**, H1=1 **16/16**, JSON-LD invalid **0**, klaim terlarang **0**, robots index **16/16**, **48 link internal unik → 0 × 404**. Perbaikan selama gate: "jalur tercepat" → "jalur utama" (/kontak); `email_off` level body di 24 template agar Cloudflare tidak mengubah email menjadi `/cdn-cgi/l/email-protection` (404). Commit `729c208` |
 | W8 foto bukti homepage + LCP | **DONE** | `evidence/W8-verify.txt` | Foto Pasteur di section "Bukti pekerjaan" (bawah fold) dengan `loading="lazy"`, tanpa `fetchpriority`; 0 gambar eager. **LCP 0,95 s** (Lighthouse mobile, simulate throttling) — PSI publik 429 (kuota IP). Image sitemap 42 → **43**. Commit `77718ac` |
 | W7 foto di tentang & area | **DONE** | `evidence/W7-verify.txt` | `/tentang` → `auditorium-01-1200` (alt sesuai perintah); `/area-layanan` → `auditorium-03-1200`. `auditorium-02-*` (3 berkas) **dihapus** agar tidak orphan (live 404). Image sitemap 41 → **42**. Commit `c6c5792` |
 | W6 OG per halaman | **DONE** | `evidence/W6-verify.txt` | Instalasi → `og-instalasi-foto.jpg` (Sudirman, 70.616 B); Pengadaan → `og-videowall.jpg` (81.541 B); alt diperbarui; keduanya 200 image/jpeg. Commit `a2a7a8f` |
@@ -164,3 +165,4 @@ Aturan yang dipatuhi: **tidak** membuat `/layanan/operasional-konten` (live = 40
 | 2026-12-22 | W6 | OG instalasi kembali ke foto LED Sudirman (og-instalasi-foto.jpg), pengadaan ke og-videowall.jpg; alt disesuaikan isi foto. Deploy a2a7a8f |
 | 2026-12-22 | W7 | Foto auditorium dipakai di /tentang (panel 01) dan /area-layanan (panel 03), image sitemap +2; auditorium-02 dihapus (orphan). Deploy c6c5792 |
 | 2026-12-22 | W8 | Foto bukti pekerjaan di homepage (lazy, bawah fold), image sitemap +1; LCP mobile 0,95 s via Lighthouse (PSI 429). Deploy 77718ac |
+| 2026-12-22 | D2 | QA gate 16 template: 0 gagal status/canonical/H1/schema/klaim/404. Netralkan 'jalur tercepat', email_off body di 24 template. Deploy 729c208 |

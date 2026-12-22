@@ -1,5 +1,5 @@
 ﻿=== D2 QA GATE — 1 URL per template ===
-waktu: 2026-12-22 13:38 WIB
+waktu: 2026-12-22 13:40 WIB | commit: 729c208
 
 url                            status robots                               canonical_ok h1 ldjson ld_invalid forbidden
 ---                            ------ ------                               ------------ -- ------ ---------- ---------
@@ -23,15 +23,17 @@ url                            status robots                               canon
 
 
 === ringkasan ===
-URL dicek           : 16
-status != 200       : 0
-canonical salah     : 0
-H1 != 1             : 0
-blok JSON-LD invalid: 0
-klaim terlarang     : 0  (komentar HTML dikecualikan)
-robots tanpa index  : 0
-link internal unik  : 50
-=== dead link ===
-/cdn-cgi/l/email-protection -> 404
-/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js -> 404
-Catatan: /cdn-cgi/l/email-protection sudah tidak muncul setelah email_off dipasang di / dan /kontak.
+URL dicek            : 16
+status != 200        : 0
+canonical salah      : 0
+H1 != 1              : 0
+blok JSON-LD invalid : 0
+klaim terlarang      : 0  (komentar HTML dikecualikan)
+robots tanpa index   : 0
+link internal unik   : 48
+=== dead link (GET, 200/301 dianggap hidup) ===
+0 link 404
+=== catatan ===
+- Klaim 'tercepat' di /kontak dinetralkan menjadi 'jalur utama' (D2).
+- Email dilindungi email_off level body; /cdn-cgi/l/email-protection tidak lagi muncul (0 di 16 halaman).
+- Komentar <!-- CONFIRM(...) --> di /tentang tidak dihitung sebagai klaim tayang.

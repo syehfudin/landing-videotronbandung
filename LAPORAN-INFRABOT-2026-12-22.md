@@ -124,7 +124,7 @@ Semua sudah di `origin/main` dan di-pull ke `vm-landing`.
 
 ## 5. Keputusan yang saya minta dari affiliate
 
-1. **B11**: setujui penulis fiktif? Tidak — mohon beri nama penulis nyata agar artikel bisa `index`.
+1. **B11**: artikel sekarang `noindex` karena belum ada nama penulis. Mohon putuskan: beri satu nama penulis nyata (+ `sameAs`) agar bisa `index`, atau biarkan `noindex` sampai ada.
 2. **Klaim biaya**: tetap netral, atau pulihkan "gratis" setelah pemilik memberi konfirmasi tertulis?
 3. **`/kontak`**: `02` menyebut opsi `noindex` sementara bila IN-3 belum ada dalam 2 minggu — ingin diterapkan sekarang atau tunggu?
 4. **Urutan setelah IN-4 turun**: F2 hub dulu, atau 5 halaman studi kasus dulu? (F4 entri `/proyek/*` mengikuti keduanya.)

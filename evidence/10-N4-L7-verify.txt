@@ -1,0 +1,23 @@
+﻿AUDIT 10 — N4/L4/L5/N6/L7 VERIFY LIVE - 2026-12-22 15:41:03 WIB
+
+== N4 aria-expanded/controls ==
+/            <button class="nav__toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+/kontak      <button class="nav__toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+/proyek      <button class="nav__toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+/sparepart   <button class="nav__toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+/tentang     <button class="nav__toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+/blog        <button class="nav__toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+
+== L4/L5/N6 CSS live (v=20261222c) ==
+focus-visible rule      : 1
+prefers-reduced-motion  : 2
+top:100% (nav panel)    : 1
+style.css top:100%      : 1
+
+== L7 form CSS global ==
+inline <style> di /kontak: 0 (target 0)
+.form rules di extra.css : 12
+
+== JS ==
+aria-expanded handler    : 4
+aria-controls handler    : 2

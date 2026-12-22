@@ -181,3 +181,6 @@ Belum dikerjakan (di luar batch ini): N4 (aria-expanded), N5 lanjutan/verifikasi
 | 2026-12-22 | W8 | Foto bukti pekerjaan di homepage (lazy, bawah fold), image sitemap +1; LCP mobile 0,95 s via Lighthouse (PSI 429). Deploy 77718ac |
 | 2026-12-22 | D2 | QA gate 16 template: 0 gagal status/canonical/H1/schema/klaim/404. Netralkan 'jalur tercepat', email_off body di 24 template. Deploy 729c208 |
 | 2026-12-22 | 10 N1/L1/L2/N2-N3/M1 | Navbar dropdown + aria-current, tabel .table-wrap, paragraf --text, CTA hero 3 halaman; CSS cache-bust v=20261222b. Deploy df3442f |
+| 2026-12-22 | 10 N4/L4/L5/N6/L7 | aria-expanded+aria-controls 23 template (handler di main.js), :focus-visible, prefers-reduced-motion, panel nav top:100%, CSS form kontak pindah ke extra.css (inline `<style>` 0). Cache-bust v=20261222c. Deploy f26586d + 4bfcd19; bukti `evidence/10-N4-L7-verify.txt` |
+| 2026-12-22 | GTM/GA4 | BLOCKED — tidak ada container GTM/Measurement ID di repo maupun lokal; tracking.js sengaja belum ditautkan. Menunggu pemilik (IN-5) |
+| 2026-12-22 | GSC baseline | KIT SIAP (`seo/baseline/gsc-baseline.mjs` + README) tetapi data belum bisa ditarik: Search Console API 403 (belum aktif di project 12964297199) dan service account belum jadi user GSC. Bukti `evidence/GSC-baseline-blocked.txt` |

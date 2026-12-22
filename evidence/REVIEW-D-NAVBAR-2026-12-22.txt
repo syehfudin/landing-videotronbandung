@@ -1,0 +1,37 @@
+﻿# REVIEW D - navbar & CSS pasca commit 4f4a03b - 2026-12-22 16:15 WIB
+
+## LULUS
+  N1 aria-current        : 1 per halaman (videotron), 1-2 (temankita, homepage 0 wajar)
+  N4 aria-expanded       : 1 (toggle nav)
+  N6 top:100%            : ada di extra.css?v=20261222c
+  L1 table-wrap          : 3 halaman (harga, sparepart/videotron, control-system), inline overflow-x = 0
+  L2 paragraf            : style.css?v=c -> p{color:var(--text);font-size:1rem}
+  L4 focus-visible       : 1 aturan
+  L5 reduced-motion      : 2 aturan
+  M1 CTA dekat H1        : /proyek=1, /tentang=1, /blog=1
+  Cache-bust             : style/extra v=20261222c (CSS immutable 7d terlewati)
+  Temankita tracking.js  : belum ditautkan (benar, GTM belum ada)
+
+## MASALAH: navbar 12 item tanpa penyesuaian layout
+  Videotron nav: Service & Perbaikan | Instalasi | Maintenance | Pengadaan | Konsultasi |
+                 Sparepart | Proyek | Area Layanan | Harga | Blog | Kontak | WhatsApp  (12)
+  Hitungan lebar (Inter 15.2px, 0.52em/char):
+    teks label          ~790 px
+    gap 11 x 22.4       ~246 px
+    tombol WhatsApp      ~95 px
+    logo (32px, 4:1)    ~128 px
+    padding container     ~40 px
+    TOTAL              ~1299 px  vs container 1140 px  -> LUBER ~160 px
+  .nav__links = flex tanpa wrap; hamburger hanya <=640px -> luber di 641-1440px
+
+  Temankita nav: 9 link + WhatsApp (~1137 px vs 1140) -> borderline, berisiko di 1024-1140
+
+  Mobile panel: .nav__links tanpa max-height/overflow-y; 12 item ~590 px + top 68
+                -> di viewport <660px item bawah tidak terjangkau (tidak bisa scroll)
+
+## REKOMENDASI
+  1. Kelompokkan: Layanan (details) = Service, Instalasi, Maintenance, Pengadaan, Konsultasi;
+     lalu Sparepart, Harga, Proyek, Area, Kontak  -> 6 item, muat di 1140 px.
+     Alternatif: rapatkan gap .95rem + font .9rem DAN naikkan hamburger ke 1024px.
+  2. Mobile panel: max-height:calc(100vh - 68px); overflow-y:auto;
+  3. Verifikasi wajib dengan screenshot 1024 / 1280 / 1440 dan 360x740.

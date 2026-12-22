@@ -1,0 +1,19 @@
+﻿token_status=200
+sites_status=403
+sites_error={"error":{"code":403,"message":"Google Search Console API has not been used in project 12964297199 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/searchconsole.googleapis.com/overview?project=12964297199 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.","errors":[{"message":"Google
+GSC BASELINE — STATUS 2026-12-22 15:40:40 WIB
+Target: https://videotronbandung.com/ dan https://temankita.id/
+Metode: service account lap-invest (read-only scope webmasters.readonly)
+Hasil probe di atas: token OK, tetapi Search Console API 403 (API belum diaktifkan di project 12964297199).
+Ekspor GSC lokal: tidak ditemukan (Downloads/Documents/Desktop).
+Kredensial GSC: tidak ada; folder seo/baseline kosong.
+
+Yang dibutuhkan sebelum baseline bisa diisi:
+1. Aktifkan Search Console API di project n8n-affiliate-511510 (nomor 12964297199): https://console.developers.google.com/apis/api/searchconsole.googleapis.com/overview?project=12964297199
+2. Tambahkan email service account sebagai user properti GSC (Full atau Restricted) untuk videotronbandung.com dan temankita.id.
+3. Jalankan:
+   node seo/baseline/gsc-baseline.mjs <sa.json> "https://videotronbandung.com/" seo/baseline 28
+   node seo/baseline/gsc-baseline.mjs <sa.json> "https://temankita.id/" seo/baseline 28
+   (siteUrl harus sama persis dengan entri GSC; domain property memakai sc-domain:contoh.com)
+
+Alternatif tanpa API: ekspor manual GSC (Performance > Export CSV, Pages, Sitemaps) ke seo/baseline/ dengan nama videotron-*.csv dan temankita-*.csv.

@@ -1,0 +1,7 @@
+﻿=== S3 /sparepart/control-system (live) ===
+angka Rupiah = 0
+klaim resmi = 0
+product/offer schema = 0
+Colorlight = 6 | Magnimage = 6
+data-cta wa_sparepart = 3
+schema = Answer, BreadcrumbList, CollectionPage, FAQPage, ItemList, ListItem, Question

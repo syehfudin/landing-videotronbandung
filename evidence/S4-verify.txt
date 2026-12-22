@@ -1,0 +1,13 @@
+﻿=== S4: sitemap + link internal (live) ===
+url = 21 | image:image = 40
+image:loc gagal = 0  (target 0)
+=== footer identik (live) ===
+hash unik = 1  (target 1)
+=== link 404 check cepat ===
+  /sparepart                     200
+  /sparepart/videotron           200
+  /sparepart/control-system      200
+  /harga-videotron-bandung       200
+  /proyek                        200
+  /proyek/bandung-pasteur        200
+  /proyek/video-wall             200

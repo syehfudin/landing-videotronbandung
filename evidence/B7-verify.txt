@@ -1,0 +1,8 @@
+﻿=== B7 acceptance (live) ===
+200 17848 B
+angka Rupiah = 0
+termurah/terbaik/paling murah/harga mulai = 0
+H1 = 1
+title/d meta = 45/143
+kalimat wajib harga = 3
+schema types = AdministrativeArea, Answer, BreadcrumbList, City, FAQPage, ListItem, Question, Service

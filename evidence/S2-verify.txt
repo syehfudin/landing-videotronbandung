@@ -1,0 +1,9 @@
+﻿=== S2 /sparepart/videotron (live) ===
+angka Rupiah = 0  (target 0)
+klaim resmi = 0  (target 0)
+product/offer schema = 0  (target 0)
+merek di H2/H3 = 0  (0 normal: merek di paragraf/tabel)
+unilumin/lampro disebut = 1/1
+data-cta wa_sparepart = 3
+data-service sparepart = 4
+placeholder terlihat = 0

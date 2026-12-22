@@ -1,0 +1,17 @@
+﻿=== B8 acceptance (live) ===
+/proyek                            200  img=8 alt=8 width=8 h1=1 main=1
+/proyek/bandung-pasteur            200  img=7 alt=7 width=7 h1=1 main=1
+/proyek/bandung-kodiklat           200  img=9 alt=9 width=9 h1=1 main=1
+/proyek/bandung-sudirman           200  img=5 alt=5 width=5 h1=1 main=1
+/proyek/lembang-floating-market    200  img=6 alt=6 width=6 h1=1 main=1
+/proyek/jakarta                    200  img=7 alt=7 width=7 h1=1 main=1
+/proyek/video-wall                 200  img=4 alt=4 width=4 h1=1 main=1
+=== schema studi kasus ===
+/proyek                      CollectionPagex1, ItemListx1, ListItemx8, BreadcrumbListx1
+/proyek/bandung-pasteur      CreativeWorkx1, ImageObjectx5, BreadcrumbListx1, ListItemx3
+/proyek/video-wall           CreativeWorkx1, ImageObjectx2, BreadcrumbListx1, ListItemx3
+=== nama klien terlarang (harus 0) ===
+klien bernama / Kodiklat sebagai entitas = 0
+penyebutan 'kawasan Kodiklat' = 28
+=== foto pylon terlarang di site (target 0) ===
+0

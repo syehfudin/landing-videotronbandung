@@ -127,7 +127,7 @@ Footer (setelah halamannya live): `Service` · `Sparepart` · `Instalasi` · `Ma
 - **Title:** `Pengadaan Videotron untuk Instansi & Perusahaan`
 - **Meta:** `Pengadaan, instalasi, dan maintenance LED videotron untuk kantor, sekolah, masjid, mall. Konsultasi spesifikasi & penawaran resmi.`
 - **H1:** `Pengadaan Videotron: Instalasi, Sparepart, dan Maintenance`
-- **Struktur:** hero (CTA `Minta Penawaran`) → lingkup (pengadaan unit, struktur, instalasi, pelatihan operator) → jenis layar (indoor/outdoor/semi-outdoor, **video wall / wall display**) — jadikan `video wall` sebagai H3 mandiri 100–150 kata + 2 foto proyek (lihat `05` §4) agar menangkap keyword `video wall bandung` yang kini punya bukti. **Running text dihapus** — jangan ditulis → alur pengadaan 5 langkah (kebutuhan → survei → spesifikasi & RAB → penawaran → instalasi & serah terima) → dokumen yang kami siapkan `<!-- TODO(IN-4) -->` → proyek (link `/proyek`) → FAQ 5 → CTA form penawaran + WA.
+- **Struktur:** hero (CTA `Minta Penawaran`) → lingkup (pengadaan unit, struktur, instalasi, pelatihan operator, **operasional konten & playlist berbasis cloud** — lihat `07`) → jenis layar (indoor/outdoor/semi-outdoor, **video wall / wall display**) — jadikan `video wall` sebagai H3 mandiri 100–150 kata + 2 foto proyek (lihat `05` §4) agar menangkap keyword `video wall bandung` yang kini punya bukti. **Running text dihapus** — jangan ditulis → alur pengadaan 5 langkah (kebutuhan → survei → spesifikasi & RAB → penawaran → instalasi & serah terima) → dokumen yang kami siapkan `<!-- TODO(IN-4) -->` → proyek (link `/proyek`) → FAQ 5 → CTA form penawaran + WA.
 - **Catatan klaim:** kata "penawaran resmi" di meta hanya boleh tayang setelah entitas legal terkonfirmasi (IN-3). Sebelum itu pakai "penawaran tertulis".
 - **Schema:** `Service` + `FAQPage` + `BreadcrumbList`.
 - **Link masuk:** `/`, `/layanan/instalasi-videotron`, `/harga-videotron-bandung`, `/proyek`.
@@ -137,7 +137,7 @@ Footer (setelah halamannya live): `Service` · `Sparepart` · `Instalasi` · `Ma
 - **Title:** `Maintenance Videotron Bulanan & Tahunan | Kontrak SLA`
 - **Meta:** `Perawatan videotron terjadwal untuk mall, hotel, kampus, dan instansi. Laporan kondisi berkala, respons cepat saat bermasalah.`
 - **H1:** `Maintenance Videotron Bulanan & Tahunan`
-- **Struktur:** hero → apa yang dicek (panel, PSU, kabel, kipas, controller) → paket (Basic/Reguler/Priority dengan isi `<!-- TODO(IN-6) -->`) → SLA (waktu respons, frekuensi kunjungan, ketersediaan suku cadang) → laporan bulanan (contoh format) → untuk siapa (mall, hotel, kampus, RS, masjid, instansi) → FAQ → CTA `Minta Proposal Maintenance`.
+- **Struktur:** hero → apa yang dicek (panel, PSU, kabel, kipas, controller) → **H2 `Operasional konten & playlist`** (`id="operasional-konten"`, lihat `07` §2.2) → paket (Basic/Reguler/Priority dengan isi `<!-- TODO(IN-6) -->`) → SLA (waktu respons, frekuensi kunjungan, ketersediaan suku cadang) → laporan bulanan (contoh format) → untuk siapa (mall, hotel, kampus, RS, masjid, instansi) → FAQ → CTA `Minta Proposal Maintenance`.
 - **Schema:** `Service` + `OfferCatalog` (3 paket) + `FAQPage` + `BreadcrumbList`.
 - **Acceptance:** tabel paket mudah dibandingkan di mobile (bukan tabel lebar).
 - **Acceptance konten:** tiap paket wajib memuat isi nyata (frekuensi kunjungan, cakupan komponen, waktu respons). Selama IN-6 kosong, **sembunyikan tabel paket** dan tampilkan 3 kartu manfaat tanpa janji angka — jangan tayangkan "rincian menyusul" di halaman `index`.

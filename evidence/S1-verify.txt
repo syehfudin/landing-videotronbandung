@@ -1,0 +1,5 @@
+﻿=== S1 /sparepart (live) ===
+status = 200
+H1 = 1
+kartu kategori = 1 / 1
+schema = BreadcrumbList, CollectionPage, ItemList, ListItem

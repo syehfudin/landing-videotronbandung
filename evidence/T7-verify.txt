@@ -1,0 +1,4 @@
+﻿=== T7 verify: /index ===
+  https://videotronbandung.com/index                 -> 301  location=https://videotronbandung.com/
+  https://videotronbandung.com/index.html            -> 301  location=https://videotronbandung.com/
+  https://videotronbandung.com/                      -> 200  location=

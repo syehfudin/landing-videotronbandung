@@ -1,0 +1,12 @@
+﻿=== T6 verify: navbar memuat halaman layanan ===
+  /                                          /service-videotron-bandung /layanan/instalasi-videotron /layanan/maintenance-videotron /area-layanan /kontak https://wa.me/6281910216679
+  /service-videotron-bandung                 /service-videotron-bandung /layanan/instalasi-videotron /layanan/maintenance-videotron /area-layanan /kontak https://wa.me/6281910216679
+  /layanan/instalasi-videotron               /service-videotron-bandung /layanan/instalasi-videotron /layanan/maintenance-videotron /area-layanan /kontak https://wa.me/6281910216679
+  /layanan/maintenance-videotron             /service-videotron-bandung /layanan/instalasi-videotron /layanan/maintenance-videotron /area-layanan /kontak https://wa.me/6281910216679
+  /area-layanan                              /service-videotron-bandung /layanan/instalasi-videotron /layanan/maintenance-videotron /area-layanan /kontak https://wa.me/6281910216679
+  /kontak                                    /service-videotron-bandung /layanan/instalasi-videotron /layanan/maintenance-videotron /area-layanan /kontak https://wa.me/6281910216679
+  /tentang                                   /service-videotron-bandung /layanan/instalasi-videotron /layanan/maintenance-videotron /area-layanan /kontak https://wa.me/6281910216679
+  /pengadaan-videotron                       /service-videotron-bandung /layanan/instalasi-videotron /layanan/maintenance-videotron /area-layanan /kontak https://wa.me/6281910216679
+  /layanan/konsultasi-videotron              /service-videotron-bandung /layanan/instalasi-videotron /layanan/maintenance-videotron /area-layanan /kontak https://wa.me/6281910216679
+  /blog                                      /service-videotron-bandung /layanan/instalasi-videotron /layanan/maintenance-videotron /area-layanan /kontak https://wa.me/6281910216679
+  anchor /#layanan di navbar: 1

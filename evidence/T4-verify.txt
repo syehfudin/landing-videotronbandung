@@ -1,0 +1,15 @@
+﻿=== T4 verify: link kontekstual dalam body (footer dibuang) ===
+/service-videotron-bandung: href="/layanan/instalasi-videotron" href="/layanan/maintenance-videotron"
+/layanan/instalasi-videotron: href="/layanan/maintenance-videotron" href="/service-videotron-bandung"
+/layanan/maintenance-videotron: href="/layanan/instalasi-videotron" href="/service-videotron-bandung"
+=== T5 verify: landmark main ===
+  https://videotronbandung.com/                              main=1
+  https://videotronbandung.com/service-videotron-bandung     main=1
+  https://videotronbandung.com/layanan/instalasi-videotron   main=1
+  https://videotronbandung.com/layanan/maintenance-videotron main=1
+  https://videotronbandung.com/pengadaan-videotron           main=1
+  https://videotronbandung.com/layanan/konsultasi-videotron  main=1
+  https://videotronbandung.com/area-layanan                  main=1
+  https://videotronbandung.com/kontak                        main=1
+  https://videotronbandung.com/tentang                       main=1
+  https://videotronbandung.com/blog                          main=1

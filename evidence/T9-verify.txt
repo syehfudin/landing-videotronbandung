@@ -1,0 +1,5 @@
+﻿=== T9 verify: AboutPage.mainEntity di /tentang ===
+  @type=AboutPage
+  mainEntity.@id = https://videotronbandung.com/#localbusiness
+  name = Tentang Videotron Bandung — Teman Kita
+  @type=BreadcrumbList

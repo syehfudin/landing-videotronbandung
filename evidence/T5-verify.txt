@@ -1,0 +1,11 @@
+﻿=== T5 verify (salinan): jumlah <main> per URL ===
+  https://videotronbandung.com/                              main=1  aria-nav=1  aria-footer=1
+  https://videotronbandung.com/service-videotron-bandung     main=1  aria-nav=1  aria-footer=1
+  https://videotronbandung.com/layanan/instalasi-videotron   main=1  aria-nav=1  aria-footer=1
+  https://videotronbandung.com/layanan/maintenance-videotron main=1  aria-nav=1  aria-footer=1
+  https://videotronbandung.com/pengadaan-videotron           main=1  aria-nav=1  aria-footer=1
+  https://videotronbandung.com/layanan/konsultasi-videotron  main=1  aria-nav=1  aria-footer=1
+  https://videotronbandung.com/area-layanan                  main=1  aria-nav=1  aria-footer=1
+  https://videotronbandung.com/kontak                        main=1  aria-nav=1  aria-footer=1
+  https://videotronbandung.com/tentang                       main=1  aria-nav=1  aria-footer=1
+  https://videotronbandung.com/blog                          main=1  aria-nav=1  aria-footer=1

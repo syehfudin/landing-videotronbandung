@@ -1,0 +1,10 @@
+﻿=== T2 verify: https://videotronbandung.com/ ===
+perintah: regex <a ... href="#kontak" ...> pada HTML homepage
+anchor #kontak count : 0   (target 0)
+total data-cta       : 5
+daftar data-cta      :
+  wa / kontak / nav
+  wa / service / hero
+  wa / instalasi / mid
+  wa / kontak / mid
+  wa / kontak / mid

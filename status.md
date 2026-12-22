@@ -31,6 +31,25 @@ Diperbarui oleh `infrabot` setiap task selesai. Jangan hapus baris; ubah status 
 | D2 QA gate | TODO | — | — |
 | D3 Laporan bulanan | TODO | — | opsional |
 
+## Rekomendasi teknis `03-REKOMENDASI-TEKNIS.md` (T1–T12)
+
+Commit deploy: **`024f3ed`** (dipush ke `origin/main`, di-pull + `docker compose restart web` di `vm-landing`).
+
+| Task | Prioritas | Status | Bukti | Catatan |
+|---|---|---|---|---|
+| T1 GTM + GA4 + tautkan `tracking.js` | P0 | **BLOCKED** | `evidence/REVIEW-C-2026-12-21.txt` (gtag/GTM/dataLayer = 0) | Butuh **IN-5** (container GTM). Snippet + Consent Mode v2 hanya bisa ditulis setelah ID ada; `tracking.js` siap dan sengaja belum ditautkan |
+| T2 CTA tanpa `data-cta` | P0 | **DONE** | `evidence/T2-verify.txt` — 0 anchor `#kontak`, 5 `data-cta` (`wa/kontak/nav`, `wa/service/hero`, `wa/instalasi/mid`, `wa/kontak/mid` ×2) | Hero + "Minta Survei Lokasi" kini langsung ke WhatsApp, bukan anchor |
+| T3 `og:image` 1200×630 per halaman | P1 | **DONE** | `evidence/T3-verify.txt` — 10 halaman `og-home/service/instalasi/maintenance/pengadaan/konsultasi/area/kontak/tentang/blog` + 2 artikel memakai `og-artikel-*`, semua `1200x630 image/jpeg` 28–51 KB, HTTP 200 | Dibuat dengan template brand (teks di area aman). TODO(IN-4) dihapus; foto proyek nanti tinggal menimpa `og-instalasi`/`og-home` |
+| T4 Cross-link kontekstual antar layanan | P1 | **DONE** | `evidence/T4-verify.txt` — tiap halaman layanan punya 2 link saudara di body (footer dikecualikan) | Anchor deskriptif: "jasa instalasi videotron Bandung", "kontrak maintenance videotron", "maintenance berkala setelah instalasi", "service & perbaikan videotron", "perbaikan darurat videotron". Maintenance→`/sparepart` ditunda sampai B2 |
+| T5 Landmark `<main>` + aria | P2 | **DONE** | `evidence/T5-verify.txt` — `main=1` di 10 URL, `aria-label` nav + footer | `<main id="main">` membungkus breadcrumb+sections; 404 juga punya |
+| T6 Navbar halaman layanan | P2 | **DONE** | `evidence/T6-verify.txt` — navbar 10 halaman: Service · Instalasi · Maintenance · Area Layanan · Kontak · WhatsApp; 0 anchor `/#layanan` | Opsi B (3 link langsung) dipilih; breadcrumb tetap memakai `/#layanan` kontekstual |
+| T7 `/index` → 301 | P3 | **DONE** | `evidence/T7-verify.txt` — `/index` 301 → `/`, `/index.html` 301 → `/`, `/` 200 | Aturan `location = /index` di `nginx/default.conf`; container di-restart agar konf memuat |
+| T8 HSTS `preload` | P3 | **BLOCKED** | — | Butuh **persetujuan tertulis pemilik** untuk submit ke hstspreload.org (sulit dibatalkan). Header saat ini `max-age=31536000; includeSubDomains` |
+| T9 `AboutPage.mainEntity` | P3 | **DONE** | `evidence/T9-verify.txt` — `mainEntity.@id = https://videotronbandung.com/#localbusiness` | Sudah ada sejak `1167dcd`; diverifikasi live, bukan perubahan baru |
+| T10 Percepatan indexing | P1 | **BLOCKED** (sebagian) | `evidence/REVIEW-C-2026-12-21.txt` | Bagian `infrabot` yang bisa: `lastmod` sitemap hanya diubah saat konten berubah (dipatuhi), artikel B11 dibuat. Sisa butuh pemilik/akses: submit Bing & GSC, request indexing, link dari `temankita.id`, isi GBP |
+| T11 Kedalaman konten komersial | P2 | **BLOCKED** | — | Butuh **IN-6** (isi paket & SLA maintenance). Sub-bagian instalasi/tentang bisa dikerjakan tanpa IN-6, tetapi tidak menutup acceptance ≥700 kata → ditandai BLOCKED |
+| T12 NAP `/kontak` & `/tentang` | P1 | **BLOCKED** | `TODO(IN-3)` di 2 halaman | Butuh **IN-3** (alamat/entitas legal, jam operasional, GBP) sebelum mengisi schema `streetAddress`/`openingHoursSpecification` |
+
 ## Blocker aktif
 
 **Akses (blocking seluruh Grup A, dari `discovery.md` §5)**
@@ -60,3 +79,4 @@ Diperbarui oleh `infrabot` setiap task selesai. Jangan hapus baris; ubah status 
 | 2026-12-21 | B9/B10 | Halaman `/area-layanan` (9 H3 kota, schema LocalBusiness `@id`+areaServed) dan `/kontak` (4 kanal kontak, form penyusun pesan WA via `contact-form.js`, schema LocalBusiness tanpa field IN-3) dibangun. Footer lintas-halaman distandardisasi, sitemap 6 URL, 0 link mati |
 | 2026-12-21 | Review B | Tindak lanjut `evidence/REVIEW-B-2026-12-21.txt` + `02` v1.2: halaman `/tentang` (B10b) dibuat; navbar & footer **identik di 8 template** (7 halaman + 404); placeholder "menyusul"/"belum ditampilkan" dihapus; klaim "Konsultasi Gratis"/"survei gratis"/"tanpa biaya" diganti (homepage meta 159→131 char); sitemap 7 URL; A2/A5/A6 diverifikasi live |
 | 2026-12-21 | B3/B6/B11 | Build lokal: `/pengadaan-videotron`, `/layanan/konsultasi-videotron`, hub `/blog` + 2 artikel (937 & 925 kata, `noindex` menunggu penulis). Footer 11 tautan identik di 13 template, sitemap 10 URL (artikel dikecualikan), 0 link mati, 0 placeholder/klaim biaya |
+| 2026-12-22 | 03 T2–T9 | T2 CTA `data-cta` + langsung WA, T3 OG 1200×630 (12 kartu), T4 cross-link layanan, T5 `<main>` + aria, T6 navbar layanan, T7 `/index` 301, T9 `AboutPage.mainEntity` (sudah ada). Deploy `024f3ed` ke vm-landing + restart web; verifikasi live tersimpan di `evidence/T2–T9-verify.txt`. T1/T8/T10/T11/T12 BLOCKED |

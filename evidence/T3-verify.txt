@@ -1,0 +1,52 @@
+﻿=== T3 verify: og:image 1200x630 per halaman ===
+https://videotronbandung.com/
+  og:image = https://videotronbandung.com/assets/og/og-home.jpg
+  dims = 1200x630  type=image/jpeg
+  twitter:image = https://videotronbandung.com/assets/og/og-home.jpg
+https://videotronbandung.com/service-videotron-bandung
+  og:image = https://videotronbandung.com/assets/og/og-service.jpg
+  dims = 1200x630  type=image/jpeg
+  twitter:image = https://videotronbandung.com/assets/og/og-service.jpg
+https://videotronbandung.com/layanan/instalasi-videotron
+  og:image = https://videotronbandung.com/assets/og/og-instalasi.jpg
+  dims = 1200x630  type=image/jpeg
+  twitter:image = https://videotronbandung.com/assets/og/og-instalasi.jpg
+https://videotronbandung.com/layanan/maintenance-videotron
+  og:image = https://videotronbandung.com/assets/og/og-maintenance.jpg
+  dims = 1200x630  type=image/jpeg
+  twitter:image = https://videotronbandung.com/assets/og/og-maintenance.jpg
+https://videotronbandung.com/pengadaan-videotron
+  og:image = https://videotronbandung.com/assets/og/og-pengadaan.jpg
+  dims = 1200x630  type=image/jpeg
+  twitter:image = https://videotronbandung.com/assets/og/og-pengadaan.jpg
+https://videotronbandung.com/layanan/konsultasi-videotron
+  og:image = https://videotronbandung.com/assets/og/og-konsultasi.jpg
+  dims = 1200x630  type=image/jpeg
+  twitter:image = https://videotronbandung.com/assets/og/og-konsultasi.jpg
+https://videotronbandung.com/area-layanan
+  og:image = https://videotronbandung.com/assets/og/og-area.jpg
+  dims = 1200x630  type=image/jpeg
+  twitter:image = https://videotronbandung.com/assets/og/og-area.jpg
+https://videotronbandung.com/kontak
+  og:image = https://videotronbandung.com/assets/og/og-kontak.jpg
+  dims = 1200x630  type=image/jpeg
+  twitter:image = https://videotronbandung.com/assets/og/og-kontak.jpg
+https://videotronbandung.com/tentang
+  og:image = https://videotronbandung.com/assets/og/og-tentang.jpg
+  dims = 1200x630  type=image/jpeg
+  twitter:image = https://videotronbandung.com/assets/og/og-tentang.jpg
+https://videotronbandung.com/blog
+  og:image = https://videotronbandung.com/assets/og/og-blog.jpg
+  dims = 1200x630  type=image/jpeg
+  twitter:image = https://videotronbandung.com/assets/og/og-blog.jpg
+=== HEAD tiap berkas gambar ===
+  https://videotronbandung.com/assets/og/og-home.jpg -> 200  type=image/jpeg  len=28822
+  https://videotronbandung.com/assets/og/og-service.jpg -> 200  type=image/jpeg  len=50612
+  https://videotronbandung.com/assets/og/og-instalasi.jpg -> 200  type=image/jpeg  len=44122
+  https://videotronbandung.com/assets/og/og-maintenance.jpg -> 200  type=image/jpeg  len=50844
+  https://videotronbandung.com/assets/og/og-pengadaan.jpg -> 200  type=image/jpeg  len=49444
+  https://videotronbandung.com/assets/og/og-konsultasi.jpg -> 200  type=image/jpeg  len=47632
+  https://videotronbandung.com/assets/og/og-area.jpg -> 200  type=image/jpeg  len=47295
+  https://videotronbandung.com/assets/og/og-kontak.jpg -> 200  type=image/jpeg  len=42922
+  https://videotronbandung.com/assets/og/og-tentang.jpg -> 200  type=image/jpeg  len=48537
+  https://videotronbandung.com/assets/og/og-blog.jpg -> 200  type=image/jpeg  len=28319

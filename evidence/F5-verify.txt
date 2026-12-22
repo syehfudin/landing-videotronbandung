@@ -1,0 +1,13 @@
+﻿=== F5 verify (live): galeri di 3 halaman layanan ===
+/layanan/instalasi-videotron: proyek-img=3 alt=3 width=3 height=3 lazy=3
+   /assets/proyek/bandung-pasteur/bandung-pasteur-01-1200.webp
+   /assets/proyek/bandung-sudirman/bandung-sudirman-01-1200.webp
+   /assets/proyek/lembang-floating-market/lembang-floating-market-01-1200.webp
+/service-videotron-bandung: proyek-img=1 alt=1 width=1 height=1 lazy=1
+   /assets/proyek/bandung-kodiklat/bandung-kodiklat-01-1200.webp
+/layanan/maintenance-videotron: proyek-img=1 alt=1 width=1 height=1 lazy=1
+   /assets/proyek/bandung-kodiklat/bandung-kodiklat-02-1200.webp
+=== CTA/link /proyek (harus 0 sampai F2 terbit) ===
+  /layanan/instalasi-videotron: href=/proyek -> 0
+  /service-videotron-bandung: href=/proyek -> 0
+  /layanan/maintenance-videotron: href=/proyek -> 0

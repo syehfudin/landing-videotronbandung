@@ -1,0 +1,7 @@
+﻿=== F2/F3/F7 — BLOCKED (IN-4: izin tertulis klien) ===
+F2 /proyek hub       : tidak dibuat. Syarat 04 §7: izin publikasi tertulis per klien.
+F3 studi kasus x5    : tidak dibuat. Alasan sama + ukuran/pitch/tahun TODO(IN-4).
+F7 paket GBP 10 foto : tidak dibuat. Distribusi eksternal butuh izin klien.
+Kondisi saat ini: manifest seo/foto-manifest.csv kolom izin_klien = TODO(IN-4) untuk 27 baris.
+Aset F1 (84 file) sudah siap dipakai begitu izin turun; halaman tidak dipublikasikan tanpa izin.
+Cek live: /proyek -> 404

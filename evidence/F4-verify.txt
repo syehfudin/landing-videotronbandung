@@ -1,0 +1,22 @@
+﻿=== F4 verify (live): image sitemap ===
+url count    : 10
+image:image  : 5  (target >=5, semua tampil di halaman)
+image:loc    :
+  https://videotronbandung.com/assets/proyek/bandung-kodiklat/bandung-kodiklat-01-1200.webp
+  https://videotronbandung.com/assets/proyek/bandung-pasteur/bandung-pasteur-01-1200.webp
+  https://videotronbandung.com/assets/proyek/bandung-sudirman/bandung-sudirman-01-1200.webp
+  https://videotronbandung.com/assets/proyek/lembang-floating-market/lembang-floating-market-01-1200.webp
+  https://videotronbandung.com/assets/proyek/bandung-kodiklat/bandung-kodiklat-02-1200.webp
+=== status tiap image:loc ===
+  https://videotronbandung.com/assets/proyek/bandung-kodiklat/bandung-kodiklat-01-1200.webp -> 200  Content-Type=image/webp  Length=78158
+  https://videotronbandung.com/assets/proyek/bandung-pasteur/bandung-pasteur-01-1200.webp -> 200  Content-Type=image/webp  Length=50704
+  https://videotronbandung.com/assets/proyek/bandung-sudirman/bandung-sudirman-01-1200.webp -> 200  Content-Type=image/webp  Length=47676
+  https://videotronbandung.com/assets/proyek/lembang-floating-market/lembang-floating-market-01-1200.webp -> 200  Content-Type=image/webp  Length=85710
+  https://videotronbandung.com/assets/proyek/bandung-kodiklat/bandung-kodiklat-02-1200.webp -> 200  Content-Type=image/webp  Length=108462
+=== kecocokan image:loc dengan <img src> di halaman ===
+  https://videotronbandung.com/layanan/maintenance-videotron
+    img src: /assets/proyek/bandung-kodiklat/bandung-kodiklat-02-1200.webp
+  https://videotronbandung.com/layanan/instalasi-videotron
+    img src: /assets/proyek/bandung-pasteur/bandung-pasteur-01-1200.webp /assets/proyek/bandung-sudirman/bandung-sudirman-01-1200.webp /assets/proyek/lembang-floating-market/lembang-floating-market-01-1200.webp
+  https://videotronbandung.com/service-videotron-bandung
+    img src: /assets/proyek/bandung-kodiklat/bandung-kodiklat-01-1200.webp

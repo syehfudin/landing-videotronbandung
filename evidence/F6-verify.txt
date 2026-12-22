@@ -1,0 +1,6 @@
+﻿=== F6 verify (live): og dari foto asli ===
+  /                                          og=https://videotronbandung.com/assets/og/og-home.jpg 1200x630 -> 200 image/jpeg 28822 B
+  /layanan/instalasi-videotron               og=https://videotronbandung.com/assets/og/og-instalasi.jpg 1200x630 -> 200 image/jpeg 44122 B
+  /service-videotron-bandung                 og=https://videotronbandung.com/assets/og/og-service.jpg 1200x630 -> 200 image/jpeg 50612 B
+  catatan: og-home.jpg sebelumnya 28.822 B (kartu sintetis), sekarang crop foto Pasteur.
+  catatan: og-instalasi.jpg sebelumnya 44.122 B (kartu sintetis), sekarang crop foto Sudirman.

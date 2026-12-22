@@ -1,0 +1,12 @@
+﻿=== W6 acceptance (live) ===
+/layanan/instalasi-videotron
+  og  = https://videotronbandung.com/assets/og/og-instalasi-foto.jpg
+  alt = Instalasi videotron LED di Jl. Sudirman, Bandung
+  tw  = https://videotronbandung.com/assets/og/og-instalasi-foto.jpg
+  HEAD 200 image/jpeg 70616 B
+/pengadaan-videotron
+  og  = https://videotronbandung.com/assets/og/og-videowall.jpg
+  alt = Video wall 2x3 terpasang rapi di Bandung — penataan bezel dan struktur
+  tw  = https://videotronbandung.com/assets/og/og-videowall.jpg
+  HEAD 200 image/jpeg 81541 B
+og:image:width/height = 2

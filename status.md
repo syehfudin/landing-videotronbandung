@@ -6,7 +6,7 @@ Diperbarui oleh `infrabot` setiap task selesai. Jangan hapus baris; ubah status 
 
 | Item | Nilai | Dicek |
 |---|---|---|
-| Commit ter-deploy (`vm-landing`) | `dada696` | 2026-12-22 13:34 WIB |
+| Commit ter-deploy (`vm-landing`) | `a2a7a8f` | 2026-12-22 13:35 WIB |
 | URL 200 dari `urls.txt` | **21 / 21** | 2026-12-22 13:29 WIB |
 | Sitemap | **21 URL · 41 gambar** | 2026-12-22 13:34 WIB |
 | Footer identik | 1 hash (24 template) | 2026-12-22 13:29 WIB |
@@ -118,6 +118,7 @@ Aturan yang dipatuhi: **tidak** membuat `/layanan/operasional-konten` (live = 40
 
 | Task | Status | Bukti | Catatan |
 |---|---|---|---|
+| W6 OG per halaman | **DONE** | `evidence/W6-verify.txt` | Instalasi → `og-instalasi-foto.jpg` (Sudirman, 70.616 B); Pengadaan → `og-videowall.jpg` (81.541 B); alt diperbarui; keduanya 200 image/jpeg. Commit `a2a7a8f` |
 | W5 foto wall display di pengadaan | **DONE** | `evidence/W5-verify.txt` | `video-wall-02-1200` di bawah H3 Wall display; alt/width/height/lazy lengkap; image sitemap 40 → **41**. Commit `dada696` |
 
 ## Blocker aktif
@@ -158,3 +159,4 @@ Aturan yang dipatuhi: **tidak** membuat `/layanan/operasional-konten` (live = 40
 | 2026-12-22 | Status | Tambah blok *Ringkasan live* + protokol update (snapshot 21/21 URL, 21 URL/40 gambar, HEAD dd77843 @13:29 WIB). A3 dikoreksi jadi DONE (submit tetap ACC-3) |
 | 2026-12-22 | O4 | Paragraf pembeda hardware (controller/processor) vs layanan operasional cloud di /sparepart/control-system + link anchor. Deploy c9bb78d |
 | 2026-12-22 | W5 | Foto video wall (video-wall-02) di bawah H3 Wall display /pengadaan-videotron + entri image sitemap. Deploy dada696 |
+| 2026-12-22 | W6 | OG instalasi kembali ke foto LED Sudirman (og-instalasi-foto.jpg), pengadaan ke og-videowall.jpg; alt disesuaikan isi foto. Deploy a2a7a8f |

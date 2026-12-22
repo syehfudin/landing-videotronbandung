@@ -66,6 +66,17 @@ Commit: **`807158e`** (aset + galeri + image sitemap), **`6e62686`** (nama OG ba
 
 Aset siap pakai: `site/assets/proyek/{bandung-pasteur,bandung-kodiklat,bandung-sudirman,jakarta,lembang-floating-market,kolase}/`. File mentah `foto_project/` **di-gitignore** (berat + EXIF GPS), turunan ada di repo.
 
+### Lanjutan dari `LAPORAN-AFFILIATE-2026-12-22.md` (F1b–F8) — commit `0c0c1c0`
+
+| Task | Status | Bukti | Catatan |
+|---|---|---|---|
+| F1b 4 file baru | **DONE** | `evidence/F1b-verify.txt` | Paket sosial `kolase-auditorium-01` (1600/1200) + `kolase-event-01` (1600/1200) di `seo/sosial/` — **tidak** disajikan situs (kolase event: jangan untuk situs). `service-lapangan-01` → 1600/1200/600 + OG crop. **`...8cd240ae.jpg` tidak diproses** (nama/alamat/telepon klien): 0 file dilarang di `site/assets` |
+| F8 ekstraksi panel | **DONE** | `evidence/F8-verify.txt` | 3 panel dari `kolase-auditorium` (gutter terdeteksi: kolom 1426–1453; baris kiri 1255–1318; kanan 965–992 & 1901–1928) → `auditorium-01` teknisi di tangga, `02` wiring/rangka, `03` layar final menyala, masing-masing 1600/1200/600 (native 1369 px, tanpa upscale) |
+| F6b OG v2 | **DONE** | `evidence/F6b-verify.txt` | `og-service-v2.jpg` (service lapangan, 68.980 B), `og-tentang-v2.jpg` (panel 01, 59.675 B), `og-area-v2.jpg` (panel 03, 53.097 B) — semua 200 `image/jpeg`. **Nama baru, tidak menimpa**; berkas lama tetap ada |
+| F5b galeri `/service` | **DONE** | `evidence/F4b-verify.txt` | Galeri kini 2 foto (Kodiklat 01 + service lapangan 01); alt/width/height/lazy lengkap |
+| F4b image sitemap | **DONE** | `evidence/F4b-verify.txt` | `image:image` 5 → **6**; semua `image:loc` 200 `image/webp`; entri baru cocok dengan `<img src>` halaman `/service-videotron-bandung` |
+| F2/F3/F7 | **BLOCKED** | `evidence/F2-F3-F7-blocked.txt` | tetap IN-4 (izin tertulis per klien) |
+
 ## Blocker aktif
 
 **Akses (blocking seluruh Grup A, dari `discovery.md` §5)**
@@ -97,3 +108,4 @@ Aset siap pakai: `site/assets/proyek/{bandung-pasteur,bandung-kodiklat,bandung-s
 | 2026-12-21 | B3/B6/B11 | Build lokal: `/pengadaan-videotron`, `/layanan/konsultasi-videotron`, hub `/blog` + 2 artikel (937 & 925 kata, `noindex` menunggu penulis). Footer 11 tautan identik di 13 template, sitemap 10 URL (artikel dikecualikan), 0 link mati, 0 placeholder/klaim biaya |
 | 2026-12-22 | 03 T2–T9 | T2 CTA `data-cta` + langsung WA, T3 OG 1200×630 (12 kartu), T4 cross-link layanan, T5 `<main>` + aria, T6 navbar layanan, T7 `/index` 301, T9 `AboutPage.mainEntity` (sudah ada). Deploy `024f3ed` ke vm-landing + restart web; verifikasi live tersimpan di `evidence/T2–T9-verify.txt`. T1/T8/T10/T11/T12 BLOCKED |
 | 2026-12-22 | 04 F1/F4/F5/F6 | 25 foto proyek dinormalisasi ke 84 aset WebP/JPG (EXIF dibuang, duplikat dibuang, nama sesuai manifest), galeri 5 foto di 3 halaman layanan, image sitemap 5 entri (semua 200 image/webp), og-home/og-instalasi dari foto asli dengan nama baru (cache bust). F2/F3/F7 BLOCKED (IN-4). Deploy 807158e + 6e62686 |
+| 2026-12-22 | 04 F1b/F8/F5b/F6b/F4b | Paket sosial (auditorium+event) di seo/sosial, 3 panel auditorium diekstrak, foto service lapangan masuk galeri /service, OG v2 (service/tentang/area) tanpa menimpa, image sitemap 6 entri. File 8cd240ae (data klien) tidak diproses. Deploy 0c0c1c0 |

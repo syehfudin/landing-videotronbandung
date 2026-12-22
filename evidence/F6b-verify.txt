@@ -1,0 +1,15 @@
+﻿=== Acceptance F6b (live): OG v2 (nama baru, tidak menimpa) ===
+og-service-v2.jpg      200 image/jpeg 68980 B
+og-tentang-v2.jpg      200 image/jpeg 59675 B
+og-area-v2.jpg         200 image/jpeg 53097 B
+=== referensi og:image per halaman ===
+  /service-videotron-bandung     og=https://videotronbandung.com/assets/og/og-service-v2.jpg
+                                 tw=https://videotronbandung.com/assets/og/og-service-v2.jpg
+  /tentang                       og=https://videotronbandung.com/assets/og/og-tentang-v2.jpg
+                                 tw=https://videotronbandung.com/assets/og/og-tentang-v2.jpg
+  /area-layanan                  og=https://videotronbandung.com/assets/og/og-area-v2.jpg
+                                 tw=https://videotronbandung.com/assets/og/og-area-v2.jpg
+=== berkas lama tetap ada (tidak ditimpa) ===
+  og-service.jpg     200 50612 B
+  og-tentang.jpg     200 48537 B
+  og-area.jpg        200 47295 B

@@ -1,0 +1,8 @@
+﻿=== W2 (lokal): H2 Video wall + 2 img ===
+H2 'Video wall': 1
+img video-wall: 2
+alt: 2 | width: 2 | height: 2 | lazy: 2
+   /assets/proyek/video-wall/video-wall-01-1200.webp
+   /assets/proyek/video-wall/video-wall-02-1200.webp
+og:image halaman: https://videotronbandung.com/assets/og/og-videowall.jpg
+H1 count: 1

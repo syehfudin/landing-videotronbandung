@@ -1,0 +1,13 @@
+﻿=== R1 acceptance §3 ===
+1) 'running text' di site/ (case-insensitive)
+   matches: 0   (target 0)
+2) schema description homepage
+   'Running Text' di index.html: False   (target False)
+3) link /sparepart (target kosong)
+   0 hasil
+4) jumlah kartu homepage
+   article.card = 10   (target 6)
+5) grid--3 utuh di section layanan
+   grid--3 = 1
+6) sisa kata 'Wall Display' (boleh ada, hanya Running Text yang dipantau)
+   Wall Display = 1

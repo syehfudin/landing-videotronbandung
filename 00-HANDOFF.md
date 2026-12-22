@@ -9,7 +9,7 @@
 | Status | READY — menunggu input pemilik (lihat §7) untuk task B2, B7, C1–C3 |
 | Versi | 1.0 |
 
-Baca file dalam urutan ini: **00 → 01 → 02 → 03 → 04**. Jangan mulai Task B sebelum Task A selesai (A adalah fondasi pengukuran; tanpa itu hasil kerja tidak bisa dinilai).
+Baca file dalam urutan ini: **00 → 01 → 02 → 03 → 04 → 05**. Jangan mulai Task B sebelum Task A selesai (A adalah fondasi pengukuran; tanpa itu hasil kerja tidak bisa dinilai).
 
 ---
 
@@ -35,6 +35,8 @@ Aturan: perubahan copy/klaim marketing **tidak** diputuskan oleh `infrabot`. Jik
 | Maintenance bulanan/tahunan | ✅ | Halaman kontrak + SLA; recurring, bukan transaksional |
 | Troubleshooting | ✅ | Intent urgent; halaman terpisah, CTA telepon/WA di atas |
 | Konsultasi / spesifikasi / RAB | ✅ | Halaman konsultasi + lead magnet |
+| Video wall / wall display | ✅ | Lini nyata, **punya bukti foto** (`foto_project/Videowall`, 2 JPG siap + 3 DNG) — layak ditargetkan sebagai keyword |
+| **Running text** | ❌ **TIDAK ADA** (dihapus 2026-12-22 atas instruksi pemilik) | Jangan diklaim di copy, jangan dibuat halamannya, jangan ditargetkan sebagai keyword. Langkah penghapusan: `05-KOREKSI-RUNNING-TEXT.md` |
 | **Sewa / rental videotron** | ❌ **TIDAK ADA** | Kata "sewa/rental" = negatif di iklan; jangan dibuat halamannya |
 
 Brand: "Videotron Bandung - Teman Kita", bagian dari Temankita (`https://temankita.id/`). NAP dan nama entitas harus identik di situs, schema, dan Google Business Profile.

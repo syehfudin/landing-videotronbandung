@@ -1,0 +1,13 @@
+﻿=== W1 acceptance (lokal) ===
+  video-wall-01-1200.webp          53806 B
+  video-wall-01-1600.webp          91004 B
+  video-wall-01-600.webp           17992 B
+  video-wall-01-og.jpg             81541 B
+  video-wall-02-1200.webp          34052 B
+  video-wall-02-1600.webp          51854 B
+  video-wall-02-600.webp           12218 B
+  video-wall-02-og.jpg             61385 B
+nama bersih: 0 pelanggaran
+>250KB: 0 file
+og-videowall.jpg: 81541 B
+EXIF: lihat W1-exif.txt

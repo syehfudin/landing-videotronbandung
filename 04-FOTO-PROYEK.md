@@ -26,7 +26,8 @@ Tujuan: mengubah 27 foto mentah menjadi **(a) bukti E-E-A-T di `/proyek`**, **(b
 | Kolase auditorium | root | 1 | 2880×2880 | **Bagus** — sumber panel + sosial |
 | Kolase event | root | 1 | 2046×1034 | **Jangan untuk situs** |
 | Kolase instalasi (lama) | root | 1 | 2160×3240 | Sosial saja |
-| **Total** | | **31** | | |
+| **Video wall** | `Videowall` | 5 | 4032×2268 (2 JPG) · 3 **DNG/RAW** | 2 JPG siap; 3 DNG butuh ekspor |
+| **Total** | | **36** | | |
 
 **5 proyek nyata** → syarat minimal B8 (≥3 studi kasus) **terpenuhi dari sisi jumlah**.
 
@@ -75,10 +76,11 @@ Kolase menutup kebutuhan **instalasi indoor** dan sebagian **/tentang**. Yang be
 |---|---|---|---|
 | 1 | Close-up **modul / power supply / receiver card** sedang dicek atau diganti (tangan teknisi terlihat) | OG + hero `/service-videotron-bandung` | landscape ≥1600×900, terang, tanpa wajah jelas |
 | 2 | Teknisi **membersihkan panel / kipas** atau memegang alat ukur | OG + hero `/layanan/maintenance-videotron` | landscape ≥1600×900 |
-| 3 | **Running text** terpasang (masjid, toko, kantor) menyala | OG `/pengadaan-videotron` + H3 running text | landscape ≥1600×900 |
-| 4 | **Video wall** di ruang rapat / lobby (bezel rapi) | OG `/layanan/instalasi-videotron` (varian wall display) | landscape ≥1600×900 |
+| 3 | ~~Running text~~ | — | **DIBATALKAN 2026-12-22** — layanan running text tidak ada (`05`) |
+| 4 | ~~Video wall~~ | — | ✅ **SELESAI** — `foto_project/Videowall` (2 JPG 4032×2268) |
 | 5 | **Tim/teknisi di lokasi kerja** (bukan pose, sedang bekerja) | OG `/tentang` + `/kontak` | landscape ≥1600×900, wajah boleh blur |
 | 6 | Foto **"sebelum"** untuk 1–2 proyek yang sudah ada | Klaim before/after di studi kasus | sama sudut dengan foto "sesudah" |
+| 7 | Ekspor **JPEG** dari 3 file `.dng` di `Videowall` | Galeri video wall | JPEG kualitas asli, ≥2000 px lebar |
 
 Catatan: 5 dari 6 foto di atas **tidak butuh proyek baru** — cukup diambil saat kunjungan service/maintenance berikutnya. Itu jalur termurah untuk melengkapi OG per topik.
 
@@ -220,7 +222,7 @@ Aturan: maksimal **1.000 gambar per sitemap**, hanya gambar yang benar-benar tam
 
 ### 5.3 Peran image search
 
-Query gambar yang realistis dimenangkan: `videotron indoor`, `videotron lobby kantor`, `running text masjid`, `videotron outdoor bandung`. Ini kanal tambahan bersifat **pelengkap**, bukan pengganti pencarian web. Jangan mengukur keberhasilan dari image search saja.
+Query gambar yang realistis dimenangkan: `videotron indoor`, `videotron lobby kantor`, `video wall kantor`, `videotron outdoor bandung`. Ini kanal tambahan bersifat **pelengkap**, bukan pengganti pencarian web. Jangan mengukur keberhasilan dari image search saja.
 
 ---
 

@@ -1,4 +1,4 @@
-# 02 — SPESIFIKASI HALAMAN (Task B)
+﻿# 02 — SPESIFIKASI HALAMAN (Task B)
 
 Executor: `infrabot`. Copy di bawah sudah disetujui dari sisi marketing — **pakai apa adanya**, jangan diparafrase tanpa persetujuan. Placeholder `<...>` wajib menunggu input pemilik (`00` §7).
 
@@ -38,7 +38,7 @@ Satu keyword utama = satu halaman. Kalau dua halaman menargetkan keyword yang sa
 | `/sparepart` + SKU | sparepart videotron, modul videotron p3/p4/p5, power supply videotron | transaksional nasional | kata "Bandung" di title/meta produk |
 | `/pengadaan-videotron` | pengadaan videotron, vendor videotron instansi | B2B/proyek | service, jual eceran |
 | `/layanan/maintenance-videotron` | maintenance videotron, kontrak service videotron | recurring | service perbaikan darurat (itu B1) |
-| `/layanan/instalasi-videotron` | jasa instalasi videotron bandung | komersial lokal | maintenance, pengadaan |
+| `/layanan/instalasi-videotron` | jasa instalasi videotron bandung, jasa pasang video wall | komersial lokal | maintenance, pengadaan, head term `video wall` (didominasi "video wallpaper") |
 | `/layanan/konsultasi-videotron` | konsultasi videotron, RAB videotron | lead gen | harga (itu B7) |
 | `/harga-videotron-bandung` | harga videotron bandung, biaya videotron per m2 | komersial riset | harga sparepart (itu B2) |
 | `/proyek` | proyek videotron bandung, portofolio videotron | bukti/E-E-A-T | layanan |
@@ -49,7 +49,9 @@ Satu keyword utama = satu halaman. Kalau dua halaman menargetkan keyword yang sa
 
 **Klaim gratis di homepage:** "Konsultasi Gratis", "survei lokasi gratis", dan "diagnosa awal tanpa biaya" sudah tayang dan termasuk klaim biaya (`00` §6.2). Wajib dikonfirmasi pemilik. Jika tidak bisa dijamin, ganti jadi "Konsultasi via WhatsApp" / "diagnosa awal sebelum penawaran" — versi ini tetap kuat tanpa risiko klaim.
 
-**Keyword tanpa pemilik halaman (belum dibuat, jangan dipaksakan):** `running text bandung`, `wall display bandung`, `jual videotron bandung`. Untuk sekarang: jadikan H2 + paragraf di `/pengadaan-videotron` (running text, wall display) dan di `/harga-videotron-bandung` (jual unit). Buat halaman sendiri hanya jika sudah ada ≥1 proyek nyata sebagai bukti.
+**Keyword tanpa pemilik halaman (belum dibuat, jangan dipaksakan):** `video wall bandung`, `jasa video wall bandung`, `jual videotron bandung`. Video wall **sudah punya bukti foto** (2 JPG dari `foto_project/Videowall`), jadi boleh ditargetkan sebagai H2 di `/pengadaan-videotron` dan `/layanan/instalasi-videotron` sejak sekarang. `jual videotron bandung` tetap di `/harga-videotron-bandung`. Buat halaman sendiri hanya jika sudah ada ≥1 proyek dengan izin + lokasi jelas.
+
+**Running text: DIHAPUS 2026-12-22.** Layanan tidak tersedia (`00` §2). Jangan dibuat halaman, jangan dipakai di title/meta/H2 mana pun. Detail: `05-KOREKSI-RUNNING-TEXT.md`.
 
 ---
 
@@ -127,7 +129,7 @@ Sampai `/harga-videotron-bandung` indexable, footer hanya memuat: `Service` · `
 - **Title:** `Pengadaan Videotron untuk Instansi & Perusahaan`
 - **Meta:** `Pengadaan, instalasi, dan maintenance LED videotron untuk kantor, sekolah, masjid, mall. Konsultasi spesifikasi & penawaran resmi.`
 - **H1:** `Pengadaan Videotron: Instalasi, Sparepart, dan Maintenance`
-- **Struktur:** hero (CTA `Minta Penawaran`) → lingkup (pengadaan unit, struktur, instalasi, pelatihan operator) → jenis layar (indoor/outdoor/semi-outdoor, wall display, running text) — **jadikan `running text` dan `wall display` sebagai H3 mandiri dengan 100–150 kata + 1 foto** agar menangkap keyword yang belum punya halaman → alur pengadaan 5 langkah (kebutuhan → survei → spesifikasi & RAB → penawaran → instalasi & serah terima) → dokumen yang kami siapkan `<!-- TODO(IN-4) -->` → proyek (link `/proyek`) → FAQ 5 → CTA form penawaran + WA.
+- **Struktur:** hero (CTA `Minta Penawaran`) → lingkup (pengadaan unit, struktur, instalasi, pelatihan operator) → jenis layar (indoor/outdoor/semi-outdoor, **video wall / wall display**) — jadikan `video wall` sebagai H3 mandiri 100–150 kata + 2 foto proyek (lihat `05` §4) agar menangkap keyword `video wall bandung` yang kini punya bukti. **Running text dihapus** — jangan ditulis → alur pengadaan 5 langkah (kebutuhan → survei → spesifikasi & RAB → penawaran → instalasi & serah terima) → dokumen yang kami siapkan `<!-- TODO(IN-4) -->` → proyek (link `/proyek`) → FAQ 5 → CTA form penawaran + WA.
 - **Catatan klaim:** kata "penawaran resmi" di meta hanya boleh tayang setelah entitas legal terkonfirmasi (IN-3). Sebelum itu pakai "penawaran tertulis".
 - **Schema:** `Service` + `FAQPage` + `BreadcrumbList`.
 - **Link masuk:** `/`, `/layanan/instalasi-videotron`, `/harga-videotron-bandung`, `/proyek`.
@@ -148,7 +150,7 @@ Sampai `/harga-videotron-bandung` indexable, footer hanya memuat: `Service` · `
 **Title:** `Jasa Instalasi Videotron Bandung | Indoor & Outdoor`
 **H1:** `Jasa Instalasi Videotron Bandung`
 **Meta:** `Survei lokasi, desain struktur, instalasi panel, wiring, dan commissioning LED videotron indoor/outdoor di Bandung & Jawa Barat.`
-**Struktur:** hero → lingkup pekerjaan (6 item) → tahapan (survei → desain → instalasi → commissioning → serah terima + pelatihan) → struktur & keamanan → **galeri 3 foto proyek nyata** (Pasteur, Sudirman, Lembang — lihat `04-FOTO-PROYEK.md` F5; setiap foto `width`/`height` + alt lokasi, `loading="lazy"`) + link "lihat semua proyek" ke `/proyek` → FAQ 4 → CTA `Minta Survei Lokasi`.
+**Struktur:** hero → lingkup pekerjaan (6 item) → tahapan (survei → desain → instalasi → commissioning → serah terima + pelatihan) → struktur & keamanan → **H2 `Video wall / wall display`** (2 foto dari `foto_project/Videowall` + 120–180 kata: penataan bezel, sumber sinyal, commissioning) → **galeri 3 foto proyek LED** (Pasteur, Sudirman, Lembang — lihat `04-FOTO-PROYEK.md` F5; setiap foto `width`/`height` + alt lokasi, `loading="lazy"`) + link "lihat semua proyek" ke `/proyek` (`<!-- TODO(F2) -->` bila hub belum ada) → FAQ 4 → CTA `Minta Survei Lokasi`.
 **Schema:** `Service` + `FAQPage` + `BreadcrumbList`.
 **Catatan:** halaman ini **tidak** menargetkan "maintenance" atau "pengadaan" — cukup 1 link kontekstual ke masing-masing.
 
@@ -322,7 +324,7 @@ Setiap halaman selesai = update `status.md` + screenshot mobile 360px & desktop 
 | 5 | Ditambah **kebijakan noindex & footer** | B7 dan B8 berstatus noindex tapi tetap dijanjikan masuk footer → link keluar terbuang |
 | 6 | B1 **menyerap intent troubleshooting** + keyword ditambah | `00` §2 menyebut troubleshooting butuh halaman sendiri; membuat halaman terpisah akan kanibalisasi B1 |
 | 7 | Klaim "**gratis**"/"tanpa biaya" di B1, B7 diberi `<!-- CONFIRM -->` | Guardrail `00` §6.1–6.2: klaim biaya tidak boleh dikarang |
-| 8 | B3 diberi H3 `running text` & `wall display`; B7 diberi H2 "beli videotron" | Keyword ini sudah disebut di homepage tapi tidak punya pemilik halaman |
+| 8 | B3 diberi H3 `wall display`/`video wall`; B7 diberi H2 "beli videotron" | Keyword ini sudah disebut di homepage tapi tidak punya pemilik halaman. `running text` dibatalkan 2026-12-22 (layanan tidak ada) |
 | 9 | `FAQPage` schema ditambahkan ke B3, B4, B5, B6 | Halaman punya blok FAQ tapi schema tidak memuat `FAQPage` → peluang rich result hilang |
 | 10 | B8, B9, B10 dilengkapi **meta description**, **H1**, dan schema hub (`CollectionPage`/`ItemList`, `areaServed`, `@id` bersama) | Spesifikasi lama tidak punya meta untuk B8/B9/B10 → title/meta tidak bisa lolos gate `00` §5 |
 | 11 | B11 dilengkapi hub `/blog`, slug artikel, title/meta artikel, `BlogPosting` + aturan penulis | Tanpa penulis & schema, artikel tidak layak index untuk topik teknis (E-E-A-T) |

@@ -1,0 +1,7 @@
+﻿=== O2 acceptance (live) ===
+id operasional-konten = 1  (target 1)
+H2 = 8  H1 = 1
+H2 text = Operasional konten &amp; playlist
+CTA data-cta/service/location = 1
+klaim terlarang = 0
+anchor tujuan dari homepage = ada

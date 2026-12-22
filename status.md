@@ -89,6 +89,18 @@ Aset siap pakai: `site/assets/proyek/{bandung-pasteur,bandung-kodiklat,bandung-s
 
 Catatan tambahan: `video-wall-01-og.jpg` tetap tersimpan di `site/assets/proyek/video-wall/` (sesuai `05` §4); `og-videowall.jpg` adalah salinan crop yang dipakai halaman. Galeri H3 "Wall display" di `/pengadaan-videotron` belum diisi foto (di luar W1–W3) — siap memakai `video-wall-02-1200.webp` bila diminta.
 
+## Operasional konten `07-OPERASIONAL-KONTEN.md` (O1–O5) — commit `16bba60`
+
+| Task | Status | Bukti | Catatan |
+|---|---|---|---|
+| O1 kartu homepage | **DONE** | `evidence/O1-verify.txt` | Kartu `Controller & Playlist` → **`Operasional Konten & Playlist`** (copy §2.1 apa adanya), link ke `/layanan/maintenance-videotron#operasional-konten`. Live: 1 kemunculan, 0 "Controller & Playlist", 0 klaim terlarang, kartu tetap 6 |
+| O2 H2 + anchor maintenance | **DONE** | `evidence/O2-verify.txt` | `<h2 id="operasional-konten">` + paragraf + 4 bullet + CTA `wa/maintenance/mid`, ditempatkan setelah "Apa yang dicek" sebelum "Pilihan paket". Live: id=1, H2=8, H1=1 |
+| O3 baris lingkup pengadaan | **DONE** | `evidence/O3-verify.txt` | 1 baris `<li>Operasional konten: …</li>` di dalam section lingkup (bukan section baru). Live: 1, tanpa klaim terlarang |
+| O4 paragraf pembeda control-system | **BLOCKED (per instruksi)** | — | Menunggu perintah; prasyarat "setelah S3 live" **sudah terpenuhi** (`/sparepart/control-system` live), jadi siap dikerjakan kapan diminta |
+| O5 artikel software operator | **BLOCKED** | — | Menunggu nama penulis nyata (sama dengan B11 D1) |
+
+Aturan yang dipatuhi: **tidak** membuat `/layanan/operasional-konten` (live = 404), **tidak** menulis "aman/cepat/teraman/tercepat/tanpa batas/cloud terbaik" di copy baru. Catatan: "jalur tercepat" pada `/kontak` adalah copy `02` B10 yang sudah ada sebelumnya, bukan bagian O1–O3.
+
 ## Blocker aktif
 
 **Akses (blocking seluruh Grup A, dari `discovery.md` §5)**
@@ -123,3 +135,4 @@ Catatan tambahan: `video-wall-01-og.jpg` tetap tersimpan di `site/assets/proyek/
 | 2026-12-22 | 04 F1b/F8/F5b/F6b/F4b | Paket sosial (auditorium+event) di seo/sosial, 3 panel auditorium diekstrak, foto service lapangan masuk galeri /service, OG v2 (service/tentang/area) tanpa menimpa, image sitemap 6 entri. File 8cd240ae (data klien) tidak diproses. Deploy 0c0c1c0 |
 | 2026-12-22 | 05 R1/W1-W3 | Running text dihapus total (14 → 0, 5 file; kartu diganti Sparepart), 8 aset video wall, og-videowall.jpg baru, H2 Video wall + galeri 2 foto, image sitemap 8 entri. 3 DNG BLOCKED. Deploy c1a9e87 |
 | 2026-12-22 | 06 B7/S1-S4/B8 | /harga-videotron-bandung (0 angka, indexable), /sparepart + /sparepart/videotron + /sparepart/control-system (CollectionPage+ItemList, tanpa Product/Offer), /proyek + 6 studi kasus (CreativeWork+ImageObject), navbar/footer 02 diseragamkan di 24 template, sitemap 21 URL/40 gambar. Deploy 683776b |
+| 2026-12-22 | 07 O1-O3 | Kartu homepage jadi Operasional Konten & Playlist, H2 id=operasional-konten di maintenance, 1 baris lingkup di pengadaan. Tanpa halaman baru, tanpa klaim aman/cepat. Deploy 16bba60 |

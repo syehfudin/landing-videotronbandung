@@ -1,0 +1,5 @@
+﻿=== O3 acceptance (live) ===
+baris lingkup operasional = 1  (target 1)
+klaim terlarang = 0
+section baru dibuat? = tidak (benar)
+/layanan/operasional-konten = 404

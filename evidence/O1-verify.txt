@@ -1,0 +1,7 @@
+﻿=== O1 acceptance (live) ===
+Operasional Konten = 1  (target >=1)
+Controller &amp; Playlist = 0  (target 0)
+klaim terlarang (teraman|tercepat|cloud terbaik) = 0  (target 0)
+kata 'aman'/'cepat'/'tanpa batas' di kartu operasional = 0
+kartu layanan homepage = 6
+link ke anchor operasional = 1

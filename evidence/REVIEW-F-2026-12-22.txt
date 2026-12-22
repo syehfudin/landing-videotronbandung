@@ -1,0 +1,33 @@
+﻿# REVIEW F - verifikasi GAP2/GAP3/D2b (commit fe7078e) - 2026-12-22 18:20 WIB
+
+## GAP2 CSP + Cloudflare beacon - LULUS
+  Header mentah: 639 char, tanpa backtick, tanpa backslash, tanpa newline (bug literal-backtick tidak berulang)
+  script-src  : 'self' + googletagmanager + google-analytics + static.cloudflareinsights.com
+  connect-src : ... + cloudflareinsights.com
+  form-action 'self' -> form /kontak (POST ke /kontak) tetap sah
+  Uji CDP: CSP violations = 0
+
+## GAP3 dropdown close - LULUS
+  main.js?v=20261222e (2.352 B) dipakai SEMUA halaman yang diuji (/, sparepart, kontak, blog)
+  Handler: Escape=ya, klik luar=ya, klik link=ya, fokus kembali ke summary=ya
+  CDP: buka->Escape open=false; buka->klik luar open=false
+  Struktur nav tidak berubah: details=1, summary=Layanan=1
+
+## D2b Lighthouse pasca-GTM - LULUS dengan catatan
+  beranda 96 / LCP 0.94 / CLS 0 / TBT 242
+  layanan 93 / LCP 2.02 / CLS 0 / TBT 290
+  sparepart 94 / LCP 2.03 / CLS 0 / TBT 264
+  proyek 96 / LCP 2.02 / CLS 0 / TBT 182
+  Catatan jujur dari infrabot: GTM + beacon tidak termuat di lingkungan uji (DNS host diblokir),
+  sehingga angka belum memasukkan ~100 KB skrip eksternal. LCP element tetap lokal, CLS 0.
+  -> Perlu satu kali ukur ulang di jaringan normal untuk angka final (bukan blocker).
+
+## Regresi - bersih
+  Title beranda tidak berubah. GTM loader + tracking.js ada di semua halaman yang diuji.
+  Cache-bust konsisten: gtm=v20261222a, main=v20261222e, tracking=v20261222a.
+
+## Sisa
+  GAP1 (P1): GA4 Event tags belum dibuat -> butuh akses container GTM (pemilik).
+  Blocker pemilik: GSC/Bing, HSTS preload, nama penulis artikel, IN-1/2/3/6/7.
+  Lingkungan uji vm-landing tidak punya egress ke domain analytics -> validasi analytics
+  end-to-end harus dari jaringan normal/pemilik, bukan dari host itu.

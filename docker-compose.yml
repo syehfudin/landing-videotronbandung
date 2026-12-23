@@ -5,6 +5,17 @@ services:
     image: local/nginx-unprivileged:1.29-hardened
     container_name: landing-videotronbandung-web
     restart: unless-stopped
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 128m
+    pids_limit: 128
+    tmpfs:
+      - /var/cache/nginx:rw,noexec,nosuid,size=32m
+      - /var/run:rw,noexec,nosuid,size=8m
+      - /tmp:rw,noexec,nosuid,size=8m
     ports:
       - "${HTTP_PORT:-8091}:8080"
     volumes:

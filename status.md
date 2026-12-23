@@ -6,7 +6,7 @@ Diperbarui oleh `infrabot` setiap task selesai. Jangan hapus baris; ubah status 
 
 | Item | Nilai | Dicek |
 |---|---|---|
-| Commit ter-deploy (`vm-landing`) | `3bd3647` | 2026-12-22 18:11 WIB |
+| Commit ter-deploy (`vm-landing`) | `8f26a8f` | 2026-12-23 14:05 WIB |
 | URL 200 dari `urls.txt` | **21 / 21** | 2026-12-22 13:29 WIB |
 | Sitemap | **21 URL · 43 gambar** | 2026-12-22 13:37 WIB |
 | Footer identik | 1 hash (24 template) | 2026-12-22 13:29 WIB |
@@ -146,6 +146,7 @@ Belum dikerjakan (di luar batch ini): N4 (aria-expanded), N5 lanjutan/verifikasi
 | Panel mobile scroll | **DONE** | `evidence/nav-open-360x740.png` | `.nav__links{max-height:calc(100vh - 68px);overflow-y:auto}` di `extra.css`; panel terbuka 360×740 menampilkan semua item + WhatsApp tanpa terpotong |
 | Temankita pola sama | **DONE** | `evidence/temankita-nav-*.png` + `NAV-OPSI-A.txt` | `Layanan ▾` (6 layanan) · Area Layanan · Tentang · Kontak · WhatsApp; max-height panel ditambahkan; CSS `?v=20261222b`. Commit `5a8bd69` (repo `landing-temankita`) |
 | Fix huruf anomali /kontak | **DONE** | `evidence/KONTAK-FIX.txt`, `kontak-top-1280.png` (sebelum), `kontak-top-1280-fixed.png` (sesudah) | Teks literal `` `n `` di `<head>` bocor ke `<body>` dan tampil di atas header; dihapus. Text node pertama kini "Layanan". Commit `2efb23a` |
+| Favicon PNG (dua situs) | **DONE** | `evidence/Favicon-setup.txt` | `favicon.png` (Teman Kita cube) → turunan 32/180/192; semua halaman memakai `rel="icon"` ×3 + `apple-touch-icon`, **0 data-URI** (videotron 24 template, temankita 11). Live 200 `image/png`. Versi hash `?v=` mengikuti pola cache-bust. Commit `8f26a8f` / temankita `4ac47b1` |
 | Verifikasi screenshot | **DONE** | `nav-1024/1280/1440/360x740.png`, `nav-dropdown-1280.png`, `nav-open-360x740.png`, `temankita-nav-*` (6) | Diambil via Chrome CDP + `Emulation.setDeviceMetricsOverride` (Chrome headless biasa mengunci lebar ≥500 px) |
 
 Tidak diubah: title/meta/H1 (title home & H1 diverifikasi sama), breadcrumb, footer (1 hash, 11 link), dan task DONE sebelumnya.
@@ -210,3 +211,4 @@ Tidak diubah: title/meta/H1, footer, struktur navbar (Layanan▾ + 5 tautan + WA
 | 2026-12-22 | Nav Opsi A | Videotron: 5 layanan ke details + Sparepart/Harga/Proyek/Area/Kontak + WA (Blog ke footer), panel mobile max-height, CSS v=d. Temankita: max-height panel, CSS v=b. Screenshot 4 ukuran ×2 situs + dropdown/mobile-open. c1f651e / 5a8bd69 |
 | 2026-12-22 | Fix kontak | Hapus literal backtick-n yang bocor ke body (huruf di atas header). Verifikasi CDP text-node + screenshot. Deploy 2efb23a |
 | 2026-12-22 | REVIEW-E | GAP2 CSP izinkan cloudflareinsights (0 violation), GAP3 dropdown tutup Escape/klik luar (main.js v=e), GAP4 Lighthouse mobile 360 LCP 0,94-2,03 s CLS 0. GAP1 diserahkan ke pemilik. 0ff5281 / 3bd3647 |
+| 2026-12-23 | Favicon | favicon.png (182×181) → 32/180/192 + apple-touch di videotron (24) & temankita (11); 0 data-URI; live 200 image/png. Rebase lokal di atas 3 commit keamanan pemilik. 8f26a8f / 4ac47b1 |

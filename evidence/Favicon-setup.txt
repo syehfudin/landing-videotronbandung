@@ -18,3 +18,10 @@ TEMANKITA (commit 4ac47b1)
   halaman: rel=icon 3, apple-touch-icon 1; data-URI icon = 0 (11 template)
 
 Versi hash: 32=cac72057 180=7f84946d 192=bfbf5fe0 big=d67a96e2
+
+=== SINKRONISASI REPO (2026-12-23) ===
+Lokal : HEAD b700a92 (root favicon.png + site/assets/favicon*.png) - clean, == origin
+Origin: b700a92
+Host  : ~/SourceCode/landing-videotronbandung HEAD b700a92 (root 9.929 B + aset 2.217/27.964/36.749/9.929 B)
+Temankita lokal/origin/host: 4ac47b1 (4 aset favicon, clean)
+Catatan: favicon.png di root repo = berkas sumber (identik byte dengan site/assets/favicon.png); nginx hanya menyajikan site/.

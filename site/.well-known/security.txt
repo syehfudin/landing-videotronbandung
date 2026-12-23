@@ -1,0 +1,5 @@
+Contact: mailto:temankita.bisnis@gmail.com
+Contact: https://wa.me/6281910216679
+Expires: 2027-12-31T00:00:00.000Z
+Preferred-Languages: id, en
+Canonical: https://videotronbandung.com/.well-known/security.txt

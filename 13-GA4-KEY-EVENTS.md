@@ -1,0 +1,88 @@
+# 13 — MENANDAI KEY EVENT DI GA4
+
+| Field | Isi |
+|---|---|
+| Untuk | Pemilik (tindakan di UI GA4) |
+| Tanggal | 2026-12-28 |
+| Prasyarat | 4 tag GA4 Event sudah **dipublish** di container `GTM-P62TP63W` |
+| Tujuan | `wa_click`, `call_click`, `wa_form_submit` dihitung sebagai konversi, bukan sekadar event |
+
+---
+
+## 1. Aturan yang menentukan urutan
+
+| Aturan | Konsekuensi |
+|---|---|
+| **Key event TIDAK berlaku surut** | Event yang terjadi sebelum penandaan tidak dihitung konversi. Tandai **sebelum** trafik masuk |
+| Nama harus **persis** | `wa_click`, bukan `WA_Click` atau `wa click`. GA4 membedakan huruf besar/kecil |
+| Event harus benar-benar terkirim oleh tag | `dataLayer.push` saja tidak membuat event GA4. Tanpa tag, tidak ada yang bisa ditandai |
+| Maksimum 30 key event per properti | Jangan tandai `page_view`, `scroll`, `session_start` |
+| Per properti, bukan per stream | `G-6R2DBWWRXK` punya satu daftar key event |
+
+---
+
+## 2. Cara A — buat key event dari nol (dipakai sekarang)
+
+Cara ini bekerja **walau event belum pernah terkirim**. Karena keempat event baru akan dibuat, pakai cara ini lebih dulu.
+
+1. GA4 → **Admin** (ikon gerigi kiri bawah).
+2. Kolom **Data display** → **Key events**.
+   (Di UI lama bernama **Conversions**.)
+3. Klik **New key event** (tombol biru kanan atas).
+4. Isi **Event name** persis: `wa_click` → **Save**.
+5. Ulangi untuk: `call_click`, lalu **`wa_form_submit`**.
+6. Opsional: `wa_sparepart` — hanya jika inquiry sparepart ingin diukur sebagai konversi terpisah.
+
+Hasil: tiga baris di tabel Key events dengan status aktif. Event belum muncul di laporan sampai tag mengirimkannya.
+
+> **Jangan** membuat key event bernama `form_submit`. Nama itu dipakai enhanced measurement GA4. Gunakan `wa_form_submit` sesuai spesifikasi tag.
+
+---
+
+## 3. Cara B — tandai dari daftar event (setelah data masuk)
+
+Dipakai untuk memverifikasi, atau menandai event yang sudah mengalir.
+
+1. GA4 → **Admin → Data display → Events**.
+2. Tabel menampilkan event 28 hari terakhir. Cari `wa_click`.
+3. Pada kolom kanan, aktifkan toggle **Mark as key event**.
+4. Ulangi untuk `call_click` dan `wa_form_submit`.
+
+Kalau event belum muncul di tabel ini, berarti tag belum dipublish atau belum ada yang menekan CTA — bukan masalah penandaan.
+
+---
+
+## 4. Verifikasi
+
+| Kapan | Di mana | Yang harus terlihat |
+|---|---|---|
+| Segera setelah klik CTA | **Admin → DebugView** | event `wa_click` dengan badge **Key event**, parameter `cta_service`, `cta_location`, `page_path` |
+| < 30 detik | **Reports → Realtime** | `wa_click` muncul di kartu "Event count by Event name" (tanpa badge konversi) |
+| 24–48 jam | **Reports → Engagement → Events** | kolom **Key events** terisi untuk ketiga event |
+| 24–48 jam | **Reports → Acquisition** | baris "Key events" pada laporan trafik |
+
+Realtime **tidak** menampilkan status key event — itu sebabnya DebugView dipakai untuk verifikasi tanda konversi.
+
+---
+
+## 5. Kesalahan yang paling sering terjadi
+
+| Kesalahan | Akibat | Pencegahan |
+|---|---|---|
+| Menandai `form_submit` (bukan `wa_form_submit`) | Konversi tercampur dengan event otomatis enhanced measurement | Pakai nama sesuai §2 |
+| Menandai setelah 2 minggu trafik | Konversi 2 minggu itu hilang dari laporan (tidak surut) | Tandai sekarang, sebelum tag aktif |
+| Salah properti | Key event muncul di properti lain | Pastikan properti `videotronbandung.com` / `G-6R2DBWWRXK` |
+| Typo/spasi | Key event tidak pernah cocok dengan event | Copy-paste nama dari GTM |
+| Menandai `wa_sparepart` sebagai konversi utama | Funnel sparepart dan funnel jasa tercampur dalam satu angka | Tandai hanya jika ingin diukur terpisah |
+| Mengira key event = tujuan iklan | Belum tentu | Untuk Google Ads, key event harus di-*import* di sisi Ads |
+
+---
+
+## 6. Setelah ketiganya ditandai
+
+1. Buka `/`, klik CTA WhatsApp di hero → DebugView menampilkan `wa_click` **bertanda Key event**.
+2. Buka `/kontak`, submit form → `wa_form_submit` (bukan `form_submit`).
+3. Klik nomor telepon → `call_click`.
+4. Buka `/sparepart/videotron`, klik CTA → `wa_sparepart` + parameter `sku`.
+
+Kalau keempatnya muncul dengan parameter lengkap, pengukuran konversi selesai dan laporan funnel bisa dibuat.

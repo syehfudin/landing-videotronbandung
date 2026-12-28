@@ -26,3 +26,14 @@
 ## Catatan verifikasi
   googletagmanager.com tidak bisa di-resolve dari workstation ini (0.0.0.0),
   sehingga Preview/Realtime TIDAK bisa dibuktikan dari sini. Harus dari jaringan normal/pemilik.
+
+=== UPDATE 14:33 WIB — G1b CLOSED ===
+  GTM-N2G3BBMV di 8 halaman uji = 0 (sebelumnya 2 per halaman)
+  GTM-P62TP63W per halaman = 2 (komentar + iframe noscript)
+  noscript  : ns.html?id=GTM-P62TP63W  (benar)
+  komentar  : <!-- Consent Mode v2 + GTM (GTM-P62TP63W) -->
+  loader    : 1.611 B, ID P62TP63W, consent denied + wait_for_update + tkConsent utuh
+  regresi   : title sama, H1=1, main=1, data-cta=5, tracking.js=1, inline gtm=0
+  G2/G3     : security.txt 200, favicon.ico 200 (masih)
+  -> Sisi kode G1/G2/G3 SELESAI. Publish container & aliran data tidak dapat
+     dibuktikan dari workstation ini (DNS googletagmanager 0.0.0.0).

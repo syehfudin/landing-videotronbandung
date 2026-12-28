@@ -86,3 +86,49 @@ Realtime **tidak** menampilkan status key event — itu sebabnya DebugView dipak
 4. Buka `/sparepart/videotron`, klik CTA → `wa_sparepart` + parameter `sku`.
 
 Kalau keempatnya muncul dengan parameter lengkap, pengukuran konversi selesai dan laporan funnel bisa dibuat.
+
+---
+
+## 7. JANGAN pakai menu "Create an event"
+
+Screenshot pemilik (28 Des) menunjukkan dialog **Admin → Events → Create an event** dengan:
+
+- Event name: `wa_click`
+- "Create without code" → trigger: `page_view` + `URL contains` (kosong, error)
+
+**Ini bukan tempat menandai key event.** Dialog itu untuk **menurunkan event baru dari event yang sudah ada**. Kalau dilanjutkan, hasilnya:
+
+> Setiap `page_view` yang cocok dengan URL tersebut akan **disintesis menjadi `wa_click`** — konversi palsu, dan angkanya akan tampak bagus tanpa satu pun orang menghubungi Anda.
+
+Toggle "Mark as key event" di dialog itu berlaku untuk event **baru** yang sedang dibuat, bukan untuk event yang dikirim GTM.
+
+### Perbedaan dua menu
+
+| Menu | Fungsi | Dipakai untuk kasus ini? |
+|---|---|---|
+| Admin → **Events** → **Create an event** | Membuat event turunan dari event lain (mis. `page_view` + URL mengandung `/harga` → `view_harga`) | ❌ **Tidak** |
+| Admin → **Key events** → **New key event** | Mendaftarkan nama event sebagai konversi, tanpa syarat trigger | ✅ **Ya** |
+
+Pembagian tugasnya: **GTM yang membuat event**, **GA4 hanya menandainya sebagai konversi**. GA4 tidak perlu tahu dari mana event berasal.
+
+### Langkah yang benar
+
+1. Klik **Cancel** / **X** pada dialog "Create an event". Jangan isi URL.
+2. GA4 → **Admin** (gerigi kiri bawah).
+3. Kolom **Data display** → klik **Key events**.
+   (UI lama: **Conversions**.)
+4. Klik **New key event** (kanan atas). Dialognya hanya berisi satu kolom nama.
+5. Isi `wa_click` → **Create/Save**.
+6. Ulangi untuk `call_click` dan `wa_form_submit`.
+
+Kalau tombol **New key event** tidak ada di properti Anda: tunggu event pertama masuk (setelah 4 tag GTM dipublish), lalu GA4 → **Admin → Events** → cari `wa_click` di tabel → aktifkan toggle **Mark as key event** pada barisnya.
+
+### Tanda Anda sudah benar
+
+| Layar | Yang terlihat kalau benar |
+|---|---|
+| Key events | 3 baris: `wa_click`, `call_click`, `wa_form_submit` |
+| Dialog New key event | hanya 1 kolom nama — **tidak ada** pilihan trigger/URL |
+| DebugView setelah tag live | event + badge **Key event** |
+
+Kalau dialog yang muncul masih menampilkan "Choose how to create an event", berarti Anda masih di menu **Events**, bukan **Key events**.

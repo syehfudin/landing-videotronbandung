@@ -132,3 +132,33 @@ Kalau tombol **New key event** tidak ada di properti Anda: tunggu event pertama 
 | DebugView setelah tag live | event + badge **Key event** |
 
 Kalau dialog yang muncul masih menampilkan "Choose how to create an event", berarti Anda masih di menu **Events**, bukan **Key events**.
+
+---
+
+## 8. Kalau menu "Key events" tidak muncul di Data display
+
+Screenshot 28 Des: properti "Videotron Bandung", panel **Data display** berisi Events, Network settings, Audiences, Annotations, Comparisons, Segments, Custom definitions, Channel groups, Reporting identity, DebugView — **tanpa Key events / Conversions**.
+
+Penyebab yang mungkin, berurutan:
+
+| # | Kemungkinan | Cara memastikan | Solusi |
+|---|---|---|---|
+| 1 | Panel terpotong / urutan menu berbeda antar-versi UI | Scroll panel Data display sampai bawah | Cari baris **Key events** (UI baru) atau **Conversions** (UI lama) |
+| 2 | Menu tidak ada di kolom kiri karena layout baru | **Pakai kotak pencarian di atas** (yang bertuliskan `Try searching "Data Streams"`) → ketik `key events` | Klik hasil "Key events" — ini melewati perbedaan layout |
+| 3 | Role akun kurang | Admin → **Property access management** → lihat role Anda | Perlu **Administrator** atau **Editor**. Viewer/Analyst tidak melihat menu ini |
+| 4 | Event belum pernah diterima | Admin → **Events** → tabel kosong untuk `wa_click` | Publish 4 tag GTM dulu, picu satu event, lalu tandai dari tabel Events |
+
+### Jalur alternatif yang selalu tersedia: lewat tabel Events
+
+Setelah 4 tag GTM dipublish dan minimal satu CTA diklik:
+
+1. Admin → **Data display → Events**
+2. Cari baris `wa_click` (event 28 hari terakhir)
+3. Pada baris tersebut, aktifkan toggle **Mark as key event**
+4. Ulangi `call_click` dan `wa_form_submit`
+
+Konsekuensi: konversi sebelum penandaan tidak dihitung (key event tidak surut). Karena itu jalur ini hanya dipakai bila menu Key events benar-benar tidak bisa diakses.
+
+### Jalur terakhir: API Admin GA4
+
+Bila UI tetap tidak menyediakan, key event bisa dibuat lewat **Google Analytics Admin API** (`properties.keyEvents.create`) memakai service account yang sudah direncanakan di `11-AKSES-DATA.md`. Ini pekerjaan `infrabot`, bukan klik manual.

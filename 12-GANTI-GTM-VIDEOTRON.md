@@ -148,3 +148,37 @@ Lalu dari **jaringan normal** (bukan workstation ini, bukan vm-landing):
 | Tag lama tidak dimigrasi → page_view mati | §4: export → import → publish → baru ganti ID |
 | Dua container termuat | Jangan tempel snippet; hanya ubah ID di loader lokal |
 | Cache menyajikan loader lama | Bump `?v=20261228a` di semua template |
+
+---
+
+## 8. KLARIFIKASI 28 Des 14:12 — nama container vs Container ID
+
+Screenshot "Edit container" dari pemilik menunjukkan:
+
+| Field | Nilai | Arti |
+|---|---|---|
+| Container **name** | `GTM-N2G3BBMV` | **label bebas** yang diketik manusia, bukan ID |
+| Container **IDs** | `GTM-P62TP63W` (Allowed tags: All) | **ID sebenarnya** yang dipakai di `gtm.js?id=` |
+
+**Kesimpulan:**
+
+1. `GTM-P62TP63W` **valid** — format `GTM-P…` memang ada. Kekhawatiran di §5 selesai.
+2. Nama container sengaja/salah diisi dengan string yang mirip ID. Ini sumber kebingungan: situs memuat `?id=GTM-N2G3BBMV` (nama), bukan `GTM-P62TP63W` (ID).
+3. Artinya: **kemungkinan besar GTM belum pernah memuat container ini sama sekali.** Kalau sebuah string bukan Container ID, `gtm.js?id=…` tidak akan menjalankan tag apa pun.
+
+**Cara memastikan dalam 2 menit (dari jaringan normal):**
+
+1. GTM → **Preview** → masukkan `https://videotronbandung.com` → Connect.
+2. Kalau muncul "Container not found" / halaman tidak terhubung → terbukti ID yang dimuat salah.
+3. Buka DevTools → Network → cari `gtm.js?id=` → lihat string yang diminta.
+
+**Perbaikan (tetap 1 baris, §3):**
+
+```diff
+- })(window, document, 'script', 'dataLayer', 'GTM-N2G3BBMV');
++ })(window, document, 'script', 'dataLayer', 'GTM-P62TP63W');
+```
+
+**Higiene wajib:** ganti **Container name** menjadi `videotronbandung.com` agar nama tidak lagi menyerupai ID. Jangan beri nama container dengan format `GTM-…`.
+
+**Konsekuensi positif:** karena `temankita.id` tidak memakai GTM, properti GA4 `G-6R2DBWWRXK` kini hanya menerima trafik videotron. Peringatan "satu property dua domain" di `11-AKSES-DATA.md` §3 tidak berlaku lagi — tidak perlu filter hostname.

@@ -6,7 +6,7 @@ Diperbarui oleh `infrabot` setiap task selesai. Jangan hapus baris; ubah status 
 
 | Item | Nilai | Dicek |
 |---|---|---|
-| Commit ter-deploy (`vm-landing`) | `b700a92` | 2026-12-23 14:09 WIB |
+| Commit ter-deploy (`vm-landing`) | `351147b` | 2026-12-28 14:17 WIB |
 | URL 200 dari `urls.txt` | **21 / 21** | 2026-12-22 13:29 WIB |
 | Sitemap | **21 URL · 43 gambar** | 2026-12-22 13:37 WIB |
 | Footer identik | 1 hash (24 template) | 2026-12-22 13:29 WIB |
@@ -161,6 +161,12 @@ Tidak diubah: title/meta/H1 (title home & H1 diverifikasi sama), breadcrumb, foo
 | GAP 1 GA4 Event tags | **SERAHKAN PEMILIK** | `REVIEW-E` §GAP1 | Tag GTM **tidak disentuh**. Butuh akses container untuk 4 Custom Event trigger + 4 GA4 Event tag |
 
 Tidak diubah: title/meta/H1, footer, struktur navbar (Layanan▾ + 5 tautan + WA), dan GTM tag di UI.
+
+## Deploy GTM & nginx (G1–G3)
+
+| Task | Status | Bukti | Catatan |
+|---|---|---|---|
+| G1 container GTM | **DONE** | `evidence/G1-verify.txt` | Loader `12 §9` dipakai verbatim; `GTM-P62TP63W` = 1, `GTM-N2G3BBMV` = 0; `gtag(consent,default)` dipertahankan; `gtm.js?v=20261228a` di **24/24** template (404 ikut), 0 sisa v=20261222a, 0 inline. Commit `497c45e` + `351147b` (koreksi komentar header) |
 
 ## Blocker aktif
 

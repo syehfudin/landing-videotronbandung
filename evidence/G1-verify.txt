@@ -1,0 +1,22 @@
+﻿=== G1 verify — container GTM videotron -> GTM-P62TP63W ===
+waktu: 2026-12-28 14:17 WIB
+commit: 351147b (491c45e..351147b; 2 commit karena koreksi komentar header)
+
+--- acceptance (lokal) ---
+grep GTM-P62TP63W di site/assets/gtm.js = 1   (target 1)
+grep GTM-N2G3BBMV                        = 0   (target 0)
+gtag('consent','default',...)           = 1   (dipertahankan)
+referensi gtm.js?v=20261228a            = 24 / 24 template
+sisa gtm.js?v=20261222a                 = 0
+inline googletagmanager.com/gtm.js     = 0   (target 0)
+gtm.js di 404.html                     = 1
+
+--- verifikasi host (vm-landing) ---
+  HEAD 351147b | grep -c GTM-P62TP63W = 1 | grep -c GTM-N2G3BBMV = 0
+
+--- verifikasi edge (live) ---
+  /assets/gtm.js?v=20261228a -> P62TP63W=1 N2G3BBMV=0
+  homepage: gtm.js?v=20261228a=1 | inline=0
+
+Tidak dapat diuji dari host ini: request ke www.googletagmanager.com (DNS 0.0.0.0).
+Preview/Realtime GTM = tugas pemilik setelah deploy.

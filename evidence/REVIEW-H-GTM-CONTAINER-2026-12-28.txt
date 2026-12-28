@@ -1,0 +1,29 @@
+﻿# REVIEW H - verifikasi isi container GTM (payload gtm.js) - 2026-12-28 14:36 WIB
+
+## Koneksi
+  DNS googletagmanager.com = 172.217.194.97 / 142.251.157.11 (pulih)
+  gtm.js?id=GTM-P62TP63W  -> 200, 558.074 B
+  gtm.js?id=GTM-N2G3BBMV  -> 200, 558.116 B
+
+## Isi container GTM-P62TP63W (published)
+  containerId di payload : GTM-P62TP63W  -> container BENAR
+  instanceDestination    : G-6R2DBWWRXK  -> GA4 config ADA
+  tag_id                 : 17 entri
+  enhanced measurement   : page_view, scroll, outbound_click, site_search, video,
+                           file (download), FORM (__ccd_em_form) -> AKTIF
+  conversion_marking     : ada
+  vtp_eventName          : 0  -> TIDAK ADA satu pun GA4 Event tag
+
+## Isi container lama GTM-N2G3BBMV
+  instanceDestination : G-6R2DBWWRXK | 17 tag_id | vtp_eventName: 0
+  -> identik; container lama juga valid, tetapi sudah tidak dirujuk halaman/noscript
+
+## Konsekuensi
+  1. page_view TETAP mengalir (GA4 config ada) -> tidak ada kehilangan data karena ganti ID.
+  2. wa_click / call_click / form_submit / wa_sparepart BELUM ADA di GA4.
+     Event hanya sampai di dataLayer browser, tidak pernah dikirim.
+  3. RISIKO BENTROK: enhanced measurement 'Form interactions' mengirim event
+     bernama 'form_submit' otomatis. Event kustom juga akan bernama 'form_submit'
+     -> terhitung dua kali setelah tag dibuat.
+     Perbaikan: trigger tetap 'form_submit' (dataLayer), tetapi Event Name tag GA4
+     diubah menjadi 'wa_form_submit'. Tanpa mengubah kode situs.

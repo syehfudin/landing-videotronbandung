@@ -54,3 +54,28 @@ Langkah verifikasi yang harus dilakukan pemilik (dari browser normal):
   2. GA4 Realtime -> 1 active user dalam 30 detik
   3. Jika gtm.js 200 tapi tidak ada collect -> cek Triggering tag "Google tag"
      di GTM (harus Initialization - All Pages), lalu Publish
+
+=== AKAR MASALAH DITEMUKAN 15:15 WIB — Google Tag Gateway aktif tapi domain Pending ===
+Screenshot GTM: "Google tag gateway - Active - Your container is sending data through your first-party domain."
+  Container : videotronbandung (GTM-P62TP63W)
+  Domain    : videotronbandung.com  -> status PENDING ("Manage in Cloudflare")
+
+Uji endpoint gateway di domain (semua 404):
+  /g/collect 400? -> 404 | /_/g/collect 404 | /metrics 404 | /gtg/collect 404
+  /google-tag-gateway 404 | /gtag/js 404 | /g/gtm.js 404
+
+Artinya: tag mengirim hit ke endpoint first-party yang BELUM ADA di edge Cloudflare.
+  gtm.js tetap dimuat dari Google (loader lokal -> googletagmanager.com) -> tag fire ->
+  collect diarahkan ke videotronbandung.com/g/... -> 404 -> GA4 tidak menerima apa pun.
+Ini menjelaskan: "No data received from your website yet" dan Realtime 0.
+
+Catatan penting untuk diagnosis: selama GTG aktif, request 'collect' TIDAK menuju
+google-analytics.com, melainkan ke domain sendiri. Jadi mencari collect ke google-analytics
+akan selalu negatif dan menyesatkan.
+
+Dua jalan keluar:
+  A. Matikan GTG (cepat): GTM -> Admin -> Google tag gateway -> Configure -> Turn off
+     -> Submit/Publish. Tag kembali mengirim langsung ke google-analytics.com.
+  B. Selesaikan setup: klik "Manage in Cloudflare" -> ikuti langkah integrasi -> status
+     domain menjadi aktif -> endpoint /g/collect harus 200.
+Rekomendasi: A dulu (ukur hari ini), B nanti bila ingin first-party measurement.

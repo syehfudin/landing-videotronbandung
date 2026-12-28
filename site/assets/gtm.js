@@ -1,5 +1,5 @@
 /* Google Tag Manager + Consent Mode v2 (default denied).
-   Container khusus videotronbandung.com: GTM-P62TP63W.
+   Container khusus videotronbandung.com (ID di konstanta pemanggil di bawah).
    Dimuat sebagai file lokal (bukan inline) agar kompatibel dengan CSP script-src 'self'. */
 (function () {
   'use strict';

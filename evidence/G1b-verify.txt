@@ -1,0 +1,18 @@
+﻿=== G1b verify — sisa GTM-N2G3BBMV -> GTM-P62TP63W ===
+waktu: 2026-12-28 14:28 WIB
+commit: f22235c
+
+--- acceptance (lokal, site/ termasuk assets/*.js) ---
+grep GTM-N2G3BBMV di site/ = 0   (target 0)
+grep GTM-P62TP63W di site/ = 49   (target 24x2 + 1 loader = 49)
+  rincian: 48 di 24 template (komentar + iframe noscript) + 1 di site/assets/gtm.js
+referensi gtm.js?v=20261228a tetap = 24 / 24   (tidak ada bump ?v=, tidak ada aset berubah)
+
+--- host (vm-landing, HEAD f22235c) ---
+  greps: N2G3BBMV = 0 file | P62TP63W total = 49
+
+--- live ---
+  /            P62TP63W=2  N2G3BBMV=0  ns.html?id=GTM-P62TP63W=1
+  /kontak      P62TP63W=2  N2G3BBMV=0  ns.html?id=GTM-P62TP63W=1
+  halaman 404  (via URL tidak ada): P62TP63W=2  N2G3BBMV=0
+  halaman 404 (live, status 404): P62TP63W=2 N2G3BBMV=0

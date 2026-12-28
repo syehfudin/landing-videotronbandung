@@ -6,7 +6,7 @@ Diperbarui oleh `infrabot` setiap task selesai. Jangan hapus baris; ubah status 
 
 | Item | Nilai | Dicek |
 |---|---|---|
-| Commit ter-deploy (`vm-landing`) | `008a798` | 2026-12-28 14:20 WIB |
+| Commit ter-deploy (`vm-landing`) | `f22235c` | 2026-12-28 14:28 WIB |
 | URL 200 dari `urls.txt` | **21 / 21** | 2026-12-22 13:29 WIB |
 | Sitemap | **21 URL · 43 gambar** | 2026-12-22 13:37 WIB |
 | Footer identik | 1 hash (24 template) | 2026-12-22 13:29 WIB |
@@ -168,6 +168,7 @@ Tidak diubah: title/meta/H1, footer, struktur navbar (Layanan▾ + 5 tautan + WA
 |---|---|---|---|
 | G2 security.txt 403 | **DONE** | `evidence/G2-verify.txt` | `location ^~ /.well-known/ { try_files $uri =404; }` sebelum deny dotfile; nginx -t OK; container **restart**. Live: security.txt **200**, robots/sitemap 200, `/.git/config` 403, `..%2fetc/passwd` 400. Commit `374d611` + `25f9f8e` (newline) |
 | G3 favicon.ico 404 | **DONE** | `evidence/G3-verify.txt` | `location = /favicon.ico { try_files /assets/favicon-32.png =404; }`; origin **200 image/png 2.217 B**; edge tanpa query masih 404 karena cache negatif lama (dengan `?cb=` 200) — purge butuh ACC-1. Commit `008a798` |
+| G1b sisa ID lama | **DONE** | `evidence/G1b-verify.txt` | `GTM-N2G3BBMV` di komentar + iframe noscript 24 template → `GTM-P62TP63W`. Lokal/host/live: N2G3BBMV = **0**, P62TP63W = **49** (24×2 + 1 loader). Tidak ada bump `?v=` (tidak ada aset berubah). Commit `f22235c` |
 | G1 container GTM | **DONE** | `evidence/G1-verify.txt` | Loader `12 §9` dipakai verbatim; `GTM-P62TP63W` = 1, `GTM-N2G3BBMV` = 0; `gtag(consent,default)` dipertahankan; `gtm.js?v=20261228a` di **24/24** template (404 ikut), 0 sisa v=20261222a, 0 inline. Commit `497c45e` + `351147b` (koreksi komentar header) |
 
 ## Blocker aktif
@@ -222,3 +223,4 @@ Tidak diubah: title/meta/H1, footer, struktur navbar (Layanan▾ + 5 tautan + WA
 | 2026-12-23 | Favicon | favicon.png (182×181) → 32/180/192 + apple-touch di videotron (24) & temankita (11); 0 data-URI; live 200 image/png. Rebase lokal di atas 3 commit keamanan pemilik. 8f26a8f / 4ac47b1 |
 | 2026-12-23 | Favicon sync | Berkas sumber avicon.png dikembalikan ke root repo (ter-track) sementara aset 32/180/192 tetap di site/assets/; lokal == origin == host (b700a92); temankita 4ac47b1 |
 | 2026-12-28 | G2+G3 | .well-known diizinkan (security.txt 200), favicon.ico -> PNG 32 (origin 200), nginx -t OK + restart web; deny dotfile & traversal tetap 403/400. 374d611/25f9f8e/008a798 |
+| 2026-12-28 | G1b | Sisa GTM-N2G3BBMV (komentar + noscript iframe) di 24 template diganti P62TP63W; total 49 (48 template + 1 loader), 0 ID lama. f22235c |

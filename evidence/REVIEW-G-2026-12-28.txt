@@ -1,0 +1,28 @@
+﻿# REVIEW G - G1/G2/G3 (commit ba10ed1) - 2026-12-28 14:25 WIB
+
+## G1 GTM ID - LULUS SEBAGIAN
+  site/assets/gtm.js?v=20261228a : 1.611 B, berisi GTM-P62TP63W, TANPA GTM-N2G3BBMV  -> BENAR
+  consent default denied + wait_for_update + tkConsent + localStorage -> utuh
+  24 template memakai ?v=20261228a; inline gtm snippet = 0 -> BENAR
+  MASIH SALAH di 24 template (2 kemunculan per halaman):
+    1) komentar  <!-- Consent Mode v2 + GTM (GTM-N2G3BBMV) -->
+    2) <noscript><iframe src='.../ns.html?id=GTM-N2G3BBMV'>  <-- container lama
+  Dampak: pengguna dengan JavaScript mati akan memuat container LAMA lewat noscript.
+  Perbaikan: ganti kedua string ke GTM-P62TP63W (atau hapus komentar; noscript wajib diganti).
+
+## G2 security.txt - LULUS
+  /.well-known/security.txt = 200
+  /.git/config = 403, /..%2f..%2fetc%2fpasswd = 400  -> proteksi dotfile & traversal tidak jebol
+  /robots.txt 200, /sitemap.xml 200
+
+## G3 favicon.ico - LULUS
+  /favicon.ico = 200
+
+## Regresi - bersih
+  title tidak berubah | H1=1 | main=1 | data-cta=5 | nav 11 tautan | footer 11 link unik
+  CSP tetap (googletagmanager + google-analytics + cloudflareinsights)
+  temankita.id: googletagmanager/dataLayer = 0 (tetap tanpa GTM)
+
+## Catatan verifikasi
+  googletagmanager.com tidak bisa di-resolve dari workstation ini (0.0.0.0),
+  sehingga Preview/Realtime TIDAK bisa dibuktikan dari sini. Harus dari jaringan normal/pemilik.

@@ -27,3 +27,30 @@
      -> terhitung dua kali setelah tag dibuat.
      Perbaikan: trigger tetap 'form_submit' (dataLayer), tetapi Event Name tag GA4
      diubah menjadi 'wa_form_submit'. Tanpa mengubah kode situs.
+
+=== TEMUAN KRITIS 14:48 WIB — GA4 NOL TOTAL ===
+Screenshot GA4 Home (property p571345698 / akun a138169194):
+  "No data received from your website yet. Measurement ID: G-6R2DBWWRXK"
+  Active users 0 | Views 0 | Event count 0 | Key events 0 | Realtime 0
+
+Artinya: properti BELUM PERNAH menerima satu hit pun, bukan hanya key event kosong.
+
+Penyebab yang paling konsisten dengan semua bukti:
+  - Situs memuat gtm.js?id=GTM-N2G3BBMV (NAMA container, bukan ID) sampai hari ini.
+  - Container ID sebenarnya = GTM-P62TP63W (screenshot Edit container).
+  - Dengan id yang bukan Container ID, runtime GTM dimuat tetapi konfigurasi container
+    tidak dijalankan -> tidak ada tag yang fire -> tidak ada hit GA4.
+  - Perbaikan ID baru dilakukan 28 Des (loader v=20261228a). Karena itu data 21-27 Des = 0.
+
+Konfigurasi container P62TP63W (dari payload):
+  __gct  tag_id=7  vtp_trackingId=G-6R2DBWWRXK      -> Google tag ada
+  __dest_ga tag_id=4 vtp_destinationId=G-6R2DBWWRXK -> destination GA4 ada
+  enhanced measurement: page_view, scroll, outbound_click, site_search, video, download, form
+  vtp_eventName: 0 -> tetap belum ada GA4 Event tag kustom
+
+Langkah verifikasi yang harus dilakukan pemilik (dari browser normal):
+  1. Buka situs, DevTools Network, filter "collect" -> harus ada
+     google-analytics.com/g/collect?...tid=G-6R2DBWWRXK
+  2. GA4 Realtime -> 1 active user dalam 30 detik
+  3. Jika gtm.js 200 tapi tidak ada collect -> cek Triggering tag "Google tag"
+     di GTM (harus Initialization - All Pages), lalu Publish

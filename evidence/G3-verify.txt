@@ -1,0 +1,21 @@
+﻿=== G3 verify — favicon.ico 404 -> 200 image/png ===
+waktu: 2026-12-28 14:19 WIB
+commit: 008a798
+
+Baseline sebelum: /favicon.ico = 404
+Perbaikan:
+    location = /favicon.ico { try_files /assets/favicon-32.png =404; }
+nginx -t OK; container web di-RESTART (bind-mount tunggal).
+
+--- origin (bypass Cloudflare) ---
+  curl -I http://127.0.0.1:8091/favicon.ico
+  HTTP/1.1 200 OK | Content-Type: image/png | Content-Length: 2217 | Last-Modified: 2026-12-23
+
+--- edge (live) ---
+  https://videotronbandung.com/favicon.ico              -> 404  (respons negatif lama masih di cache Cloudflare)
+  https://videotronbandung.com/favicon.ico?cb=<acak>    -> 200 image/png 2217 B
+  Kesimpulan: aturan nginx benar (origin 200); 404 di edge adalah cache negatif yang akan kedaluwarsa;
+  purge butuh ACC-1. Setelah TTL, /favicon.ico 200 tanpa query.
+
+--- regresi ---
+  /.well-known/security.txt tetap 200 text/plain

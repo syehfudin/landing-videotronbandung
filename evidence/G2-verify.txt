@@ -1,0 +1,19 @@
+﻿=== G2 verify — security.txt 403 -> 200 ===
+waktu: 2026-12-28 14:19 WIB
+commit: 374d611 (rule) + 25f9f8e (perbaikan newline)
+
+Penyebab: 'location ~ /\. { deny all; }' memblokir /.well-known/ (security.txt 212 B ada di site/).
+Perbaikan (sebelum baris deny):
+    location ^~ /.well-known/ { try_files $uri =404; }
+
+nginx -t (dalam container): configuration file /etc/nginx/nginx.conf test is successful
+Container web di-RESTART (bukan reload) karena nginx/default.conf bind-mount tunggal:
+  1716721c9a21 ... Up (restart terverifikasi)
+Baris konfigurasi di container: 96  location ^~ /.well-known/ { try_files $uri =404; }
+
+--- acceptance (edge/live) ---
+  /.well-known/security.txt   200 text/plain; charset=utf-8
+  /robots.txt                 200 text/plain; charset=utf-8
+  /sitemap.xml                200 text/xml; charset=utf-8
+  /.git/config                403  (deny dotfile tetap)
+  /..%2fetc/passwd            400  (tidak jebol)

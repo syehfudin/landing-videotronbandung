@@ -182,3 +182,80 @@ Screenshot "Edit container" dari pemilik menunjukkan:
 **Higiene wajib:** ganti **Container name** menjadi `videotronbandung.com` agar nama tidak lagi menyerupai ID. Jangan beri nama container dengan format `GTM-…`.
 
 **Konsekuensi positif:** karena `temankita.id` tidak memakai GTM, properti GA4 `G-6R2DBWWRXK` kini hanya menerima trafik videotron. Peringatan "satu property dua domain" di `11-AKSES-DATA.md` §3 tidak berlaku lagi — tidak perlu filter hostname.
+
+---
+
+## 9. File loader final (verbatim, siap ganti utuh)
+
+`site/assets/gtm.js` — satu-satunya perubahan dari versi live adalah ID container dan komentar header.
+
+```js
+/* Google Tag Manager + Consent Mode v2 (default denied).
+   Container khusus videotronbandung.com: GTM-P62TP63W.
+   Dimuat sebagai file lokal (bukan inline) agar kompatibel dengan CSP script-src 'self'. */
+(function () {
+  'use strict';
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    functionality_storage: 'granted',
+    security_storage: 'granted',
+    wait_for_update: 500
+  });
+  gtag('set', 'ads_data_redaction', true);
+  gtag('set', 'url_passthrough', true);
+
+  window.tkConsent = function (granted) {
+    var analytics = granted ? 'granted' : 'denied';
+    gtag('consent', 'update', {
+      analytics_storage: analytics,
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+    try { localStorage.setItem('tk_consent_analytics', analytics); } catch (e) {}
+  };
+  try {
+    if (localStorage.getItem('tk_consent_analytics') === 'granted') window.tkConsent(true);
+  } catch (e) {}
+
+  (function (w, d, s, l, i) {
+    w[l] = w[l] || [];
+    w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    var f = d.getElementsByTagName(s)[0];
+    var j = d.createElement(s);
+    var dl = l !== 'dataLayer' ? '&l=' + l : '';
+    j.async = true;
+    j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+    f.parentNode.insertBefore(j, f);
+  })(window, document, 'script', 'dataLayer', 'GTM-P62TP63W');
+})();
+```
+
+Tag di template (bentuk tidak berubah, hanya versi):
+
+```html
+<script src="/assets/gtm.js?v=20261228a"></script>
+```
+
+### Verifikasi
+
+| # | Cek | Lulus bila |
+|---|---|---|
+| 1 | DevTools → Network | `gtm.js?id=GTM-P62TP63W` → 200 |
+| 2 | GTM Preview → Connect | halaman terhubung (bukan "container not found") |
+| 3 | GA4 Realtime | `page_view` < 30 detik |
+| 4 | Klik CTA WhatsApp | `wa_click` muncul di Preview |
+| 5 | Console | 0 CSP violation baru |
+
+### Larangan
+
+1. Jangan menempel snippet `gtm.js` inline — diblokir CSP, dan memuat GTM dua kali.
+2. Jangan menghapus blok `gtag('consent','default',…)`.
+3. Jangan memberi nama container dengan format `GTM-…`.

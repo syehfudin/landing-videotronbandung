@@ -1,0 +1,28 @@
+﻿# REVIEW I - 2026-12-29 09:55 WIB - uji browser headless + status prasyarat
+
+## Prasyarat (terverifikasi dari luar)
+  situs        : 5 URL diuji 200, sitemap 21 loc
+  loader       : gtm.js?v=20261228a -> GTM-P62TP63W
+  noscript     : ns.html?id=GTM-P62TP63W
+  tracking.js  : ada
+  gateway path : /g/collect 404, /_/g/collect 404, /metrics 404
+
+## Uji browser headless (Chrome --headless=new, profil bersih, tanpa ekstensi, netlog)
+  googletagmanager.com/gtm.js?id=GTM-P62TP63W  -> DIMINTA (5 entri di netlog)
+  google-analytics.com/g/collect              -> 0 permintaan
+  videotronbandung.com/g/                     -> 0 permintaan (bukan gateway)
+  CSP violation di log Chrome                 -> 0
+  Kesimpulan: gtm.js termuat, tetapi TIDAK ADA hit keluar ke GA4.
+  Artinya tag Google di container tidak mengirim (belum fire / belum terpublish / diblok consent).
+
+## Belum bisa diverifikasi dari sini
+  GA4 Realtime dan GSC butuh login pemilik. DNS googletagmanager di workstation ini
+  intermiten (kadang 0.0.0.0), sehingga fetch payload container juga tidak selalu berhasil.
+
+## Langkah pembeda yang harus dilakukan pemilik
+  1. GTM Preview -> apakah tag 'Google Analytics G-6R2DBWWRXK' berstatus Fired?
+     - Not fired  -> masalah trigger/versi publish
+     - Fired      -> masalah properti/stream GA4 atau blokir jaringan browser
+  2. GTM -> Versions -> buka versi terpublikasi -> pastikan tag tersebut ADA beserta trigger
+  3. Admin -> Container Settings -> 'Enable consent overview' + consent per tag
+     (jika tag 'requires additional consent', consent denied dapat menahan pengiriman)

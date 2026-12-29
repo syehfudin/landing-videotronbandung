@@ -30,16 +30,8 @@
       + ' WhatsApp saya: ' + wa + '.'
       + (pesan ? ' Pesan: ' + pesan : '');
 
-    // Event analytics hanya membawa nama form + jenis kebutuhan (bukan PII).
-    var svc = form.querySelector('[data-service]');
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({
-      event: 'form_submit',
-      form_name: form.getAttribute('data-form-name'),
-      cta_service: svc ? svc.getAttribute('data-service') : 'kontak',
-      page_path: location.pathname
-    });
-
+    // Event form_submit TIDAK dikirim di sini — satu-satunya sumber adalah
+    // listener submit di assets/tracking.js (kontrak 15), agar tidak dobel.
     window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(teks), '_blank', 'noopener');
   });
 })();

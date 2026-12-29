@@ -6,7 +6,7 @@ Diperbarui oleh `infrabot` setiap task selesai. Jangan hapus baris; ubah status 
 
 | Item | Nilai | Dicek |
 |---|---|---|
-| Commit ter-deploy (`vm-landing`) | `32b4687` | 2026-12-29 13:15 WIB |
+| Commit ter-deploy (`vm-landing`) | `731991e` | 2026-12-29 19:25 WIB |
 | URL 200 dari `urls.txt` | **21 / 21** | 2026-12-22 13:29 WIB |
 | Sitemap | **21 URL · 43 gambar** | 2026-12-22 13:37 WIB |
 | Footer identik | 1 hash (24 template) | 2026-12-22 13:29 WIB |
@@ -177,6 +177,14 @@ Tidak diubah: title/meta/H1, footer, struktur navbar (Layanan▾ + 5 tautan + WA
 |---|---|---|---|
 | 15 kontrak tracking | **DONE** | `evidence/15-verify.txt` | `data-cta=form` dihapus dari **22** elemen (21 `<a>` + 1 `<button>`); `contact-form.js` tidak lagi push `form_submit` (hanya `tracking.js`). Live: klik nav -> dataLayer CTA 0->0; submit `/kontak` -> **1** `form_submit` (`kontak-penawaran`). Commit `32b4687` |
 
+## Consent & privasi (C1-C3)
+
+| Task | Status | Bukti | Catatan |
+|---|---|---|---|
+| C1 consent default | **DONE** | `evidence/C1-C3-verify.txt` | `analytics_storage: granted`; ad_* tetap denied; `tkConsent`/localStorage utuh. `gtm.js?v=20261229d` di **25/25** template (v=c ter-cache lama di edge). Commit `c907c5c` + `731991e` |
+| C2 kebijakan privasi | **DONE** | `evidence/C1-C3-verify.txt` | `/kebijakan-privasi` live 200: title 37, meta 130, 1 H1, schema WebPage+Breadcrumb, OG card. Link footer "Kebijakan Privasi" di 25/25 halaman (footer tetap 1 hash), sitemap 22 URL. Commit `c907c5c` |
+| C3 verifikasi | **DONE** | `evidence/C1-C3-verify.txt` | 1 container (GTM-P62TP63W), 0 Measurement ID di site/, collect **gcs=G101** (bukan G100), `_ga` ada, 0 network failure. Temuan: 2 measurement ID aktif di GTM (G-D24LTMZNZY, G-NW9H25J0SF) — perbaikan di UI GTM |
+
 ## Blocker aktif
 
 **Akses (blocking seluruh Grup A, dari `discovery.md` §5)**
@@ -231,3 +239,4 @@ Tidak diubah: title/meta/H1, footer, struktur navbar (Layanan▾ + 5 tautan + WA
 | 2026-12-28 | G2+G3 | .well-known diizinkan (security.txt 200), favicon.ico -> PNG 32 (origin 200), nginx -t OK + restart web; deny dotfile & traversal tetap 403/400. 374d611/25f9f8e/008a798 |
 | 2026-12-28 | G1b | Sisa GTM-N2G3BBMV (komentar + noscript iframe) di 24 template diganti P62TP63W; total 49 (48 template + 1 loader), 0 ID lama. f22235c |
 | 2026-12-29 | 15 | Hapus data-cta=form (22 elemen), form_submit tunggal dari tracking.js; verifikasi CDP: nav 0 event, submit 1 event. 32b4687 |
+| 2026-12-29 | C1-C3 | analytics_storage granted (gcs G101), halaman kebijakan privasi + link footer 25/25, 1 container GTM, 0 Measurement ID. Integrasi perubahan host (G4 favicon) sebagai af2b389. 731991e |

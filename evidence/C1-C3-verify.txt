@@ -1,0 +1,36 @@
+=== C1-C3 verify - consent default, kebijakan privasi, gcs ===
+waktu: 2026-12-29 19:24 WIB
+commit: c907c5c (C1+C2), af2b389 (G4 dari host), 731991e (bump gtm v=d)
+
+--- C1 consent default (site/assets/gtm.js) ---
+  analytics_storage: 'granted'   (sebelumnya 'denied')
+  ad_storage='denied', ad_user_data='denied', ad_personalization='denied'  (tidak diubah)
+  functionality_storage='granted', security_storage='granted', wait_for_update:500 (tidak diubah)
+  tkConsent + hook localStorage tetap utuh
+  Referensi gtm.js: 25/25 template memakai ?v=20261229d
+    Catatan: ?v=20261229c sempat ter-cache versi lama di edge (HTML sudah menunjuk c saat host belum pull),
+    sehingga kunci dinaikkan ke 20261229d. Edge v=d: analytics_storage granted=1, denied=0.
+
+--- C2 halaman /kebijakan-privasi ---
+  live 200 | title "Kebijakan Privasi | Videotron Bandung" (37) | meta 130 | H1 1
+  canonical self | schema WebPage + BreadcrumbList (2 blok, valid) | OG card og-privasi.jpg (36.919 B)
+  isi: data (GA4 + cookie _ga/_ga_*), tujuan, dasar (kepentingan sah), cara menolak (browser + add-on + blokir domain),
+        masa simpan, kontak temankita.bisnis@gmail.com
+  link footer "Kebijakan Privasi" ada di 25/25 halaman (footer tetap identik, 1 hash)
+  sitemap: 22 URL
+
+--- C3 verifikasi ---
+  Container GTM dirujuk: hanya GTM-P62TP63W (request gtm.js = 1; 51 kemunculan = 50 di template + 1 loader)
+  Measurement ID (G-...) di site/ (case-sensitive) = 0
+  Uji consent (Chrome + host-resolver-rules ke IP Google, tanpa DoH):
+    collect requests = 3, semuanya gcs=G101  -> ad_storage denied, analytics_storage granted (bukan G100)
+    sid dikirim = ya ; cookie _ga = ada ; network failures = 0
+    dataLayer = gtm.js, gtm.dom, gtm.load
+
+CATATAN UNTUK PEMILIK (bukan bagian C1-C3):
+  Collect memuat DUA measurement ID: G-D24LTMZNZY dan G-NW9H25J0SF (masing-masing mengirim page_view).
+  Ini berasal dari konfigurasi GTM (dua tag config GA4) - sesuai temuan review K. Perlu dirapikan di UI GTM.
+
+CATATAN INTEGRASI:
+  Host vm-landing memiliki perubahan belum ter-commit (favicon 48px + ICO + nginx alias G4).
+  Perubahan itu diambil sebagai commit af2b389 agar tidak hilang, lalu pull + restart web dilakukan.

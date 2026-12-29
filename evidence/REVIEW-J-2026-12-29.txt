@@ -1,0 +1,28 @@
+﻿# REVIEW J - 2026-12-29 10:45 WIB - GA4 MENGALIR
+
+## Bukti: request keluar ke GA4 (Chrome headless, profil bersih, netlog)
+  https://www.google-analytics.com/g/collect?...
+    tid=G-6R2DBWWRXK      -> properti BENAR
+    en=page_view          -> page_view terkirim
+    cid=1473536037.1798...-> satu sesi tunggal (bukan duplikat antar-user)
+    gcs=G100              -> consent denied (cookieless ping)
+  Hitungan mentah netlog: 4x page_view + 4x user_engagement, tetapi _p (timestamp hit) identik
+  -> kemungkinan besar artefak pencatatan netlog (satu URL tercatat beberapa kali), bukan 4 hit.
+  'ERR_BLOCKED' yang muncul di netlog adalah kamus kode error, bukan blokir nyata.
+
+## Sebelum vs sesudah
+  29 Des 09:55 : gtm.js diminta, collect = 0
+  29 Des 10:45 : gtm.js diminta, collect = 8 entri, tid & en benar
+  -> perbaikan konektivitas (DNS/jaringan yang memblokir googletagmanager) berhasil.
+
+## Catatan penting soal consent
+  gcs=G100 = analytics_storage denied. GA4 menerima cookieless ping.
+  Konsekuensi: jumlah event terbaca, tetapi metrik user/sesi bersifat perkiraan
+  dan data tidak dipakai untuk audiens. Loader sudah menyediakan hook:
+  window.tkConsent(true) -> mengubah analytics_storage menjadi granted.
+  Untuk data penuh, perlu banner consent kecil yang memanggil hook itu.
+
+## Status fase
+  FASE 1 (Google tag fire) : LULUS
+  FASE 2 (4 event GA4)     : belum dikerjakan
+  FASE 3 (key event)       : belum dikerjakan

@@ -1,0 +1,17 @@
+=== 15 verify - kontrak tracking (form_submit hanya dari submit listener) ===
+waktu: 2026-12-29 13:15 WIB | commit: 32b4687
+
+1) grep data-cta=form di site/ = 0   (target 0)
+   atribut dihapus: 22 (21 elemen <a> + 1 button type=submit di /kontak)
+   sisa data-cta yang sah: wa=67, call=9, wa_sparepart=8
+2) form_submit di JS: hanya site/assets/tracking.js (baris 46); contact-form.js tidak lagi push.
+   live contact-form.js memuat form_submit = 1   (target 0)
+
+3) Uji perilaku (Chrome CDP, halaman live, GTM aktif):
+   BERANDA   klik link navigasi /sparepart -> cta-events 0 -> 0 ; dataLayer total 6 -> 6 (tidak bertambah)
+   PENGADAAN klik link ke /kontak (dulu data-cta=form) -> data-cta = null ; cta-events 0 -> 0
+   KONTAK    submit form -> form_submit = 1
+             payload = {form_name: kontak-penawaran, cta_service: kontak, page_path: /kontak}
+
+Catatan: dataLayer tetap menerima event GTM internal (gtm.js/gtm.dom) - yang dipantau hanya
+event kontrak CTA (wa_click/call_click/wa_sparepart/form_submit/cta_click).

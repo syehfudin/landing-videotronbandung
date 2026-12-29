@@ -163,3 +163,58 @@ Format keluaran: tabel + backlog berprioritas (dampak × usaha) + brief konten b
 3. **Pemilik:** buat service account, beri akses GSC & GA4, kirim GA4 Property ID.
 4. **`infrabot`:** buat `tools/pull-reports.js` + jadwal mingguan; commit hanya CSV.
 5. **`affiliate-marketing`:** audit pertama setelah **14 hari** data — atau segera setelah CSV Jalur A tersedia.
+
+---
+
+## 9. Jalur D — MCP (Model Context Protocol)
+
+MCP **bukan** akses baru: ia pembungkus di atas API GA4 yang sama. Yang berubah hanya ergonomi — agent bisa memanggil laporan sebagai tool, bukan lewat skrip.
+
+### Status di mesin ini
+
+`C:\Users\cafs-dev-02\.config\kilo\kilo.jsonc` hanya memuat satu MCP: `playwright`. Belum ada MCP Google Analytics.
+
+### Paket yang tersedia
+
+`mcp-google-analytics` v1.3.1 (npm, komunitas — bukan resmi Google):
+
+| Aspek | Isi |
+|---|---|
+| Fungsi | jalankan report & funnel (Data API), audit setup (custom dimension, key event), kirim event server-side (Measurement Protocol v2) |
+| Auth | `google-auth-library` → service account JSON |
+| Catatan | **bisa menulis** (mengirim event). Untuk analisis saja, batasi scope ke `analytics.readonly` |
+
+### Konfigurasi yang perlu ditambahkan
+
+```jsonc
+"mcp": {
+  "playwright": { "...": "..." },
+  "google-analytics": {
+    "type": "local",
+    "command": ["npx", "-y", "mcp-google-analytics"],
+    "environment": {
+      "GOOGLE_APPLICATION_CREDENTIALS": "C:\\Users\\cafs-dev-02\\secrets\\ga4-sa.json",
+      "GA_PROPERTY_ID": "571345698"
+    },
+    "enabled": true
+  }
+}
+```
+
+Nama variabel environment mengikuti README paket — periksa sebelum dipakai.
+
+### Prasyarat (sama dengan Jalur B)
+
+1. GCP project → aktifkan **Google Analytics Data API** (+ Admin API bila memakai fitur audit)
+2. Service account → key JSON di `C:\Users\cafs-dev-02\secrets\` (di luar repo)
+3. GA4 → Admin → Property access management → tambahkan email service account sebagai **Viewer**
+4. Restart Kilo agar MCP dimuat dan tool-nya muncul
+
+### Batasan penting
+
+| Hal | Kenyataan |
+|---|---|
+| Bisa memperbaiki data kosong? | **Tidak.** Kalau GA4 belum menerima hit, semua tool mengembalikan nol |
+| Bisa lihat Realtime? | Tergantung tool yang diekspos server; Data API punya `runRealtimeReport`, tidak semua MCP membungkusnya |
+| Risiko | kredensial di disk + server yang bisa menulis. Pakai read-only, rotasi key, jangan commit |
+| Alternatif lebih ringan | ekspor CSV (nol setup) atau skrip Node sekali pakai |

@@ -1,0 +1,28 @@
+﻿# REVIEW K - 2026-12-29 19:05 WIB - migrasi Measurement ID (setengah jalan)
+
+## Keadaan container GTM-P62TP63W (live)
+  Google tag (config) : DUA tag
+    tag_id 22 -> G-6R2DBWWRXK  (lama)
+    tag_id 24 -> G-D24LTMZNZY  (baru)
+  4 tag GA4 Event     : SEMUA masih vtp_measurementIdOverride = G-6R2DBWWRXK
+    wa_click (17) | call_click (18) | wa_form_submit (19) | wa_sparepart (20)
+
+## Bukti uji browser headless (netlog)
+  collect tid=G-6R2DBWWRXK   -> 8 request
+  collect tid=G-D24LTMZNZY   -> 8 request
+  en=page_view x8, en=user_engagement x8 (terbagi dua properti)
+  -> page_view mengalir ke DUA properti; event konversi hanya ke properti LAMA.
+
+## Dampak
+  Properti baru G-D24LTMZNZY : hanya page_view, 0 event konversi.
+  Properti lama G-6R2DBWWRXK : masih menerima page_view + semua event.
+  Laporan akan menyesatkan sampai salah satu config tag dihapus dan event tag dipindah.
+
+## Perbaikan yang dibutuhkan (GTM, manual)
+  1. Hapus Google tag lama (tag dengan G-6R2DBWWRXK).
+  2. Ubah Measurement ID pada 4 tag GA4 Event -> G-D24LTMZNZY.
+  3. Publish, lalu verifikasi hanya satu tid yang muncul di collect.
+  4. Buat ulang 3 key event di properti BARU (tidak berlaku surut).
+
+## Situs
+  Tidak ada G- ID di HTML maupun assets/gtm.js -> tidak perlu perubahan kode.

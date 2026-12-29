@@ -1,0 +1,41 @@
+﻿=== DNS vm-landing -> 1.1.1.1 / 8.8.8.8 (IP & gateway tetap DHCP) ===
+waktu: 2026-12-29 10:39 WIB | host: vm-landing (Debian 13, systemd-networkd + systemd-resolved)
+
+Sebelum: DNS Server 172.16.10.254 (filter/sinkhole) -> google-analytics & googletagmanager = 0.0.0.0/::, curl 000
+
+Perubahan (tanpa kredensial root penuh; memakai NOPASSWD: install, tee, systemctl):
+  1) /etc/systemd/resolved.conf.d/dns-public.conf
+       [Resolve]
+       DNS=1.1.1.1 8.8.8.8
+       Domains=~.
+  2) /etc/systemd/network/10-netplan-eth0.network.d/dns.conf
+       [DHCPv4]
+       UseDNS=no
+       [Network]
+       DNS=1.1.1.1
+       DNS=8.8.8.8
+  3) systemctl reload systemd-networkd; systemctl restart systemd-resolved
+
+Hasil:
+  resolvectl eth0  : DNS Servers 1.1.1.1 8.8.8.8 | Default Route yes
+  IP / gateway     : 172.16.10.64/24, default via 172.16.10.254 proto dhcp (TIDAK berubah)
+  www.google-analytics.com        -> 74.125.68.113
+  www.googletagmanager.com        -> 142.251.154.11
+  region1.google-analytics.com    -> 216.239.34.36
+  analytics.google.com            -> 142.250.4.102
+  registry.cafstechnology.id      -> 51.79.226.20 (resolve internal/publik tetap baik)
+
+Koneksi tanpa bypass (tanpa DoH):
+  gtm.js?id=GTM-P62TP63W                 200  486.558 B  0,24 s
+  google-analytics.com/analytics.js      200  0,17 s
+  region1.google-analytics.com/g/collect 204  0,97 s
+
+Persistensi: systemd-networkd = enabled, systemd-resolved = enabled,
+  kedua file konfigurasi berada di /etc (root:root) -> bertahan setelah reboot & perpanjangan DHCP.
+
+Rollback (kembali ke DNS DHCP 172.16.10.254):
+  sudo rm /etc/systemd/network/10-netplan-eth0.network.d/dns.conf /etc/systemd/resolved.conf.d/dns-public.conf
+  sudo systemctl reload systemd-networkd && sudo systemctl restart systemd-resolved
+
+Catatan: penyaringan tracker di 172.16.10.254 kini TIDAK berlaku untuk VM ini (1.1.1.1/8.8.8.8 dipakai
+untuk semua domain). Domain internal yang hanya ada di DNS lokal (jika ada) perlu ditambahkan manual.

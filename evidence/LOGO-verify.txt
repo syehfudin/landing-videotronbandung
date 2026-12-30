@@ -1,0 +1,112 @@
+﻿b4f4313 { overflow: 35, header: 320, splitText: 354.703125 }
+V-Piksel { overflow: 35, header: 320, splitText: 354.703125 }
+local 2026-12-30T12:36:46.149Z Chromium 158.0.8127.18
+/404 {"ok":true,"title":29,"desc":0,"h":1,"canonical":false}
+/area-layanan {"ok":true,"title":44,"desc":134,"h":1,"canonical":true}
+/blog {"ok":true,"title":46,"desc":119,"h":1,"canonical":true}
+/harga-videotron-bandung {"ok":true,"title":45,"desc":143,"h":1,"canonical":true}
+/ {"ok":true,"title":56,"desc":131,"h":1,"canonical":true}
+/kebijakan-privasi {"ok":true,"title":37,"desc":130,"h":1,"canonical":true}
+/kontak {"ok":true,"title":47,"desc":130,"h":1,"canonical":true}
+/pengadaan-videotron {"ok":true,"title":47,"desc":133,"h":1,"canonical":true}
+/proyek {"ok":true,"title":47,"desc":123,"h":1,"canonical":true}
+/service-videotron-bandung {"ok":true,"title":54,"desc":110,"h":1,"canonical":true}
+/sparepart {"ok":true,"title":49,"desc":144,"h":1,"canonical":true}
+/tentang {"ok":true,"title":38,"desc":140,"h":1,"canonical":true}
+/sparepart/control-system {"ok":true,"title":54,"desc":136,"h":1,"canonical":true}
+/sparepart/videotron {"ok":true,"title":59,"desc":144,"h":1,"canonical":true}
+/proyek/bandung-kodiklat {"ok":true,"title":48,"desc":102,"h":1,"canonical":true}
+/proyek/bandung-pasteur {"ok":true,"title":48,"desc":129,"h":1,"canonical":true}
+/proyek/bandung-sudirman {"ok":true,"title":44,"desc":92,"h":1,"canonical":true}
+/proyek/jakarta {"ok":true,"title":49,"desc":95,"h":1,"canonical":true}
+/proyek/lembang-floating-market {"ok":true,"title":46,"desc":73,"h":1,"canonical":true}
+/proyek/video-wall {"ok":true,"title":40,"desc":113,"h":1,"canonical":true}
+/layanan/instalasi-videotron {"ok":true,"title":51,"desc":128,"h":1,"canonical":true}
+/layanan/konsultasi-videotron {"ok":true,"title":52,"desc":133,"h":1,"canonical":true}
+/layanan/maintenance-videotron {"ok":true,"title":53,"desc":126,"h":1,"canonical":true}
+/blog/p3-vs-p4-vs-p5-pitch-videotron {"ok":true,"title":50,"desc":131,"h":1,"canonical":true}
+/blog/penyebab-layar-videotron-mati-sebagian {"ok":true,"title":46,"desc":143,"h":1,"canonical":true}
+360x800 lab, third-party requests blocked, menu open/close { LCP: 60, CLS: 0, interaction: 16 }
+320 {"width":155.75,"menu":"#navToggle","gap":88,"right":20,"overflow":35,"loaded":true}
+[
+  'DIV.split__text',
+  'H2.',
+  'UL.checks',
+  'LI.',
+  'LI.',
+  'LI.',
+  'LI.',
+  'LI.'
+]
+360 {"width":155.75,"menu":"#navToggle","gap":128,"right":20,"overflow":0,"loaded":true}
+390 {"width":155.75,"menu":"#navToggle","gap":158,"right":20,"overflow":0,"loaded":true}
+640 {"width":155.75,"menu":"#navToggle","gap":408,"right":20,"overflow":0,"loaded":true}
+768 {"width":178,"menu":"#navToggle","gap":514,"right":20,"overflow":0,"loaded":true}
+820 {"width":178,"menu":"#navToggle","gap":566,"right":20,"overflow":0,"loaded":true}
+821 {"width":178,"menu":"#navToggle","gap":567,"right":20,"overflow":0,"loaded":true}
+900 {"width":178,"menu":"#navToggle","gap":646,"right":20,"overflow":0,"loaded":true}
+901 {"width":178,"menu":"#navLinks","gap":62,"right":20,"overflow":0,"loaded":true}
+1024 {"width":178,"menu":"#navLinks","gap":185,"right":20,"overflow":0,"loaded":true}
+1280 {"width":178,"menu":"#navLinks","gap":301,"right":90,"overflow":0,"loaded":true}
+1440 {"width":178,"menu":"#navLinks","gap":301,"right":170,"overflow":0,"loaded":true}
+PASS 25 templates 50 logos
+live 2026-12-30T12:38:16.038Z Chromium 158.0.8127.18
+Sitemap 22 URLs 43 images
+/v-piksel-check-404 404 logos=2 icon=true
+/area-layanan 200 logos=2 icon=true
+/blog 200 logos=2 icon=true
+/harga-videotron-bandung 200 logos=2 icon=true
+/ 200 logos=2 icon=true
+/kebijakan-privasi 200 logos=2 icon=true
+/kontak 200 logos=2 icon=true
+/pengadaan-videotron 200 logos=2 icon=true
+/proyek 200 logos=2 icon=true
+/service-videotron-bandung 200 logos=2 icon=true
+/sparepart 200 logos=2 icon=true
+/tentang 200 logos=2 icon=true
+/sparepart/control-system 200 logos=2 icon=true
+/sparepart/videotron 200 logos=2 icon=true
+/proyek/bandung-kodiklat 200 logos=2 icon=true
+/proyek/bandung-pasteur 200 logos=2 icon=true
+/proyek/bandung-sudirman 200 logos=2 icon=true
+/proyek/jakarta 200 logos=2 icon=true
+/proyek/lembang-floating-market 200 logos=2 icon=true
+/proyek/video-wall 200 logos=2 icon=true
+/layanan/instalasi-videotron 200 logos=2 icon=true
+/layanan/konsultasi-videotron 200 logos=2 icon=true
+/layanan/maintenance-videotron 200 logos=2 icon=true
+/blog/p3-vs-p4-vs-p5-pitch-videotron 200 logos=2 icon=true
+/blog/penyebab-layar-videotron-mati-sebagian 200 logos=2 icon=true
+Unique footer hashes 1
+/assets/logo-v-piksel.svg 200 image/svg+xml 37b3217b2acb29f9642fc8612ec7d36302accb5951a5949ea11ec4a205791bfa match=true
+/assets/v-piksel.svg 200 image/svg+xml 8b08ed52746230cad5f6bb3d8575aaead2a5f309e5e2c2f68fcdcfd69097da42 match=true
+/assets/extra.css?v=e5e24366 200 text/css bfad54859b8013d5cb5109a4198c057ce9442becb988194dce0accc2d26e6544 match=true
+/assets/favicon-32.png?v=fce837b7 200 image/png 44974c711a9b0007a292000f1b5a770b9f963f128e1eccc55007ccd1c05e3c3d match=true
+/assets/favicon-48.png?v=aa373887 200 image/png 70bbe91019eb84fcdcc548a5d19683bd74b1c4994cbed8bf042ea8bb17156298 match=true
+/assets/favicon-180.png?v=25e47505 200 image/png 024f19ddff4894ed3a73cb98529ddae75c275b073f30ebf6c7b9c471cda58be2 match=true
+/assets/favicon-192.png?v=479dbab6 200 image/png f1b811ea0d0143b18707b854e8d817ece45649ef156bbe6504cab1bfceac171f match=true
+/favicon.ico 200 image/x-icon ac28e8da4e0f6f2a4135c36b422cce6388f671e7a5458f52251c3f3bf254483e match=true
+360x800 lab, third-party requests blocked, menu open/close { LCP: 576, CLS: 0, interaction: 32 }
+320 {"width":155.75,"menu":"#navToggle","gap":88,"right":20,"overflow":35,"loaded":true}
+[
+  'DIV.split__text',
+  'H2.',
+  'UL.checks',
+  'LI.',
+  'LI.',
+  'LI.',
+  'LI.',
+  'LI.'
+]
+360 {"width":155.75,"menu":"#navToggle","gap":128,"right":20,"overflow":0,"loaded":true}
+390 {"width":155.75,"menu":"#navToggle","gap":158,"right":20,"overflow":0,"loaded":true}
+640 {"width":155.75,"menu":"#navToggle","gap":408,"right":20,"overflow":0,"loaded":true}
+768 {"width":178,"menu":"#navToggle","gap":514,"right":20,"overflow":0,"loaded":true}
+820 {"width":178,"menu":"#navToggle","gap":566,"right":20,"overflow":0,"loaded":true}
+821 {"width":178,"menu":"#navToggle","gap":567,"right":20,"overflow":0,"loaded":true}
+900 {"width":178,"menu":"#navToggle","gap":646,"right":20,"overflow":0,"loaded":true}
+901 {"width":178,"menu":"#navLinks","gap":62,"right":20,"overflow":0,"loaded":true}
+1024 {"width":178,"menu":"#navLinks","gap":185,"right":20,"overflow":0,"loaded":true}
+1280 {"width":178,"menu":"#navLinks","gap":301,"right":90,"overflow":0,"loaded":true}
+1440 {"width":178,"menu":"#navLinks","gap":301,"right":170,"overflow":0,"loaded":true}
+PASS 25 templates 50 logos

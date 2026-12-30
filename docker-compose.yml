@@ -2,7 +2,7 @@ name: landing-videotronbandung
 
 services:
   web:
-    image: local/nginx-unprivileged:1.29-hardened
+    image: local/nginx-unprivileged:1.31-hardened
     container_name: landing-videotronbandung-web
     restart: unless-stopped
     read_only: true

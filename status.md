@@ -6,10 +6,10 @@ Diperbarui oleh `infrabot` setiap task selesai. Jangan hapus baris; ubah status 
 
 | Item | Nilai | Dicek |
 |---|---|---|
-| Commit situs ter-deploy (`vm-landing`) | `944d7bc` | 2026-12-30 19:38 WIB |
-| URL 200 dari `urls.txt` | **21 / 21** | 2026-12-30 19:38 WIB |
-| Sitemap | **22 URL · 43 gambar** | 2026-12-30 19:38 WIB |
-| Footer identik | 1 hash (25 template) | 2026-12-30 19:38 WIB |
+| Commit situs ter-deploy (`vm-landing`) | `d17e9ea` | 2026-12-30 19:54 WIB |
+| URL 200 dari `urls.txt` | **21 / 21** | 2026-12-30 19:54 WIB |
+| Sitemap | **22 URL · 43 gambar** | 2026-12-30 19:54 WIB |
+| Footer identik | 1 hash (25 template) | 2026-12-30 19:54 WIB |
 
 **Protokol wajib tiap task:** kerjakan → jalankan acceptance (lokal + live) → simpan `evidence/<ID>-verify.txt` → perbarui baris task **dan snapshot di atas** (commit + waktu cek) → commit/push → `git pull` di `vm-landing` → verifikasi live → catat di log. Status tidak boleh lebih baru dari verifikasi live, dan tidak boleh lebih lama dari pekerjaan.
 
@@ -17,6 +17,7 @@ Diperbarui oleh `infrabot` setiap task selesai. Jangan hapus baris; ubah status 
 
 | Task | Status | Bukti | Catatan |
 |---|---|---|---|
+| PALET V-Piksel | DONE | [Verifikasi](evidence/PALET-verify.txt) · [390 px](evidence/PALET-390.png) · [1280 px](evidence/PALET-1280.png) · [Kontak](evidence/PALET-cta.png) | 25 template memuat kedua CSS baru. Kontras tombol putih di biru 7,04:1 dan navy di sian 9,67:1. Chromium 360×800, satu uji live tanpa pihak ketiga, LCP 508 ms, CLS 0, estimasi INP sesi buka/tutup menu 16 ms. INP p75 lapangan belum tersedia untuk rilis ini. |
 | LOGO V-Piksel | DONE | [Verifikasi](evidence/LOGO-verify.txt) · [360 px](evidence/LOGO-360.png) · [1280 px](evidence/LOGO-1280.png) · [Footer](evidence/LOGO-footer.png) | 50 logo pada 25 template, 24 HTTP 200 dan 1 uji HTTP 404. SVG dan favicon cocok dengan sumber deploy. Chromium 360×800, satu uji live tanpa pihak ketiga, LCP 576 ms, CLS 0, estimasi INP sesi buka/tutup menu 32 ms. INP p75 pengguna belum tersedia untuk rilis ini. Pada 320 px bagian teks beranda melebar 35 px sebelum dan sesudah perubahan. |
 | A1 Discovery & peta repo | DONE | `discovery.md`; `evidence/A1-*` | Situs statis di shared hosting fresh.co.id (LiteSpeed) + Cloudflare; tanpa build step; sumber ditarik ke `site/` |
 | A2 `www` 301 + HSTS | DONE | `evidence/REVIEW-B-2026-12-21.txt`; verifikasi 11:29Z | Live: `https://www.` → `301` apex, `http://` → `301` https (nginx origin, bukan Cloudflare Rule). Satu hop untuk `https://www`; `http://www` tetap 2 hop (bisa dirapikan lewat CF bila ACC-1 tersedia) |

@@ -1,0 +1,62 @@
+﻿2026-12-30T13:01:13.050Z local 158.0.8127.18 videotronbandung.bisnis@gmail.com
+/404 local email=1 mailto=0 schema=0 old=0
+/area-layanan local email=1 mailto=0 schema=0 old=0
+/blog local email=1 mailto=0 schema=0 old=0
+/harga-videotron-bandung local email=1 mailto=0 schema=0 old=0
+/ local email=6 mailto=1 schema=2 old=0
+/kebijakan-privasi local email=3 mailto=1 schema=0 old=0
+/kontak local email=4 mailto=1 schema=1 old=0
+/pengadaan-videotron local email=1 mailto=0 schema=0 old=0
+/proyek local email=1 mailto=0 schema=0 old=0
+/service-videotron-bandung local email=1 mailto=0 schema=0 old=0
+/sparepart local email=1 mailto=0 schema=0 old=0
+/tentang local email=2 mailto=0 schema=0 old=0
+/sparepart/control-system local email=1 mailto=0 schema=0 old=0
+/sparepart/videotron local email=1 mailto=0 schema=0 old=0
+/proyek/bandung-kodiklat local email=1 mailto=0 schema=0 old=0
+/proyek/bandung-pasteur local email=1 mailto=0 schema=0 old=0
+/proyek/bandung-sudirman local email=1 mailto=0 schema=0 old=0
+/proyek/jakarta local email=1 mailto=0 schema=0 old=0
+/proyek/lembang-floating-market local email=1 mailto=0 schema=0 old=0
+/proyek/video-wall local email=1 mailto=0 schema=0 old=0
+/layanan/instalasi-videotron local email=1 mailto=0 schema=0 old=0
+/layanan/konsultasi-videotron local email=1 mailto=0 schema=0 old=0
+/layanan/maintenance-videotron local email=1 mailto=0 schema=0 old=0
+/blog/p3-vs-p4-vs-p5-pitch-videotron local email=1 mailto=0 schema=0 old=0
+/blog/penyebab-layar-videotron-mati-sebagian local email=1 mailto=0 schema=0 old=0
+{ count: 36, links: 3, schema: 3, footerHashes: 1 }
+email overflow cases 0
+360x800 lab, third-party requests blocked, menu open/close { LCP: 104, CLS: 0, interaction: 24 }
+PASS 25
+2026-12-30T13:01:56.821Z live 158.0.8127.18 videotronbandung.bisnis@gmail.com
+/email-vb-test-404 404 email=1 mailto=0 schema=0 old=0
+/area-layanan 200 email=1 mailto=0 schema=0 old=0
+/blog 200 email=1 mailto=0 schema=0 old=0
+/harga-videotron-bandung 200 email=1 mailto=0 schema=0 old=0
+/ 200 email=6 mailto=1 schema=2 old=0
+/kebijakan-privasi 200 email=3 mailto=1 schema=0 old=0
+/kontak 200 email=4 mailto=1 schema=1 old=0
+/pengadaan-videotron 200 email=1 mailto=0 schema=0 old=0
+/proyek 200 email=1 mailto=0 schema=0 old=0
+/service-videotron-bandung 200 email=1 mailto=0 schema=0 old=0
+/sparepart 200 email=1 mailto=0 schema=0 old=0
+/tentang 200 email=2 mailto=0 schema=0 old=0
+/sparepart/control-system 200 email=1 mailto=0 schema=0 old=0
+/sparepart/videotron 200 email=1 mailto=0 schema=0 old=0
+/proyek/bandung-kodiklat 200 email=1 mailto=0 schema=0 old=0
+/proyek/bandung-pasteur 200 email=1 mailto=0 schema=0 old=0
+/proyek/bandung-sudirman 200 email=1 mailto=0 schema=0 old=0
+/proyek/jakarta 200 email=1 mailto=0 schema=0 old=0
+/proyek/lembang-floating-market 200 email=1 mailto=0 schema=0 old=0
+/proyek/video-wall 200 email=1 mailto=0 schema=0 old=0
+/layanan/instalasi-videotron 200 email=1 mailto=0 schema=0 old=0
+/layanan/konsultasi-videotron 200 email=1 mailto=0 schema=0 old=0
+/layanan/maintenance-videotron 200 email=1 mailto=0 schema=0 old=0
+/blog/p3-vs-p4-vs-p5-pitch-videotron 200 email=1 mailto=0 schema=0 old=0
+/blog/penyebab-layar-videotron-mati-sebagian 200 email=1 mailto=0 schema=0 old=0
+{ count: 36, links: 3, schema: 3, footerHashes: 1 }
+email overflow cases 0
+sitemap 22 URLs 43 images
+/assets/extra.css?v=4aeee2f5 200 CSS match
+360x800 lab, third-party requests blocked, menu open/close { LCP: 668, CLS: 0, interaction: 24 }
+PASS 25
